@@ -556,7 +556,7 @@ html, body {
 }
 .cell-btns {
   float: right;
-  padding-top: 2px;
+  padding-top: 1px;
 }
 .btn-memo {
   margin-left: 5px;
@@ -569,6 +569,7 @@ html, body {
 .btn.clear-btn {
   box-sizing: border-box;
   height: auto;
+  margin-top: 3px;
   padding: 3px 8px;
   font-size: 10px;
   line-height: 1.1;
@@ -849,6 +850,21 @@ html, body {
   text-align: center;
   line-height: 1;
 }
+/* the seven steps stay on one line: minutes, a thin rule, then seconds */
+.adjust-row {
+  white-space: nowrap;
+}
+.adjust-sec {
+  display: inline;
+}
+.adjust-sep {
+  display: inline-block;
+  width: 0;
+  height: 15px;
+  margin: 3px 4px 3px 6px;
+  border-left: 1px solid #9d9b91;
+  vertical-align: middle;
+}
 .preset-btn {
   display: inline-block;
   margin: 3px 2px;
@@ -919,6 +935,9 @@ html, body {
 }
 .manual-set {
   margin-left: 8px;
+}
+.manual-clear {
+  margin-left: 4px;
 }
 .alarm-card {
   position: absolute;
@@ -1596,6 +1615,18 @@ html, body {
   }
 }
 
+/* ---- a phone: the seven step buttons still share one line ---- */
+@media (max-width: 560px) {
+  .preset-btn {
+    margin: 3px 1px;
+    padding: 6px 6px;
+    font-size: 11px;
+  }
+  .adjust-sep {
+    margin: 3px 2px 3px 4px;
+  }
+}
+
 /* ---- portrait / phone: one column, the pads keep their size and the page flows ---- */
 @media (max-width: 720px), (orientation: portrait) {
   .memo-cell {
@@ -1945,30 +1976,32 @@ html, body {
     <div class="modal-sub" id="modalSub">Tap a preset to set the time</div>
     <div class="modal-total" id="modalTotal">Today&rsquo;s total: 0m</div>
     <div class="preset-row" id="presetRow">
-      <button type="button" class="preset-btn" data-ms="300000">5m</button>
       <button type="button" class="preset-btn" data-ms="600000">10m</button>
-      <button type="button" class="preset-btn" data-ms="900000">15m</button>
       <button type="button" class="preset-btn" data-ms="1200000">20m</button>
       <button type="button" class="preset-btn" data-ms="1800000">30m</button>
-      <button type="button" class="preset-btn" data-ms="2700000">45m</button>
+      <button type="button" class="preset-btn" data-ms="2400000">40m</button>
+      <button type="button" class="preset-btn" data-ms="3000000">50m</button>
       <button type="button" class="preset-btn" data-ms="3600000">60m</button>
     </div>
+    <!-- one row of seven: minutes, a rule, then seconds; every one of them
+         moves the time up or down (see handleStep with isAdjust) -->
     <div class="adjust-row" id="adjustRow">
       <button type="button" class="preset-btn" data-ms="-300000">-5m</button>
       <button type="button" class="preset-btn" data-ms="-60000">-1m</button>
       <button type="button" class="preset-btn" data-ms="60000">+1m</button>
       <button type="button" class="preset-btn" data-ms="300000">+5m</button>
-    </div>
-    <div class="adjust-row adjust-row-sec" id="adjustRowSec">
-      <button type="button" class="preset-btn" data-ms="-10000">-10s</button>
-      <button type="button" class="preset-btn" data-ms="10000">+10s</button>
-      <button type="button" class="preset-btn" data-ms="30000">+30s</button>
+      <span class="adjust-sep" id="adjustSep" aria-hidden="true"></span><span class="adjust-sec" id="adjustRowSec">
+        <button type="button" class="preset-btn" data-ms="-10000">-10s</button>
+        <button type="button" class="preset-btn" data-ms="10000">+10s</button>
+        <button type="button" class="preset-btn" data-ms="30000">+30s</button>
+      </span>
     </div>
     <div class="manual-row">
       <input type="tel" id="inMin" class="manual-in" maxlength="3" value="05" pattern="[0-9]*" inputmode="numeric" aria-label="Minutes">
       <span class="manual-sep">:</span>
       <input type="tel" id="inSec" class="manual-in" maxlength="2" value="00" pattern="[0-9]*" inputmode="numeric" aria-label="Seconds">
       <button type="button" class="preset-btn manual-set" id="manualSet">Set</button>
+      <button type="button" class="preset-btn manual-clear" id="manualClear">Clear</button>
     </div>
     <div class="modal-btns">
       <button type="button" class="big-btn is-go" id="modalStart">Start</button>
@@ -2997,8 +3030,19 @@ html, body {
   }
 
   function closeTimer() {
+    var index = openKid;
     openKid = -1;
     clearManual();
+    /* A time that was picked but never started goes back to 00:00 when the
+       popup closes; a timer that was started keeps its time, running or
+       paused, and one whose alarm is still ringing is left alone. */
+    if (index >= 0 && kids[index]) {
+      var k = kids[index];
+      var now = new Date().getTime();
+      if (!k.running && !k.paused && !k.up && k.remaining(now) > 0) {
+        k.setLength(0);
+      }
+    }
     var sheet = document.getElementById("timerSheet");
     if (sheet) sheet.className = "sheet";
   }
@@ -3021,6 +3065,15 @@ html, body {
     var inSec = document.getElementById("inSec");
     if (inMin) inMin.value = "";
     if (inSec) inSec.value = "";
+  }
+
+  /* the small Clear beside Set: empty both boxes and put the caret back in MM */
+  function clearManualTyped() {
+    clearManual();
+    var inMin = document.getElementById("inMin");
+    if (inMin && inMin.focus) {
+      try { inMin.focus(); } catch (e) {}
+    }
   }
 
   function readManual() {
@@ -3119,18 +3172,16 @@ html, body {
     }
     var adjustRow = document.getElementById("adjustRow");
     if (adjustRow) {
+      /* the -10s / +10s / +30s buttons sit inside this row, so this one
+         handler moves them all; a second handler would count them twice */
       adjustRow.onclick = function (ev) {
-        handleStep(ev, true);
-      };
-    }
-    var secRow = document.getElementById("adjustRowSec");
-    if (secRow) {
-      secRow.onclick = function (ev) {
         handleStep(ev, true);
       };
     }
     var setBtn = document.getElementById("manualSet");
     if (setBtn) setBtn.onclick = readManual;
+    var clearBtn = document.getElementById("manualClear");
+    if (clearBtn) clearBtn.onclick = clearManualTyped;
     var inMin = document.getElementById("inMin");
     if (inMin) inMin.onkeydown = manualKey;
     var inSec = document.getElementById("inSec");

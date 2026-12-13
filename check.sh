@@ -205,6 +205,16 @@ need 'initTimers()'
 need 'setInterval(kidsTick'
 need 'saveAllTimers'
 
+echo "== timer popup rows: 10m presets, one step row, typed Clear =="
+need 'data-ms="600000">10m'
+need 'data-ms="2400000">40m'
+need 'data-ms="3000000">50m'
+need 'class="adjust-sep" id="adjustSep"'
+need 'class="adjust-sec" id="adjustRowSec"'
+need 'id="manualClear"'
+need 'function clearManualTyped'
+need '.adjust-row {'
+
 memo_save=$(grep -c 'memoSave' index.html || true)
 echo "  memo SAVE buttons left: $memo_save (must be 0)"
 [ "$memo_save" = "0" ] || fail=1
