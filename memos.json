@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-20",
   "groups": [
     {
       "label": "TV Time",
@@ -7,6 +7,13 @@
         "Justin: 1 hr",
         "Harry: 2 hrs",
         "Jayden: 1 hr"
+      ]
+    },
+    {
+      "label": "Chores",
+      "items": [
+        "Garbage: Tue night",
+        "Recycling: Fri"
       ]
     }
   ]
