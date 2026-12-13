@@ -237,6 +237,30 @@ html, body {
   font-size: 11px;
   text-transform: uppercase;
 }
+.weather-precip {
+  clear: both;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed #c9c7bd;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2b2b26;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.weather-precip .p-label {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6960;
+}
+.weather-precip .p-cond {
+  color: #6b6960;
+}
 .forecast-table {
   width: 100%;
   border-collapse: collapse;
@@ -552,6 +576,15 @@ html, body {
   .weather-meta .m-label {
     font-size: 1vw;
   }
+  .weather-precip {
+    margin-top: 0.8vh;
+    padding-top: 0.7vh;
+    font-size: 1.1vw;
+  }
+  .weather-precip .p-label {
+    font-size: 0.9vw;
+    margin-right: 0.6vw;
+  }
   .forecast-table {
     margin-top: 0.4vh;
   }
@@ -715,6 +748,15 @@ html, body {
   .weather-meta .m-label {
     font-size: 9px;
   }
+  .weather-precip {
+    margin-top: 4px;
+    padding-top: 4px;
+    font-size: 10.5px;
+  }
+  .weather-precip .p-label {
+    font-size: 9px;
+    margin-right: 5px;
+  }
   .forecast-table {
     margin-top: 2px;
   }
@@ -724,7 +766,7 @@ html, body {
   }
   .forecast-table td {
     font-size: 12px;
-    padding: 6px 2px;
+    padding: 5px 2px;
   }
   .forecast-table td.day span {
     font-size: 9px;
@@ -762,7 +804,7 @@ html, body {
     padding: 1px 0 2px;
   }
   .memo-item {
-    padding: 5px 0;
+    padding: 3px 0;
   }
   .memo-item-value {
     font-size: 16px;
@@ -820,6 +862,7 @@ html, body {
                     <div class="memo-item"><span class="memo-item-name">Justin</span><span class="memo-item-value">1 hr</span></div>
                     <div class="memo-item"><span class="memo-item-name">Harry</span><span class="memo-item-value">2 hrs</span></div>
                     <div class="memo-item"><span class="memo-item-name">Jaden</span><span class="memo-item-value">1 hr</span></div>
+                    <div class="memo-item"><span class="memo-item-name">Benjamin</span><span class="memo-item-value">0 hrs</span></div>
                   </div>
                 </div>
               </div>
@@ -847,6 +890,7 @@ html, body {
             <div><span class="m-label">Wind</span> <b id="wWind">-- km/h</b></div>
             <div><span class="m-label">Today</span> <b id="wToday">--&deg; / --&deg;</b></div>
           </div>
+          <div class="weather-precip" id="wPrecip"><span class="p-label">Precip today</span>--</div>
         </div>
 
         <div class="forecast-wrap">
@@ -886,6 +930,7 @@ html, body {
   var WEATHER_URL = "https://api.open-meteo.com/v1/forecast" +
     "?latitude=44.5207&longitude=-80.0167" +
     "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m" +
+    "&hourly=precipitation_probability,weather_code" +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
     "&timezone=America%2FToronto&forecast_days=5";
   var MEMOS_URL = "memos.json";
@@ -982,6 +1027,77 @@ html, body {
     return Math.round(v) + "&deg;";
   }
 
+  function hourLabel(h) {
+    var hh = h % 24;
+    var h12 = hh % 12;
+    if (h12 === 0) h12 = 12;
+    return h12 + (hh >= 12 ? " PM" : " AM");
+  }
+
+  function rangeLabel(start, end) {
+    if (start === 0 && end === 24) return "All day";
+    return hourLabel(start) + " &ndash; " + hourLabel(end);
+  }
+
+  function precipLine(summary, cond) {
+    return '<span class="p-label">Precip today</span>' + summary +
+      ' <span class="p-cond">(' + cond + ")</span>";
+  }
+
+  function isWetHour(pop, code) {
+    if (code !== null && code !== undefined && code >= 51 && code <= 99) return true;
+    if (pop !== null && pop !== undefined && pop >= 30) return true;
+    return false;
+  }
+
+  // One line under the current weather: when rain or snow is expected later today.
+  function renderPrecipToday(cur, hourly) {
+    var el = document.getElementById("wPrecip");
+    if (!el || !hourly || !hourly.time || !hourly.time.length) return;
+    var today = (cur && cur.time) ? cur.time.substring(0, 10) : hourly.time[0].substring(0, 10);
+    var nowHour = (cur && cur.time) ? parseInt(cur.time.substring(11, 13), 10) : 0;
+    if (isNaN(nowHour)) nowHour = 0;
+
+    var groups = [];
+    var g = null;
+    var top = -1;
+    var i;
+    for (i = 0; i < hourly.time.length; i++) {
+      var t = hourly.time[i];
+      if (!t || t.substring(0, 10) !== today) continue;
+      var h = parseInt(t.substring(11, 13), 10);
+      if (isNaN(h) || h < nowHour) continue;
+      var pop = hourly.precipitation_probability ? hourly.precipitation_probability[i] : null;
+      var code = hourly.weather_code ? hourly.weather_code[i] : null;
+      if (!isWetHour(pop, code)) continue;
+      if (g && g.end === h) {
+        g.end = h + 1;
+      } else {
+        g = { start: h, end: h + 1 };
+        groups.push(g);
+      }
+      if (code !== null && code !== undefined && code > top) top = code;
+    }
+
+    if (!groups.length) {
+      el.innerHTML = '<span class="p-label">Precip today</span>No rain or snow expected today';
+      return;
+    }
+
+    var parts = [];
+    for (i = 0; i < groups.length; i++) {
+      parts.push(rangeLabel(groups[i].start, groups[i].end));
+    }
+    var cond = (top >= 51) ? weatherText(top) : "Chance of precipitation";
+    var span = rangeLabel(groups[0].start, groups[groups.length - 1].end) + ", on and off";
+    var summary = (groups.length > 3) ? span : parts.join(", ");
+    el.innerHTML = precipLine(summary, cond);
+    // Never let the line run past the box edge (old Safari has no text-overflow help here).
+    if (el.scrollWidth > el.clientWidth + 1) {
+      el.innerHTML = precipLine(span, cond);
+    }
+  }
+
   function setStatus(msg) {
     setText("statusMsg", msg);
   }
@@ -1015,6 +1131,8 @@ html, body {
     if (daily.temperature_2m_max && daily.temperature_2m_max.length) {
       setText("wToday", deg(daily.temperature_2m_max[0]) + " / " + deg(daily.temperature_2m_min[0]));
     }
+
+    renderPrecipToday(cur, data.hourly);
 
     var rows = "";
     var times = daily.time || [];
