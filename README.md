@@ -3,13 +3,16 @@
 A single-page, e-ink style landscape dashboard made for an old iPad (iPad 4, iOS 10.3.3 Safari):
 
 - **Top row, left column (34%).** Toronto local time (EST/EDT daylight saving calculated from UTC) as the big clock, the date spelled out in full (`Sunday, December 13, 2026`) so the children learn it, a dashed rule, and the Seoul time in Korean (`서울 · 오후 12:20 (12월 14일 월요일)`). Refreshed every 15 seconds. Under it, **Today's Korean Word**: one of 56 basic words (`눈 · nun · Snow`) picked from the built-in `KOREAN_WORDS` list by the local date, so the children get a new word every midnight.
-- **Top row, middle column (42%) — weather.** Wasaga Beach current temperature and conditions, feels-like, humidity, wind, today's high/low, a one-line "Precip today" summary, **the next four 3-hour time slots** (`12P -3° / 2% Partly cloudy`), the 5-day forecast from the free [Open-Meteo](https://open-meteo.com/) API, refreshed every 15 minutes, and one footer line (`Updated Dec 13, 9:30 AM · LIVE · auto-refresh every 15 min` … `Data: Open-Meteo`).
-- **Top row, right column (22%) — four kids timers.** `TV / KIDS TIMERS` holds one cell per child, top to bottom: Justin (원준), Harry (현서), Jaden (민서), Benjamin (서준). A cell shows the time left (`MM:SS`), its state (`TAP TO SET`, `RUNNING`, `PAUSED`, `READY`, `TIME'S UP`) and the time used today (`TODAY 20M`).
-- **Bottom of the page, full width (27% of the height) — four memo pads.** One row of four equal pads, English and Korean names; each pad writes as you type and has a two-tap `CLEAR`.
+- **Top row, middle column (42%) — weather.** Wasaga Beach current temperature and conditions, feels-like, humidity, wind, today's high/low, **the next four 3-hour time slots as four small cards** (time, a 18px line icon for the sky, the degrees and the rain chance), the 5-day forecast from the free [Open-Meteo](https://open-meteo.com/) API, refreshed every 15 minutes, and one footer line (`Updated Dec 13, 9:30 AM · LIVE · auto-refresh every 15 min` … `Data: Open-Meteo`).
+- **Top row, right column (22%) — four kids timers.** `KIDS TIMERS` holds one cell per child, top to bottom: Justin (원준), Harry (현서), Jaden (민서), Benjamin (서준). A cell shows the time left (`MM:SS`), its state (`TAP TO SET`, `RUNNING`, `PAUSED`, `READY`, `TIME'S UP`) and the time used today (`TODAY 20M`).
+- **Bottom of the page, full width (27% of the height) — four memo pads.** No header line: just one row of four equal pads at the top of the panel, English and Korean names; each pad writes as you type and has a two-tap `CLEAR`, with room under it so the button never meets the bezel.
 
 ## Kids timers
 
-Tap a cell and the big timer for that child opens: `JUSTIN'S TIMER 원준`, the countdown in large digits, `TODAY'S TOTAL: 20m`, presets `5m 10m 15m 20m 30m 45m 60m`, fine steps `-5m -1m +1m +5m`, and `START` / `PAUSE` / `RESET` / `TEST SOUND` plus `CLOSE ×`.
+Tap a cell and the big timer for that child opens: `JUSTIN'S TIMER 원준`, the countdown in large digits, `TODAY'S TOTAL: 20m`, presets `5m 10m 15m 20m 30m 45m 60m`, minute steps `-5m -1m +1m +5m`, second steps `-10s +10s +30s`, a typed `MM : SS` row with `SET` (Enter works, `type="tel"` so the number pad comes up), and `START` / `PAUSE` / `RESET` / `TEST SOUND` plus `CLOSE ×`.
+
+- A fresh time (preset, typed, after `RESET`) reads `READY · PRESS START` with the button on `START`; only a timer that was started and then paused says `PAUSED` and turns the button into `RESUME`. While it counts, `START` is dimmed and `PAUSE` is the dark button.
+- The typed boxes are filled when the popup opens and emptied again on `CLOSE`, a tap on the dark background, `RESET` or time-up; closing never stops a countdown.
 
 - All four run independently and at the same time.
 - Each child keeps his own state in `localStorage` (`wasaga-beach.timer.justin` and so on: running, end stamp, time left, set length, the used-time total and its date). A run to zero, a pause or a reset never loses the minutes already used; the 15-minute weather refresh and a manual reload restore the exact time left.
