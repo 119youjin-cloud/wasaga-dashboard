@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
-<title>Wasaga Beach · Home Dashboard</title>
+<title>Wasaga Beach &middot; Home Dashboard</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Wasaga">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -19,7 +19,6 @@ html {
 }
 html, body {
   width: 100%;
-  height: 100%;
   background: #f2f1eb;
   color: #161614;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -27,50 +26,51 @@ html, body {
 }
 .page {
   width: 100%;
-  min-height: 100%;
-  padding: 18px 22px 16px;
+  padding: 12px 14px 16px;
 }
+
+/* ---- top bar ---- */
 .topbar {
   border-bottom: 3px solid #161614;
-  padding-bottom: 9px;
-  margin-bottom: 14px;
+  padding-bottom: 7px;
+  margin-bottom: 10px;
   overflow: hidden;
 }
 .topbar-left {
   float: left;
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 .topbar-dot {
   display: inline-block;
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   background: #161614;
-  border-radius: 5px;
-  margin: 0 9px 3px 2px;
+  border-radius: 4px;
+  margin: 0 7px 3px 2px;
   vertical-align: middle;
 }
 .topbar-right {
   float: right;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
   color: #4a4a44;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  line-height: 22px;
+  line-height: 20px;
 }
 .btn {
   display: inline-block;
-  margin-left: 10px;
-  padding: 2px 12px;
+  margin-left: 6px;
+  padding: 1px 9px;
   border: 2px solid #161614;
   border-radius: 4px;
   background: #faf9f5;
   color: #161614;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -82,48 +82,44 @@ html, body {
   color: #f2f1eb;
 }
 
-/* ---- 2 column landscape layout (old-Safari safe) ---- */
+/* ---- columns: stacked on a phone, two columns on the iPad ---- */
 .grid {
-  display: table;
+  display: block;
   width: 100%;
-  table-layout: fixed;
-  border-collapse: separate;
-  border-spacing: 0;
 }
-.col-left {
-  display: table-cell;
-  width: 46%;
-  vertical-align: top;
-  padding-right: 9px;
-}
+.col-left,
 .col-right {
-  display: table-cell;
-  width: 54%;
-  vertical-align: top;
-  padding-left: 9px;
+  display: block;
+  width: 100%;
+  padding: 0;
+}
+.left-stack,
+.left-row,
+.left-cell {
+  display: block;
 }
 .box {
   background: #faf9f5;
   border: 2px solid #161614;
   border-radius: 6px;
-  padding: 16px 18px;
-  margin-bottom: 14px;
+  padding: 11px 13px;
+  margin-bottom: 10px;
 }
 .box-title {
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #4a4a44;
   border-bottom: 1px solid #c9c7bd;
-  padding-bottom: 7px;
-  margin-bottom: 12px;
+  padding-bottom: 5px;
+  margin-bottom: 8px;
 }
 
-/* ---- clock (Toronto + Seoul in one box) ---- */
+/* ---- clock ---- */
 .clock-main {
   font-family: "Courier New", Courier, monospace;
-  font-size: 104px;
+  font-size: 54px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -131,38 +127,38 @@ html, body {
 }
 .clock-ampm {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 24px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  margin-left: 8px;
+  margin-left: 4px;
   vertical-align: top;
   position: relative;
-  top: 8px;
+  top: 3px;
 }
 .date-line {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 700;
-  margin-top: 12px;
+  margin-top: 6px;
   letter-spacing: 0.01em;
 }
 .tz-note {
-  font-size: 12px;
+  font-size: 9px;
   font-weight: 700;
   color: #5b5b53;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-top: 5px;
+  margin-top: 2px;
 }
 .clock-divider {
   border-top: 1px dashed #9d9b91;
-  margin: 14px 0 11px;
+  margin: 8px 0 7px;
 }
 .seoul-line {
   line-height: 1.15;
   white-space: nowrap;
 }
 .seoul-city {
-  font-size: 12px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -170,79 +166,79 @@ html, body {
 }
 .seoul-dot {
   color: #b3b1a6;
-  margin: 0 6px;
+  margin: 0 4px;
 }
 .seoul-time {
   font-family: "Courier New", Courier, monospace;
-  font-size: 34px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
   vertical-align: baseline;
 }
 .seoul-ampm {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 13px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  margin-left: 4px;
+  margin-left: 3px;
   vertical-align: baseline;
 }
 .seoul-day {
-  font-size: 14px;
+  font-size: 11px;
   font-weight: 700;
   color: #5b5b53;
-  margin-left: 8px;
+  margin-left: 5px;
   vertical-align: baseline;
 }
 
 /* ---- weather ---- */
 .weather-now {
   overflow: hidden;
-  padding-bottom: 12px;
+  padding-bottom: 7px;
   border-bottom: 1px dashed #9d9b91;
 }
 .weather-temp-wrap {
   float: left;
-  width: 46%;
+  width: 44%;
 }
 .weather-temp {
   font-family: "Courier New", Courier, monospace;
-  font-size: 76px;
+  font-size: 42px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
 }
 .weather-cond {
-  font-size: 19px;
+  font-size: 15px;
   font-weight: 700;
-  margin-top: 6px;
+  margin-top: 3px;
   line-height: 1.2;
 }
 .weather-meta {
   float: right;
-  width: 52%;
+  width: 54%;
   text-align: right;
-  font-size: 14px;
-  line-height: 1.65;
+  font-size: 11px;
+  line-height: 1.45;
   color: #2b2b26;
 }
 .weather-meta b {
   font-family: "Courier New", Courier, monospace;
-  font-size: 15px;
+  font-size: 12px;
 }
 .weather-meta .m-label {
   color: #6b6960;
   font-weight: 700;
   letter-spacing: 0.05em;
-  font-size: 11px;
+  font-size: 9px;
   text-transform: uppercase;
 }
 .weather-precip {
   clear: both;
-  margin-top: 10px;
-  padding-top: 9px;
+  margin-top: 5px;
+  padding-top: 5px;
   border-top: 1px dashed #c9c7bd;
-  font-size: 14px;
+  font-size: 10.5px;
   font-weight: 700;
   color: #2b2b26;
   white-space: nowrap;
@@ -251,8 +247,8 @@ html, body {
 }
 .weather-precip .p-label {
   display: inline-block;
-  margin-right: 8px;
-  font-size: 11px;
+  margin-right: 5px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -264,21 +260,21 @@ html, body {
 .forecast-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 .forecast-table th {
-  font-size: 11px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #6b6960;
   text-align: left;
-  padding: 8px 4px 6px;
+  padding: 5px 2px 4px;
   border-bottom: 1px solid #161614;
 }
 .forecast-table td {
-  font-size: 15px;
-  padding: 11px 4px;
+  font-size: 12px;
+  padding: 6px 2px;
   border-bottom: 1px solid #e2e0d6;
   vertical-align: middle;
 }
@@ -292,8 +288,8 @@ html, body {
 .forecast-table td.day span {
   color: #6b6960;
   font-weight: 700;
-  font-size: 12px;
-  margin-left: 4px;
+  font-size: 9px;
+  margin-left: 2px;
 }
 .forecast-table td.cond {
   color: #2b2b26;
@@ -306,7 +302,7 @@ html, body {
   white-space: nowrap;
 }
 .forecast-table td.temps {
-  font-size: 16px;
+  font-size: 12px;
 }
 .forecast-table td.temps span {
   color: #6b6960;
@@ -314,8 +310,8 @@ html, body {
 }
 .foot {
   overflow: hidden;
-  margin-top: 10px;
-  font-size: 11px;
+  margin-top: 6px;
+  font-size: 9px;
   color: #5b5b53;
   letter-spacing: 0.04em;
 }
@@ -332,27 +328,27 @@ html, body {
   text-decoration: none;
 }
 .status-msg {
-  font-size: 12px;
+  font-size: 9px;
   font-weight: 700;
   color: #6b6960;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  margin-top: 6px;
+  margin-top: 3px;
 }
 
-/* ---- family memo: editable note pad (left column, under the clock) ---- */
+/* ---- family memo: four pads, one per name ---- */
 .box-memo {
-  padding: 12px 16px 12px;
+  padding: 10px 12px 12px;
   margin-bottom: 0;
 }
 .memo-head {
   overflow: hidden;
   border-bottom: 1px solid #c9c7bd;
-  padding-bottom: 7px;
+  padding-bottom: 6px;
 }
 .memo-title {
   float: left;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -360,29 +356,79 @@ html, body {
 }
 .memo-pin {
   display: inline-block;
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   background: #161614;
-  border-radius: 5px;
-  margin: 0 7px 2px 0;
+  border-radius: 4px;
+  margin: 0 6px 2px 0;
   vertical-align: middle;
 }
-.memo-status {
+.memo-note {
   float: right;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #8a887e;
-  line-height: 17px;
+  line-height: 15px;
 }
-.memo-status.is-saved {
+.memo-grid {
+  display: block;
+  margin-top: 8px;
+}
+.memo-cell {
+  position: relative;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  min-height: 176px;
+  margin-bottom: 9px;
+  padding: 8px 10px 8px;
+  border: 2px solid #c9c7bd;
+  border-radius: 6px;
+  background: #f7f6f0;
+}
+.memo-cell:last-child {
+  margin-bottom: 0;
+}
+.cell-head {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-bottom: 1px solid #dedcd2;
+  padding-bottom: 4px;
+}
+.cell-name {
+  float: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #161614;
+}
+.cell-status {
+  float: right;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #8a887e;
+  line-height: 15px;
+}
+.cell-status.is-saved {
   color: #4a4a44;
 }
-.memo-body {
+.cell-body {
   position: relative;
-  height: 250px;
-  margin-top: 8px;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-height: 96px;
+  margin-top: 5px;
 }
 .memo-pad {
   position: absolute;
@@ -393,7 +439,7 @@ html, body {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 80px;
+  min-height: 0;
   margin: 0;
   padding: 0;
   border: 0;
@@ -401,9 +447,9 @@ html, body {
   background: transparent;
   color: #161614;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
-  line-height: 1.42;
+  line-height: 1.4;
   resize: none;
   -webkit-appearance: none;
   -webkit-border-radius: 0;
@@ -413,28 +459,31 @@ html, body {
   color: #b9b7ac;
   font-weight: 400;
 }
-.memo-bar {
+.cell-bar {
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
   overflow: hidden;
-  border-top: 1px dashed #c9c7bd;
-  margin-top: 8px;
-  padding-top: 8px;
+  border-top: 1px dashed #dedcd2;
+  margin-top: 5px;
+  padding-top: 5px;
 }
-.memo-hint {
+.cell-hint {
   float: left;
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #8a887e;
-  line-height: 27px;
+  line-height: 23px;
 }
-.memo-btns {
+.cell-btns {
   float: right;
 }
 .btn-memo {
-  margin-left: 8px;
-  padding: 4px 13px;
-  font-size: 11px;
+  margin-left: 5px;
+  padding: 3px 9px;
+  font-size: 9.5px;
 }
 .btn-armed,
 .btn-armed:active {
@@ -443,8 +492,8 @@ html, body {
   border-color: #161614;
 }
 
-/* ---- landscape: fill the whole screen (iPad wall display) ---- */
-@media (min-width: 721px) {
+/* ---- landscape / iPad wall display ---- */
+@media (min-width: 721px) and (min-height: 520px) and (orientation: landscape) {
   html, body {
     height: 100%;
   }
@@ -456,21 +505,52 @@ html, body {
     -webkit-box-orient: vertical;
     -webkit-flex-direction: column;
     flex-direction: column;
-    padding: 18px 22px 16px;
+    padding: 14px 18px 12px;
   }
   .topbar {
     -webkit-box-flex: 0;
     -webkit-flex: 0 0 auto;
     flex: 0 0 auto;
+    padding-bottom: 7px;
+    margin-bottom: 10px;
   }
+  .topbar-left {
+    font-size: 15px;
+  }
+  .topbar-right {
+    font-size: 12px;
+    line-height: 21px;
+  }
+  .btn {
+    margin-left: 8px;
+    padding: 1px 10px;
+    font-size: 11px;
+  }
+
+  /* two columns: clock + weather left (40%), four memo pads right (60%) */
   .grid {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+    height: 100%;
     -webkit-box-flex: 1;
     -webkit-flex: 1 1 auto;
     flex: 1 1 auto;
-    height: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
   }
-
-  /* left column: clock on top, memo takes every pixel left over */
+  .col-left {
+    display: table-cell;
+    width: 40%;
+    vertical-align: top;
+    padding-right: 6px;
+  }
+  .col-right {
+    display: table-cell;
+    width: 60%;
+    vertical-align: top;
+    padding-left: 6px;
+  }
   .left-stack {
     display: table;
     width: 100%;
@@ -487,32 +567,16 @@ html, body {
   .left-row-bottom .left-cell {
     height: 100%;
   }
-  .box-clock {
-    margin-bottom: 12px;
-  }
-  .box-memo {
-    height: 100%;
-    padding: 1.3vh 1.3vw 1.2vh;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-  }
-  .memo-body {
-    -webkit-box-flex: 1;
-    -webkit-flex: 1 1 auto;
-    flex: 1 1 auto;
-    height: auto;
-    min-height: 0;
-    margin-top: 0.9vh;
-  }
 
-  /* right column: weather box fills the same height as the left column */
+  /* clock sits on top, weather takes every pixel left over */
+  .box-clock {
+    margin-bottom: 8px;
+    padding: 1.5vh 1.4vw 1.4vh;
+  }
   .box-weather {
     height: 100%;
     margin-bottom: 0;
+    padding: 1.5vh 1.4vw 1.3vh;
     display: -webkit-box;
     display: -webkit-flex;
     display: flex;
@@ -524,420 +588,345 @@ html, body {
     -webkit-box-flex: 1;
     -webkit-flex: 1 1 auto;
     flex: 1 1 auto;
+    overflow: hidden;
   }
   .forecast-table {
     height: 100%;
   }
 
   .clock-main {
-    font-size: 11.2vw;
+    font-size: 8.4vw;
   }
   .clock-ampm {
-    font-size: 2.4vw;
-    top: 1vw;
-    margin-left: 0.7vw;
+    font-size: 1.9vw;
+    top: 0.8vw;
+    margin-left: 0.5vw;
   }
   .date-line {
-    font-size: 1.9vw;
-    margin-top: 1.2vw;
+    font-size: 1.55vw;
+    margin-top: 0.9vh;
   }
   .tz-note {
-    font-size: 1.05vw;
-    margin-top: 0.5vw;
+    font-size: 0.92vw;
+    margin-top: 0.3vh;
   }
   .clock-divider {
-    margin: 1.3vw 0 1vw;
+    margin: 1.1vh 0 0.9vh;
   }
   .seoul-city {
-    font-size: 1.05vw;
+    font-size: 0.92vw;
   }
   .seoul-time {
-    font-size: 3.1vw;
+    font-size: 2.4vw;
   }
   .seoul-ampm {
-    font-size: 1.2vw;
+    font-size: 1vw;
   }
   .seoul-day {
-    font-size: 1.3vw;
-    margin-left: 0.8vw;
-  }
-  .box-title {
     font-size: 1.05vw;
-    padding-bottom: 0.7vh;
-    margin-bottom: 1.2vh;
+    margin-left: 0.6vw;
+  }
+
+  .box-title {
+    font-size: 0.95vw;
+    padding-bottom: 0.6vh;
+    margin-bottom: 0.9vh;
   }
   .weather-temp {
-    font-size: 7.4vw;
+    font-size: 5.9vw;
   }
   .weather-cond {
-    font-size: 1.8vw;
-  }
-  .weather-meta {
-    font-size: 1.3vw;
-  }
-  .weather-meta b {
-    font-size: 1.45vw;
-  }
-  .weather-meta .m-label {
-    font-size: 1vw;
-  }
-  .weather-precip {
-    margin-top: 0.8vh;
-    padding-top: 0.7vh;
-    font-size: 1.1vw;
-  }
-  .weather-precip .p-label {
-    font-size: 0.9vw;
-    margin-right: 0.6vw;
-  }
-  .forecast-table {
+    font-size: 1.4vw;
     margin-top: 0.4vh;
   }
-  .forecast-table th {
+  .weather-meta {
+    font-size: 1.12vw;
+    line-height: 1.5;
+  }
+  .weather-meta b {
+    font-size: 1.22vw;
+  }
+  .weather-meta .m-label {
+    font-size: 0.85vw;
+  }
+  .weather-precip {
+    margin-top: 0.6vh;
+    padding-top: 0.6vh;
     font-size: 1vw;
-    padding: 0.8vh 0.4vw 0.6vh;
+  }
+  .weather-precip .p-label {
+    font-size: 0.85vw;
+    margin-right: 0.5vw;
+  }
+  .forecast-table {
+    margin-top: 0.2vh;
+  }
+  .forecast-table th {
+    font-size: 0.85vw;
+    padding: 0.7vh 0.3vw 0.5vh;
   }
   .forecast-table td {
-    font-size: 1.4vw;
-    padding: 0.8vh 0.4vw;
-  }
-  .forecast-table tr {
-    height: 7.6vh;
+    font-size: 1.15vw;
+    padding: 0.6vh 0.3vw;
   }
   .forecast-table td.temps {
-    font-size: 1.5vw;
+    font-size: 1.25vw;
   }
   .forecast-table td.day span {
-    font-size: 1.1vw;
+    font-size: 0.9vw;
   }
   .foot {
-    font-size: 0.95vw;
-    margin-top: 1vh;
+    font-size: 0.82vw;
+    margin-top: 0.6vh;
   }
   .status-msg {
-    font-size: 0.95vw;
-    margin-top: 0.5vh;
+    font-size: 0.82vw;
+    margin-top: 0.3vh;
   }
-  .memo-title {
-    font-size: 1.1vw;
-  }
-  .memo-status {
-    font-size: 0.88vw;
-    line-height: 1.35vw;
+
+  /* memo panel fills the right column: 2 x 2 pads */
+  .box-memo {
+    height: 100%;
+    padding: 1.4vh 1.2vw 1.3vh;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
   }
   .memo-head {
     -webkit-box-flex: 0;
     -webkit-flex: 0 0 auto;
     flex: 0 0 auto;
-    padding-bottom: 0.75vh;
+    padding-bottom: 0.7vh;
+  }
+  .memo-title {
+    font-size: 1.05vw;
+  }
+  .memo-note {
+    font-size: 0.8vw;
+    line-height: 1.35vw;
+  }
+  .memo-grid {
+    position: relative;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-top: 0.9vh;
+  }
+  .memo-cell {
+    position: absolute;
+    width: 49%;
+    height: 49%;
+    margin: 0;
+    padding: 0.9vh 0.8vw;
+  }
+  .memo-tl {
+    left: 0;
+    top: 0;
+  }
+  .memo-tr {
+    right: 0;
+    top: 0;
+  }
+  .memo-bl {
+    left: 0;
+    bottom: 0;
+  }
+  .memo-br {
+    right: 0;
+    bottom: 0;
+  }
+  .cell-head {
+    padding-bottom: 0.5vh;
+  }
+  .cell-name {
+    font-size: 1.1vw;
+  }
+  .cell-status {
+    font-size: 0.82vw;
+    line-height: 1.25vw;
+  }
+  .cell-body {
+    margin-top: 0.6vh;
+    min-height: 0;
   }
   .memo-pad {
-    font-size: 1.8vw;
+    font-size: 1.45vw;
   }
-  .memo-bar {
-    -webkit-box-flex: 0;
-    -webkit-flex: 0 0 auto;
-    flex: 0 0 auto;
-    margin-top: 0.8vh;
-    padding-top: 0.8vh;
+  .cell-bar {
+    margin-top: 0.6vh;
+    padding-top: 0.6vh;
   }
-  .memo-hint {
+  .cell-hint {
+    font-size: 0.78vw;
+    line-height: 2vh;
+  }
+  .btn-memo {
+    margin-left: 0.45vw;
+    padding: 0.45vh 0.8vw;
     font-size: 0.85vw;
-    line-height: 2.2vh;
-  }
-  .btn-memo {
-    margin-left: 0.6vw;
-    padding: 0.5vh 1vw;
-    font-size: 1vw;
   }
 }
 
-/* ---- small landscape (iPad portrait) keeps the memo readable ---- */
-@media (min-width: 721px) and (max-width: 900px) {
+/* ---- small landscape keeps the pads readable ---- */
+@media (min-width: 721px) and (max-width: 900px) and (orientation: landscape) {
   .memo-pad {
-    font-size: 15px;
-  }
-  .memo-status {
-    font-size: 9px;
-    line-height: 15px;
-  }
-  .btn-memo {
-    font-size: 10px;
-    padding: 3px 9px;
-  }
-  .memo-hint {
-    font-size: 9px;
-  }
-}
-
-/* ---- narrow / portrait fallback ---- */
-@media (max-width: 720px) {
-  .page {
-    height: 100%;
-    padding: 12px 14px 14px;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-  }
-  .topbar {
-    -webkit-box-flex: 0;
-    -webkit-flex: 0 0 auto;
-    flex: 0 0 auto;
-    padding-bottom: 7px;
-    margin-bottom: 10px;
-  }
-  .grid {
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-flex: 1;
-    -webkit-flex: 1 1 auto;
-    flex: 1 1 auto;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    width: 100%;
-    min-height: 0;
-  }
-  .col-left {
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-flex: 1;
-    -webkit-flex: 1 1 auto;
-    flex: 1 1 auto;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    width: 100%;
-    min-height: 0;
-    padding: 0;
-  }
-  .col-right {
-    display: block;
-    -webkit-box-flex: 0;
-    -webkit-flex: 0 0 auto;
-    flex: 0 0 auto;
-    width: 100%;
-    padding: 0;
-  }
-  .left-stack {
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-flex: 1;
-    -webkit-flex: 1 1 auto;
-    flex: 1 1 auto;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    width: 100%;
-    min-height: 0;
-  }
-  .left-row,
-  .left-cell {
-    display: block;
-  }
-  .left-row-top {
-    -webkit-box-flex: 0;
-    -webkit-flex: 0 0 auto;
-    flex: 0 0 auto;
-  }
-  .left-row-bottom {
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-flex: 1;
-    -webkit-flex: 1 1 auto;
-    flex: 1 1 auto;
-    min-height: 0;
-  }
-  .left-row-bottom .left-cell {
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-flex: 1;
-    -webkit-flex: 1 1 auto;
-    flex: 1 1 auto;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    min-height: 0;
-  }
-  .box-memo {
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-flex: 1;
-    -webkit-flex: 1 1 auto;
-    flex: 1 1 auto;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    min-height: 0;
-  }
-  .topbar-left {
     font-size: 14px;
   }
-  .topbar-right {
+  .cell-name {
     font-size: 11px;
-    line-height: 20px;
   }
-  .btn {
-    margin-left: 6px;
-    padding: 1px 8px;
-    font-size: 10px;
+  .cell-status {
+    font-size: 8.5px;
+    line-height: 14px;
   }
-  .box {
-    padding: 11px 13px;
-    margin-bottom: 10px;
+  .cell-hint {
+    line-height: 22px;
   }
-  .box-title {
-    font-size: 10px;
-    padding-bottom: 5px;
-    margin-bottom: 8px;
-  }
-  .clock-main {
-    font-size: 54px;
-  }
-  .clock-ampm {
-    font-size: 15px;
-    top: 3px;
-    margin-left: 4px;
-  }
-  .date-line {
-    font-size: 16px;
-    margin-top: 6px;
-  }
-  .tz-note {
+  .btn-memo {
+    padding: 3px 7px;
     font-size: 9px;
-    margin-top: 2px;
-  }
-  .clock-divider {
-    margin: 8px 0 7px;
-  }
-  .seoul-city {
-    font-size: 9px;
-  }
-  .seoul-dot {
-    margin: 0 4px;
-  }
-  .seoul-time {
-    font-size: 22px;
-  }
-  .seoul-ampm {
-    font-size: 10px;
-  }
-  .seoul-day {
-    font-size: 11px;
-    margin-left: 5px;
-  }
-  .weather-now {
-    padding-bottom: 7px;
-  }
-  .weather-temp-wrap, .weather-meta {
-    float: none;
-    width: 100%;
-    text-align: left;
   }
   .weather-temp {
     font-size: 42px;
   }
   .weather-cond {
-    font-size: 15px;
-    margin-top: 2px;
+    font-size: 14px;
   }
   .weather-meta {
-    margin-top: 6px;
-    font-size: 11px;
-    line-height: 1.45;
+    font-size: 10px;
   }
   .weather-meta b {
-    font-size: 12px;
-  }
-  .weather-meta .m-label {
-    font-size: 9px;
-  }
-  .weather-precip {
-    margin-top: 4px;
-    padding-top: 4px;
-    font-size: 10.5px;
-  }
-  .weather-precip .p-label {
-    font-size: 9px;
-    margin-right: 5px;
-  }
-  .forecast-table {
-    margin-top: 2px;
-  }
-  .forecast-table th {
-    font-size: 9px;
-    padding: 5px 2px 4px;
-  }
-  .forecast-table td {
-    font-size: 12px;
-    padding: 5px 2px;
-  }
-  .forecast-table td.day span {
-    font-size: 9px;
-    margin-left: 2px;
-  }
-  .forecast-table td.temps {
-    font-size: 12px;
-  }
-  .foot {
-    margin-top: 6px;
-    font-size: 9px;
-  }
-  .status-msg {
-    font-size: 9px;
-    margin-top: 4px;
-  }
-  .memo-head {
-    -webkit-box-flex: 0;
-    -webkit-flex: 0 0 auto;
-    flex: 0 0 auto;
-    padding-bottom: 5px;
-  }
-  .memo-title {
     font-size: 11px;
   }
-  .memo-status {
-    font-size: 9px;
-    line-height: 15px;
+  .weather-meta .m-label {
+    font-size: 8px;
   }
-  .memo-body {
-    -webkit-box-flex: 1;
-    -webkit-flex: 1 1 auto;
-    flex: 1 1 auto;
-    height: auto;
-    min-height: 84px;
-    margin-top: 6px;
+  .forecast-table td {
+    font-size: 11px;
+  }
+  .forecast-table td.temps {
+    font-size: 11px;
+  }
+  .forecast-table th {
+    font-size: 8px;
+  }
+  .clock-main {
+    font-size: 60px;
+  }
+  .clock-ampm {
+    font-size: 14px;
+    top: 5px;
+  }
+  .date-line {
+    font-size: 14px;
+  }
+  .seoul-time {
+    font-size: 20px;
+  }
+}
+
+/* ---- portrait / phone: one column, pads keep their size and the page flows ---- */
+@media (max-width: 720px), (orientation: portrait) {
+  .memo-cell {
+    min-height: 180px;
+  }
+  .cell-body {
+    min-height: 110px;
+  }
+}
+
+/* ---- a tablet held upright: a little more type in the same stack ---- */
+@media (min-width: 560px) and (max-width: 900px) and (orientation: portrait) {
+  .clock-main {
+    font-size: 82px;
+  }
+  .clock-ampm {
+    font-size: 22px;
+    top: 7px;
+  }
+  .date-line {
+    font-size: 19px;
+    margin-top: 8px;
+  }
+  .tz-note {
+    font-size: 10px;
+  }
+  .seoul-time {
+    font-size: 30px;
+  }
+  .seoul-city {
+    font-size: 10px;
+  }
+  .seoul-ampm {
+    font-size: 12px;
+  }
+  .seoul-day {
+    font-size: 13px;
+  }
+  .weather-temp {
+    font-size: 58px;
+  }
+  .weather-cond {
+    font-size: 18px;
+  }
+  .weather-meta {
+    font-size: 13px;
+  }
+  .weather-meta b {
+    font-size: 14px;
+  }
+  .weather-meta .m-label {
+    font-size: 10px;
+  }
+  .weather-precip {
+    font-size: 12px;
+  }
+  .weather-precip .p-label {
+    font-size: 10px;
+  }
+  .forecast-table th {
+    font-size: 10px;
+  }
+  .forecast-table td {
+    font-size: 15px;
+  }
+  .forecast-table td.temps {
+    font-size: 15px;
+  }
+  .forecast-table td.day span {
+    font-size: 11px;
+  }
+  .memo-title {
+    font-size: 13px;
+  }
+  .memo-note {
+    font-size: 10px;
+  }
+  .memo-cell {
+    min-height: 250px;
+  }
+  .cell-body {
+    min-height: 160px;
+  }
+  .cell-name {
+    font-size: 13px;
+  }
+  .cell-status {
+    font-size: 10px;
   }
   .memo-pad {
     font-size: 16px;
   }
-  .memo-bar {
-    -webkit-box-flex: 0;
-    -webkit-flex: 0 0 auto;
-    flex: 0 0 auto;
-    margin-top: 5px;
-    padding-top: 5px;
-  }
-  .memo-hint {
-    font-size: 9px;
-    line-height: 25px;
-  }
-  .btn-memo {
-    margin-left: 6px;
-    padding: 4px 10px;
+  .cell-hint {
     font-size: 10px;
   }
-  .box-memo {
-    padding: 10px 12px;
+  .btn-memo {
+    font-size: 11px;
+    padding: 4px 11px;
   }
 }
 </style>
@@ -980,21 +969,44 @@ html, body {
         <div class="left-row left-row-bottom">
           <div class="left-cell">
 
-            <div class="box box-memo">
-              <div class="memo-head">
-                <div class="memo-title"><span class="memo-pin"></span>Family Memo</div>
-                <div class="memo-status" id="memoStatus">Empty</div>
-              </div>
-              <div class="memo-body">
-                <textarea class="memo-pad" id="memoText" placeholder="Write a note for the family" autocapitalize="sentences" autocorrect="on" spellcheck="false"></textarea>
-              </div>
-              <div class="memo-bar">
-                <div class="memo-hint" id="memoHint">Auto-saves as you type</div>
-                <div class="memo-btns">
-                  <button type="button" class="btn btn-memo" id="memoSave">Save</button>
-                  <button type="button" class="btn btn-memo" id="memoClear">Clear</button>
+            <div class="box box-weather">
+              <div class="box-title">Weather &middot; Wasaga Beach</div>
+
+              <div class="weather-now">
+                <div class="weather-temp-wrap">
+                  <div class="weather-temp" id="wTemp">--&deg;</div>
+                  <div class="weather-cond" id="wCond">Loading&hellip;</div>
                 </div>
+                <div class="weather-meta" id="wMeta">
+                  <div><span class="m-label">Feels like</span> <b id="wFeels">--&deg;</b></div>
+                  <div><span class="m-label">Humidity</span> <b id="wHum">--%</b></div>
+                  <div><span class="m-label">Wind</span> <b id="wWind">-- km/h</b></div>
+                  <div><span class="m-label">Today</span> <b id="wToday">--&deg; / --&deg;</b></div>
+                </div>
+                <div class="weather-precip" id="wPrecip"><span class="p-label">Precip today</span>--</div>
               </div>
+
+              <div class="forecast-wrap">
+                <table class="forecast-table">
+                  <thead>
+                    <tr>
+                      <th>Day</th>
+                      <th>Conditions</th>
+                      <th style="text-align:right;">Rain</th>
+                      <th style="text-align:right;">High / Low</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wForecast">
+                    <tr><td class="day">--</td><td class="cond">Waiting for data</td><td class="pop">--%</td><td class="temps">--&deg; / --&deg;</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="foot">
+                <span class="foot-left" id="wUpdated">Not updated yet</span>
+                <span class="foot-right">Data: <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></span>
+              </div>
+              <div class="status-msg" id="statusMsg">Auto-refresh every 15 min</div>
             </div>
 
           </div>
@@ -1005,44 +1017,83 @@ html, body {
 
     <div class="col-right">
 
-      <div class="box box-weather">
-        <div class="box-title">Weather &middot; Wasaga Beach</div>
+      <div class="box box-memo">
+        <div class="memo-head">
+          <div class="memo-title"><span class="memo-pin"></span>Family Memo</div>
+          <div class="memo-note">One pad each &middot; saved on this iPad</div>
+        </div>
 
-        <div class="weather-now">
-          <div class="weather-temp-wrap">
-            <div class="weather-temp" id="wTemp">--&deg;</div>
-            <div class="weather-cond" id="wCond">Loading&hellip;</div>
+        <div class="memo-grid">
+
+          <div class="memo-cell memo-tl">
+            <div class="cell-head">
+              <span class="cell-name">Justin</span>
+              <span class="cell-status" id="memoStatusJustin">Empty</span>
+            </div>
+            <div class="cell-body">
+              <textarea class="memo-pad" id="memoJustin" placeholder="Justin's note" autocapitalize="sentences" autocorrect="on" spellcheck="false"></textarea>
+            </div>
+            <div class="cell-bar">
+              <span class="cell-hint" id="memoHintJustin">Auto-saves</span>
+              <span class="cell-btns">
+                <button type="button" class="btn btn-memo" id="memoSaveJustin">Save</button>
+                <button type="button" class="btn btn-memo" id="memoClearJustin">Clear</button>
+              </span>
+            </div>
           </div>
-          <div class="weather-meta" id="wMeta">
-            <div><span class="m-label">Feels like</span> <b id="wFeels">--&deg;</b></div>
-            <div><span class="m-label">Humidity</span> <b id="wHum">--%</b></div>
-            <div><span class="m-label">Wind</span> <b id="wWind">-- km/h</b></div>
-            <div><span class="m-label">Today</span> <b id="wToday">--&deg; / --&deg;</b></div>
+
+          <div class="memo-cell memo-tr">
+            <div class="cell-head">
+              <span class="cell-name">Harry</span>
+              <span class="cell-status" id="memoStatusHarry">Empty</span>
+            </div>
+            <div class="cell-body">
+              <textarea class="memo-pad" id="memoHarry" placeholder="Harry's note" autocapitalize="sentences" autocorrect="on" spellcheck="false"></textarea>
+            </div>
+            <div class="cell-bar">
+              <span class="cell-hint" id="memoHintHarry">Auto-saves</span>
+              <span class="cell-btns">
+                <button type="button" class="btn btn-memo" id="memoSaveHarry">Save</button>
+                <button type="button" class="btn btn-memo" id="memoClearHarry">Clear</button>
+              </span>
+            </div>
           </div>
-          <div class="weather-precip" id="wPrecip"><span class="p-label">Precip today</span>--</div>
-        </div>
 
-        <div class="forecast-wrap">
-          <table class="forecast-table">
-            <thead>
-              <tr>
-                <th>Day</th>
-                <th>Conditions</th>
-                <th style="text-align:right;">Rain</th>
-                <th style="text-align:right;">High / Low</th>
-              </tr>
-            </thead>
-            <tbody id="wForecast">
-              <tr><td class="day">--</td><td class="cond">Waiting for data</td><td class="pop">--%</td><td class="temps">--&deg; / --&deg;</td></tr>
-            </tbody>
-          </table>
-        </div>
+          <div class="memo-cell memo-bl">
+            <div class="cell-head">
+              <span class="cell-name">Jaden</span>
+              <span class="cell-status" id="memoStatusJaden">Empty</span>
+            </div>
+            <div class="cell-body">
+              <textarea class="memo-pad" id="memoJaden" placeholder="Jaden's note" autocapitalize="sentences" autocorrect="on" spellcheck="false"></textarea>
+            </div>
+            <div class="cell-bar">
+              <span class="cell-hint" id="memoHintJaden">Auto-saves</span>
+              <span class="cell-btns">
+                <button type="button" class="btn btn-memo" id="memoSaveJaden">Save</button>
+                <button type="button" class="btn btn-memo" id="memoClearJaden">Clear</button>
+              </span>
+            </div>
+          </div>
 
-        <div class="foot">
-          <span class="foot-left" id="wUpdated">Not updated yet</span>
-          <span class="foot-right">Data: <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></span>
+          <div class="memo-cell memo-br">
+            <div class="cell-head">
+              <span class="cell-name">Benjamin</span>
+              <span class="cell-status" id="memoStatusBenjamin">Empty</span>
+            </div>
+            <div class="cell-body">
+              <textarea class="memo-pad" id="memoBenjamin" placeholder="Benjamin's note" autocapitalize="sentences" autocorrect="on" spellcheck="false"></textarea>
+            </div>
+            <div class="cell-bar">
+              <span class="cell-hint" id="memoHintBenjamin">Auto-saves</span>
+              <span class="cell-btns">
+                <button type="button" class="btn btn-memo" id="memoSaveBenjamin">Save</button>
+                <button type="button" class="btn btn-memo" id="memoClearBenjamin">Clear</button>
+              </span>
+            </div>
+          </div>
+
         </div>
-        <div class="status-msg" id="statusMsg">Auto-refresh every 15 min</div>
       </div>
 
     </div>
@@ -1062,9 +1113,9 @@ html, body {
     "&hourly=precipitation_probability,weather_code" +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
     "&timezone=America%2FToronto&forecast_days=5";
-  var MEMO_KEY = "wasaga-beach.memo.text";
-  var MEMO_AT_KEY = "wasaga-beach.memo.savedAt";
-  var MEMO_HINT = "Auto-saves as you type";
+  var MEMO_KEY_BASE = "wasaga-beach.memo.";
+  var MEMO_PEOPLE = ["Justin", "Harry", "Jaden", "Benjamin"];
+  var MEMO_HINT = "Auto-saves";
   var CLOCK_TICK_MS = 15000;
   var WEATHER_TICK_MS = 900000;
   var RETRY_TICK_MS = 120000;
@@ -1324,15 +1375,8 @@ html, body {
     req.send(null);
   }
 
-  // ---- family memo: an editable pad kept in this browser's localStorage ----
-  var memoLast = null;
-  var clearArmed = false;
-  var clearTimer = null;
+  // ---- family memo: four separate pads, each kept in this browser's localStorage ----
   var storageOk = true;
-
-  function memoPad() {
-    return document.getElementById("memoText");
-  }
 
   function storageGet(key) {
     try {
@@ -1374,124 +1418,149 @@ html, body {
       pad2(mm) + " " + (hh >= 12 ? "PM" : "AM");
   }
 
-  function setMemoStatus(text, saved) {
-    var el = document.getElementById("memoStatus");
-    if (!el) return;
-    el.innerHTML = text;
-    el.className = saved ? "memo-status is-saved" : "memo-status";
+  function MemoPad(person) {
+    this.key = MEMO_KEY_BASE + person.toLowerCase();
+    this.atKey = this.key + ".savedAt";
+    this.pad = document.getElementById("memo" + person);
+    this.statusEl = document.getElementById("memoStatus" + person);
+    this.hintEl = document.getElementById("memoHint" + person);
+    this.saveBtn = document.getElementById("memoSave" + person);
+    this.clearBtn = document.getElementById("memoClear" + person);
+    this.last = null;
+    this.armed = false;
+    this.timer = null;
   }
 
-  function setMemoHint(text) {
-    setText("memoHint", text);
-  }
+  MemoPad.prototype.setStatus = function (text, saved) {
+    if (!this.statusEl) return;
+    this.statusEl.innerHTML = text;
+    this.statusEl.className = saved ? "cell-status is-saved" : "cell-status";
+  };
 
-  function saveMemo() {
-    var el = memoPad();
-    if (!el) return false;
+  MemoPad.prototype.setHint = function (text) {
+    if (this.hintEl) this.hintEl.innerHTML = text;
+  };
+
+  MemoPad.prototype.save = function () {
+    if (!this.pad) return false;
     var nowMs = new Date().getTime();
-    var ok = storageSet(MEMO_KEY, el.value);
-    if (ok) storageSet(MEMO_AT_KEY, "" + nowMs);
-    memoLast = el.value;
+    var ok = storageSet(this.key, this.pad.value);
+    if (ok) storageSet(this.atKey, "" + nowMs);
+    this.last = this.pad.value;
     if (ok) {
-      if (el.value) setMemoStatus("Saved " + clockStamp(nowMs), true);
-      else setMemoStatus("Empty", false);
+      if (this.pad.value) this.setStatus("Saved " + clockStamp(nowMs), true);
+      else this.setStatus("Empty", false);
     } else {
-      setMemoStatus("Cannot save", false);
-      setMemoHint("This browser blocks local saving");
+      this.setStatus("Cannot save", false);
+      this.setHint("This browser blocks local saving");
     }
     return ok;
-  }
+  };
 
   // Every keystroke saves; value is compared first so input/keyup/change never double-work.
-  function onMemoEdit() {
-    var el = memoPad();
-    if (!el) return;
-    if (clearArmed) disarmClear();
-    if (memoLast !== null && el.value === memoLast) return;
-    saveMemo();
-  }
+  MemoPad.prototype.edit = function () {
+    if (!this.pad) return;
+    if (this.armed) this.disarm();
+    if (this.last !== null && this.pad.value === this.last) return;
+    this.save();
+  };
 
-  function armClear() {
-    clearArmed = true;
-    var b = document.getElementById("memoClear");
-    if (b) {
-      b.className = "btn btn-memo btn-armed";
-      b.innerHTML = "Clear?";
+  MemoPad.prototype.arm = function () {
+    var self = this;
+    this.armed = true;
+    if (this.clearBtn) {
+      this.clearBtn.className = "btn btn-memo btn-armed";
+      this.clearBtn.innerHTML = "Clear?";
     }
-    setMemoHint("Tap again to erase");
-    if (clearTimer) clearTimeout(clearTimer);
-    clearTimer = setTimeout(disarmClear, 4000);
-  }
+    this.setHint("Tap again to erase");
+    if (this.timer) clearTimeout(this.timer);
+    this.timer = setTimeout(function () {
+      self.disarm();
+    }, 4000);
+  };
 
-  function disarmClear() {
-    clearArmed = false;
-    if (clearTimer) {
-      clearTimeout(clearTimer);
-      clearTimer = null;
+  MemoPad.prototype.disarm = function () {
+    this.armed = false;
+    if (this.timer) {
+      clearTimeout(this.timer);
+      this.timer = null;
     }
-    var b = document.getElementById("memoClear");
-    if (b) {
-      b.className = "btn btn-memo";
-      b.innerHTML = "Clear";
+    if (this.clearBtn) {
+      this.clearBtn.className = "btn btn-memo";
+      this.clearBtn.innerHTML = "Clear";
     }
-    setMemoHint(MEMO_HINT);
-  }
+    this.setHint(MEMO_HINT);
+  };
 
-  // Two taps: the first asks, the second erases the note and its stored copy.
-  function onClearTap() {
-    if (!clearArmed) {
-      armClear();
+  // Two taps: the first asks, the second erases this pad and its stored copy.
+  MemoPad.prototype.clearTap = function () {
+    if (!this.armed) {
+      this.arm();
       return;
     }
-    disarmClear();
-    var el = memoPad();
-    if (el) el.value = "";
-    memoLast = "";
-    storageRemove(MEMO_KEY);
-    storageRemove(MEMO_AT_KEY);
-    setMemoStatus("Cleared", false);
-  }
+    this.disarm();
+    if (this.pad) this.pad.value = "";
+    this.last = "";
+    storageRemove(this.key);
+    storageRemove(this.atKey);
+    this.setStatus("Cleared", false);
+  };
 
-  function loadMemo() {
-    var el = memoPad();
-    if (!el) return;
-    var saved = storageGet(MEMO_KEY);
-    var at = storageGet(MEMO_AT_KEY);
+  MemoPad.prototype.load = function () {
+    if (!this.pad) return;
+    var saved = storageGet(this.key);
+    var at = storageGet(this.atKey);
     if (saved === null || saved === "") {
-      memoLast = el.value || "";
+      this.last = this.pad.value || "";
       if (!storageOk) {
-        setMemoStatus("Cannot save", false);
-        setMemoHint("This browser blocks local saving");
+        this.setStatus("Cannot save", false);
+        this.setHint("This browser blocks local saving");
       } else {
-        setMemoStatus(el.value ? "Unsaved" : "Empty", false);
+        this.setStatus(this.pad.value ? "Unsaved" : "Empty", false);
       }
       return;
     }
-    el.value = saved;
-    memoLast = saved;
+    this.pad.value = saved;
+    this.last = saved;
     var ms = at ? parseInt(at, 10) : 0;
     if (!ms || isNaN(ms)) ms = new Date().getTime();
-    setMemoStatus("Saved " + clockStamp(ms), true);
-  }
+    this.setStatus("Saved " + clockStamp(ms), true);
+  };
 
-  function initMemo() {
-    var el = memoPad();
-    if (!el) return;
-    loadMemo();
-    el.oninput = onMemoEdit;
-    el.onkeyup = onMemoEdit;
-    el.onchange = onMemoEdit;
-    var saveBtn = document.getElementById("memoSave");
-    if (saveBtn) {
-      saveBtn.onclick = function () {
-        saveMemo();
+  MemoPad.prototype.init = function () {
+    var self = this;
+    if (!this.pad) return;
+    this.load();
+    this.pad.oninput = function () {
+      self.edit();
+    };
+    this.pad.onkeyup = function () {
+      self.edit();
+    };
+    this.pad.onchange = function () {
+      self.edit();
+    };
+    if (this.saveBtn) {
+      this.saveBtn.onclick = function () {
+        self.save();
       };
     }
-    var clearBtn = document.getElementById("memoClear");
-    if (clearBtn) clearBtn.onclick = onClearTap;
+    if (this.clearBtn) {
+      this.clearBtn.onclick = function () {
+        self.clearTap();
+      };
+    }
+  };
+
+  function initMemos() {
+    var i;
+    for (i = 0; i < MEMO_PEOPLE.length; i++) {
+      var m = new MemoPad(MEMO_PEOPLE[i]);
+      m.init();
+    }
   }
 
-  // Weather only. The memo lives on this device and is never re-fetched.
+  // Weather and clocks only. The four pads live on this device and are never re-fetched.
   function refreshAll() {
     updateClocks();
     loadWeather();
@@ -1501,11 +1570,11 @@ html, body {
 
   updateClocks();
   setInterval(updateClocks, CLOCK_TICK_MS);
-  initMemo();
+  initMemos();
   loadWeather();
   setInterval(loadWeather, WEATHER_TICK_MS);
 
-  // Keep the clock accurate after iPad sleep / tab switch; the memo is untouched.
+  // Keep the clock accurate after iPad sleep / tab switch; the pads are untouched.
   document.addEventListener("visibilitychange", function () {
     updateClocks();
     if (!xhr && (new Date().getTime() - lastOkMs) > WEATHER_TICK_MS) loadWeather();

@@ -2,13 +2,21 @@
 
 A single-page, e-ink style landscape dashboard made for an old iPad (iPad 4, iOS 10.3.3 Safari):
 
-- **Clocks** — one tall box on the left: Toronto local time (EST/EDT daylight saving calculated from UTC) as the big clock, with the date and time-zone line, and Seoul time (KST, UTC+9) on a second line under a dashed rule. Refreshed every 15 seconds.
-- **Weather** — Wasaga Beach current temperature, feels-like, humidity, wind, a one-line "Precip today" summary of when rain or snow is due for the rest of the day (hourly precipitation probability and weather codes grouped into time ranges), and a 5-day forecast from the free [Open-Meteo](https://open-meteo.com/) API, refreshed every 15 minutes. The weather box and the left column always end on the same line.
-- **Family memo** — the big panel under the clock is a note pad written directly on the page. Tap the paper, type, and every keystroke is saved to this browser's `localStorage`, so the note survives a reload, the 15-minute weather refresh, and the iPad going to sleep; the header shows when it was last saved (`SAVED DEC 13, 1:28 AM`). `SAVE` writes it again and closes the on-screen keyboard. `CLEAR` asks first (`CLEAR?`) and erases the note and its stored copy on the second tap; the question reverts after 4 seconds, and there is no browser confirm dialog. If `localStorage` is blocked the pad still works and says `CANNOT SAVE`.
+- **Left column (40%) — clocks.** Toronto local time (EST/EDT daylight saving calculated from UTC) as the big clock, with the date and time-zone line, and Seoul time (KST, UTC+9) on a second line under a dashed rule. Refreshed every 15 seconds.
+- **Left column — weather.** Wasaga Beach current temperature and conditions, feels-like, humidity, wind, today's high/low, a one-line "Precip today" summary of when rain or snow is due for the rest of the day (hourly precipitation probability and weather codes grouped into time ranges), and the 5-day forecast from the free [Open-Meteo](https://open-meteo.com/) API, refreshed every 15 minutes. Nothing was dropped to make room for the memo panel; the rows just breathe less.
+- **Right column (60%) — four family memo pads.** `FAMILY MEMO` is a 2 × 2 grid of square pads, one for Justin, Harry, Jaden and Benjamin. Each pad is its own `<textarea>` saved to this browser under its own `localStorage` key (`wasaga-beach.memo.justin` and so on, plus a `.savedAt` stamp), so one child's note can never land in another's square.
 
-The note never leaves the device: it is not fetched from the repo, not sent anywhere, and a weather refresh only redraws the weather.
+Each pad:
 
-No accounts, no trackers, and the memo is stored only on the device. It is plain HTML/CSS/ES5 JavaScript in one file, so it also runs on very old browsers (iOS 10.3.3 Safari).
+- Tap it and type: every keystroke is saved to `localStorage`, so the note survives a reload, the 15-minute weather refresh, and the iPad going to sleep. The pad header shows when it was last saved (`SAVED DEC 13, 8:55 AM`).
+- `SAVE` writes it again. `CLEAR` asks first (`CLEAR?`) and erases that pad and its stored copy on the second tap; the question reverts after 4 seconds, and there is no browser confirm dialog. Only the tapped pad is cleared.
+- If `localStorage` is blocked the pads still work and say `CANNOT SAVE`.
+
+The notes never leave the device: they are not fetched from the repo, not sent anywhere, and a weather refresh only redraws the weather.
+
+Below 721 px wide, or on any portrait screen, the page stacks into one column (clock, weather, then the four pads) and scrolls; each pad keeps a minimum height so it never squashes. Between 721 px and 900 px wide in landscape the type is held at fixed sizes instead of scaling with the viewport.
+
+No accounts, no trackers, and the notes are stored only on the device. It is plain HTML/CSS/ES5 JavaScript in one file, so it also runs on very old browsers (iOS 10.3.3 Safari).
 
 Live: https://119youjin-cloud.github.io/wasaga-dashboard/
 
