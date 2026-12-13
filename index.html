@@ -93,11 +93,6 @@ html, body {
   width: 100%;
   padding: 0;
 }
-.left-stack,
-.left-row,
-.left-cell {
-  display: block;
-}
 .box {
   background: #faf9f5;
   border: 2px solid #161614;
@@ -117,6 +112,9 @@ html, body {
 }
 
 /* ---- clock ---- */
+.box-clock {
+  position: relative;
+}
 .clock-main {
   font-family: "Courier New", Courier, monospace;
   font-size: 54px;
@@ -148,6 +146,9 @@ html, body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-top: 2px;
+}
+.clock-bottom {
+  display: block;
 }
 .clock-divider {
   border-top: 1px dashed #9d9b91;
@@ -243,7 +244,6 @@ html, body {
   color: #2b2b26;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 .weather-precip .p-label {
   display: inline-block;
@@ -336,7 +336,10 @@ html, body {
   margin-top: 3px;
 }
 
-/* ---- family memo: four pads, one per name ---- */
+/* ---- family memo: four pads, one per name.
+   The head, the writing area and the button bar are pinned inside the pad by
+   position: absolute, so old WebKit can never overlap them (flex + absolute
+   together is what broke the iPad 4). ---- */
 .box-memo {
   padding: 10px 12px 12px;
   margin-bottom: 0;
@@ -378,15 +381,9 @@ html, body {
 }
 .memo-cell {
   position: relative;
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  min-height: 176px;
+  min-height: 180px;
   margin-bottom: 9px;
-  padding: 8px 10px 8px;
+  padding: 0;
   border: 2px solid #c9c7bd;
   border-radius: 6px;
   background: #f7f6f0;
@@ -395,12 +392,13 @@ html, body {
   margin-bottom: 0;
 }
 .cell-head {
-  -webkit-box-flex: 0;
-  -webkit-flex: 0 0 auto;
-  flex: 0 0 auto;
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  right: 10px;
+  height: 22px;
   overflow: hidden;
   border-bottom: 1px solid #dedcd2;
-  padding-bottom: 4px;
 }
 .cell-name {
   float: left;
@@ -409,6 +407,7 @@ html, body {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #161614;
+  line-height: 18px;
 }
 .cell-status {
   float: right;
@@ -417,26 +416,23 @@ html, body {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #8a887e;
-  line-height: 15px;
+  line-height: 18px;
 }
 .cell-status.is-saved {
   color: #4a4a44;
 }
 .cell-body {
-  position: relative;
-  -webkit-box-flex: 1;
-  -webkit-flex: 1 1 auto;
-  flex: 1 1 auto;
-  min-height: 96px;
-  margin-top: 5px;
+  position: absolute;
+  top: 32px;
+  bottom: 42px;
+  left: 10px;
+  right: 10px;
+  min-height: 0;
 }
 .memo-pad {
   position: absolute;
   top: 0;
-  right: 0;
-  bottom: 0;
   left: 0;
-  display: block;
   width: 100%;
   height: 100%;
   min-height: 0;
@@ -460,13 +456,13 @@ html, body {
   font-weight: 400;
 }
 .cell-bar {
-  -webkit-box-flex: 0;
-  -webkit-flex: 0 0 auto;
-  flex: 0 0 auto;
+  position: absolute;
+  bottom: 7px;
+  left: 10px;
+  right: 10px;
+  height: 30px;
   overflow: hidden;
   border-top: 1px dashed #dedcd2;
-  margin-top: 5px;
-  padding-top: 5px;
 }
 .cell-hint {
   float: left;
@@ -475,10 +471,12 @@ html, body {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #8a887e;
-  line-height: 23px;
+  line-height: 26px;
+  white-space: nowrap;
 }
 .cell-btns {
   float: right;
+  padding-top: 2px;
 }
 .btn-memo {
   margin-left: 5px;
@@ -551,27 +549,31 @@ html, body {
   text-align: center;
 }
 
-/* ---- landscape / iPad wall display ---- */
+/* ---- landscape / iPad wall display -------------------------------
+   Old iPad Safari (iOS 10) sized 100% with the address bar folded away and
+   allowed a flex child with height: 100% to eat the whole screen, which pushed
+   the memo row off the bottom. Nothing here uses flex, and every block is
+   measured in percentages of the page height so the parts add up to 100%.
+   The page height itself is pinned to window.innerHeight by the script. ---- */
 @media (min-width: 721px) and (min-height: 520px) and (orientation: landscape) {
   html, body {
     height: 100%;
+    overflow: hidden;
   }
   .page {
+    position: relative;
+    width: 100%;
     height: 100%;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    padding: 14px 18px 12px;
+    padding: 0;
   }
   .topbar {
-    -webkit-box-flex: 0;
-    -webkit-flex: 0 0 auto;
-    flex: 0 0 auto;
-    padding-bottom: 7px;
-    margin-bottom: 10px;
+    position: absolute;
+    top: 1.7%;
+    left: 1.6%;
+    right: 1.6%;
+    height: 5.2%;
+    margin: 0;
+    padding-bottom: 9px;
   }
   .topbar-left {
     font-size: 15px;
@@ -586,144 +588,50 @@ html, body {
     font-size: 11px;
   }
 
-  /* top area: clock + word of the day left (40%), weather right (60%);
-     the family memo panel spans the page width underneath them */
+  /* the top row fills the page between the bar and the memo panel */
   .grid {
-    display: table;
-    table-layout: fixed;
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    top: 7.6%;
+    left: 1.6%;
+    right: 1.6%;
+    bottom: 36.4%;
+    display: block;
+    width: auto;
+    height: auto;
     min-height: 0;
-    -webkit-box-flex: 1;
-    -webkit-flex: 1 1 auto;
-    flex: 1 1 auto;
-    border-collapse: separate;
-    border-spacing: 0;
   }
   .col-left {
-    display: table-cell;
-    width: 40%;
-    vertical-align: top;
-    padding-right: 6px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 39.5%;
+    display: block;
+    padding: 0;
   }
   .col-right {
-    display: table-cell;
-    width: 60%;
-    vertical-align: top;
-    padding-left: 6px;
-  }
-  .left-stack {
-    display: table;
-    width: 100%;
-    height: 100%;
-    table-layout: fixed;
-  }
-  .left-row {
-    display: table-row;
-  }
-  .left-cell {
-    display: table-cell;
-    vertical-align: top;
-  }
-  .left-row-bottom .left-cell {
-    height: 100%;
-  }
-
-  /* clock sits on top of the left column, the word of the day takes the rest */
-  .box-clock {
-    margin-bottom: 8px;
-    padding: 1.5vh 1.4vw 1.4vh;
-  }
-  .box-word {
-    height: 100%;
-    margin-bottom: 0;
-    padding: 1.4vh 1.2vw 1.2vh;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-  }
-  .box-word .box-title {
-    -webkit-box-flex: 0;
-    -webkit-flex: 0 0 auto;
-    flex: 0 0 auto;
-  }
-  .word-body {
-    -webkit-box-flex: 1;
-    -webkit-flex: 1 1 auto;
-    flex: 1 1 auto;
-    min-height: 0;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 41%;
+    width: auto;
+    display: block;
     padding: 0;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    -webkit-box-pack: center;
-    -webkit-justify-content: center;
-    justify-content: center;
-    -webkit-box-align: center;
-    -webkit-align-items: center;
-    align-items: center;
-  }
-  .word-word {
-    font-size: 7.6vh;
-  }
-  .word-word.w-2 {
-    font-size: 9vh;
-  }
-  .word-word.w-3 {
-    font-size: 7.6vh;
-  }
-  .word-word.w-4 {
-    font-size: 6.5vh;
-  }
-  .word-word.w-long {
-    font-size: 5.4vh;
-  }
-  .word-line {
-    margin-top: 0.8vh;
-  }
-  .word-roman {
-    font-size: 1.5vw;
-  }
-  .word-eng {
-    font-size: 1.05vw;
-  }
-  .word-foot {
-    -webkit-box-flex: 0;
-    -webkit-flex: 0 0 auto;
-    flex: 0 0 auto;
-    font-size: 0.8vw;
-    margin-top: 0.8vh;
-    padding-top: 0.8vh;
-  }
-  .box-weather {
-    height: 100%;
-    margin-bottom: 0;
-    padding: 1.5vh 1.4vw 1.3vh;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-  }
-  .forecast-wrap {
-    -webkit-box-flex: 1;
-    -webkit-flex: 1 1 auto;
-    flex: 1 1 auto;
-    overflow: hidden;
-  }
-  .forecast-table {
-    height: 100%;
   }
 
+  /* clock card: 63% of the column, the Seoul line sits on its bottom edge */
+  .box-clock {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 63%;
+    margin: 0;
+    padding: 1.4vh 1.2vw 1.1vh;
+  }
   .clock-main {
-    font-size: 11vh;
+    font-size: 14vh;
   }
   .clock-ampm {
     font-size: 1.9vw;
@@ -731,37 +639,136 @@ html, body {
     margin-left: 0.5vw;
   }
   .date-line {
-    font-size: 1.55vw;
-    margin-top: 0.9vh;
+    font-size: 1.5vw;
+    margin-top: 0.7vh;
   }
   .tz-note {
-    font-size: 0.92vw;
-    margin-top: 0.3vh;
+    font-size: 0.9vw;
+    margin-top: 0.2vh;
+  }
+  .clock-bottom {
+    position: absolute;
+    left: 1.2vw;
+    right: 1.2vw;
+    bottom: 1.1vh;
   }
   .clock-divider {
-    margin: 1.1vh 0 0.9vh;
+    margin: 0 0 0.8vh;
   }
   .seoul-city {
-    font-size: 0.92vw;
+    font-size: 0.9vw;
   }
   .seoul-time {
-    font-size: 2.4vw;
+    font-size: 2.3vw;
   }
   .seoul-ampm {
-    font-size: 1vw;
+    font-size: 0.95vw;
   }
   .seoul-day {
-    font-size: 1.05vw;
+    font-size: 1vw;
     margin-left: 0.6vw;
   }
 
+  /* the daily word: a low card under the clock */
+  .box-word {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 32%;
+    margin: 0;
+    padding: 1.1vh 1.2vw 0.9vh;
+    display: block;
+  }
+  .box-word .box-title {
+    padding-bottom: 0.5vh;
+    margin-bottom: 0.7vh;
+  }
+  .word-body {
+    padding: 0.5vh 0 0;
+  }
+  .word-word {
+    font-size: 7.6vh;
+    line-height: 1.05;
+  }
+  .word-word.w-2 {
+    font-size: 7.6vh;
+  }
+  .word-word.w-3 {
+    font-size: 6.8vh;
+  }
+  .word-word.w-4 {
+    font-size: 5.9vh;
+  }
+  .word-word.w-long {
+    font-size: 4.8vh;
+  }
+  .word-line {
+    margin-top: 0.4vh;
+  }
+  .word-roman {
+    font-size: 1.4vw;
+  }
+  .word-eng {
+    font-size: 1vw;
+  }
+  .word-foot {
+    display: none;
+  }
+
+  /* weather card: title, today, forecast, footer pinned in place */
+  .box-weather {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
   .box-title {
     font-size: 0.95vw;
     padding-bottom: 0.6vh;
-    margin-bottom: 0.9vh;
+    margin-bottom: 0;
+  }
+  .box-weather .box-title {
+    position: absolute;
+    top: 1.2vh;
+    left: 1.2vw;
+    right: 1.2vw;
+  }
+  .weather-now {
+    position: absolute;
+    top: 4.7vh;
+    left: 1.2vw;
+    right: 1.2vw;
+    height: 16.8vh;
+    padding-bottom: 0.6vh;
+  }
+  .forecast-wrap {
+    position: absolute;
+    top: 22.4vh;
+    left: 1.2vw;
+    right: 1.2vw;
+    bottom: 5.2vh;
+    overflow: hidden;
+  }
+  .foot {
+    position: absolute;
+    bottom: 3.1vh;
+    left: 1.2vw;
+    right: 1.2vw;
+    margin: 0;
+  }
+  .status-msg {
+    position: absolute;
+    bottom: 1.2vh;
+    left: 1.2vw;
+    right: 1.2vw;
+    margin: 0;
   }
   .weather-temp {
-    font-size: 5.9vw;
+    font-size: 5.6vw;
   }
   .weather-cond {
     font-size: 1.4vw;
@@ -787,15 +794,16 @@ html, body {
     margin-right: 0.5vw;
   }
   .forecast-table {
-    margin-top: 0.2vh;
+    margin-top: 0;
+    height: 100%;
   }
   .forecast-table th {
     font-size: 0.85vw;
-    padding: 0.7vh 0.3vw 0.5vh;
+    padding: 0.6vh 0.3vw 0.5vh;
   }
   .forecast-table td {
     font-size: 1.15vw;
-    padding: 0.6vh 0.3vw;
+    padding: 0.5vh 0.3vw;
   }
   .forecast-table td.temps {
     font-size: 1.25vw;
@@ -803,36 +811,23 @@ html, body {
   .forecast-table td.day span {
     font-size: 0.9vw;
   }
-  .foot {
-    font-size: 0.82vw;
-    margin-top: 0.6vh;
-  }
-  .status-msg {
-    font-size: 0.82vw;
-    margin-top: 0.3vh;
-  }
 
-  /* memo panel spans the page under the clock and the weather: one row of four pads */
+  /* family memo: one row of four pads along the bottom edge */
   .box-memo {
-    -webkit-box-flex: 0;
-    -webkit-flex: 0 0 auto;
-    flex: 0 0 auto;
-    height: 34vh;
-    margin-top: 10px;
-    margin-bottom: 0;
-    padding: 1.4vh 1.2vw 1.3vh;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
+    position: absolute;
+    left: 1.6%;
+    right: 1.6%;
+    bottom: 1.6%;
+    height: 34%;
+    margin: 0;
+    padding: 0;
   }
   .memo-head {
-    -webkit-box-flex: 0;
-    -webkit-flex: 0 0 auto;
-    flex: 0 0 auto;
-    padding-bottom: 0.7vh;
+    position: absolute;
+    top: 1.2vh;
+    left: 1.2vw;
+    right: 1.2vw;
+    padding-bottom: 0.6vh;
   }
   .memo-title {
     font-size: 1.05vw;
@@ -842,61 +837,69 @@ html, body {
     line-height: 1.35vw;
   }
   .memo-grid {
-    position: relative;
-    -webkit-box-flex: 1;
-    -webkit-flex: 1 1 auto;
-    flex: 1 1 auto;
-    min-height: 0;
-    margin-top: 0.9vh;
+    position: absolute;
+    top: 4.8vh;
+    left: 1.2vw;
+    right: 1.2vw;
+    bottom: 1.1vh;
+    margin: 0;
   }
   .memo-cell {
-    position: absolute;
-    top: 0;
-    bottom: 0;
+    position: relative;
+    float: left;
     width: 23.9%;
-    margin: 0;
-    padding: 0.9vh 0.8vw;
+    height: 100%;
+    min-height: 0;
+    margin: 0 0 0 1.4%;
+    padding: 0;
   }
   .memo-c1 {
-    left: 0;
-  }
-  .memo-c2 {
-    left: 25.33%;
-  }
-  .memo-c3 {
-    left: 50.67%;
-  }
-  .memo-c4 {
-    right: 0;
+    margin-left: 0;
   }
   .cell-head {
-    padding-bottom: 0.5vh;
+    top: 5px;
+    left: 9px;
+    right: 9px;
+    height: 21px;
+    padding-bottom: 0;
   }
   .cell-name {
-    font-size: 1.1vw;
+    font-size: 1.05vw;
+    line-height: 16px;
   }
   .cell-status {
-    font-size: 0.82vw;
-    line-height: 1.25vw;
+    font-size: 0.8vw;
+    line-height: 16px;
   }
   .cell-body {
-    margin-top: 0.6vh;
-    min-height: 0;
+    top: 27px;
+    bottom: 39px;
+    left: 9px;
+    right: 9px;
+    margin: 0;
   }
   .memo-pad {
     font-size: 1.5vw;
   }
   .cell-bar {
-    margin-top: 0.6vh;
-    padding-top: 0.6vh;
+    bottom: 3px;
+    left: 9px;
+    right: 9px;
+    height: 31px;
+    margin: 0;
+    padding-top: 0;
   }
   .cell-hint {
     font-size: 0.78vw;
-    line-height: 2.9vh;
+    line-height: 27px;
+    white-space: nowrap;
+  }
+  .cell-btns {
+    padding-top: 2px;
   }
   .btn-memo {
     margin-left: 0.5vw;
-    padding: 0.75vh 0.9vw;
+    padding: 0.6vh 0.9vw;
     font-size: 0.95vw;
   }
 }
@@ -911,10 +914,10 @@ html, body {
   }
   .cell-status {
     font-size: 8.5px;
-    line-height: 14px;
+    line-height: 16px;
   }
   .cell-hint {
-    line-height: 22px;
+    line-height: 27px;
   }
   .btn-memo {
     padding: 3px 7px;
@@ -944,13 +947,6 @@ html, body {
   .forecast-table th {
     font-size: 8px;
   }
-  .clock-main {
-    font-size: 60px;
-  }
-  .clock-ampm {
-    font-size: 14px;
-    top: 5px;
-  }
   .date-line {
     font-size: 14px;
   }
@@ -959,13 +955,10 @@ html, body {
   }
 }
 
-/* ---- portrait / phone: one column, pads keep their size and the page flows ---- */
+/* ---- portrait / phone: one column, the pads keep their size and the page flows ---- */
 @media (max-width: 720px), (orientation: portrait) {
   .memo-cell {
-    min-height: 180px;
-  }
-  .cell-body {
-    min-height: 110px;
+    min-height: 190px;
   }
 }
 
@@ -1039,9 +1032,6 @@ html, body {
   .memo-cell {
     min-height: 250px;
   }
-  .cell-body {
-    min-height: 160px;
-  }
   .cell-name {
     font-size: 13px;
   }
@@ -1097,171 +1087,160 @@ html, body {
   </div>
 
   <div class="grid">
+
     <div class="col-left">
-      <div class="left-stack">
 
-        <div class="left-row left-row-top">
-          <div class="left-cell">
-
-            <div class="box box-clock">
-              <div class="box-title">Local Time</div>
-              <div class="clock-main"><span id="torontoTime">--:--</span><span class="clock-ampm" id="torontoAmPm"></span></div>
-              <div class="date-line" id="torontoDate">&nbsp;</div>
-              <div class="tz-note" id="torontoZone">Toronto &middot; Eastern Time</div>
-              <div class="clock-divider"></div>
-              <div class="seoul-line">
-                <span class="seoul-city">Seoul (KST)</span>
-                <span class="seoul-dot">&middot;</span>
-                <span class="seoul-time" id="seoulTime">--:--</span><span class="seoul-ampm" id="seoulAmPm"></span>
-                <span class="seoul-day" id="seoulDay">&nbsp;</span>
-              </div>
-            </div>
-
+      <div class="box box-clock">
+        <div class="box-title">Local Time</div>
+        <div class="clock-main"><span id="torontoTime">--:--</span><span class="clock-ampm" id="torontoAmPm"></span></div>
+        <div class="date-line" id="torontoDate">&nbsp;</div>
+        <div class="tz-note" id="torontoZone">Toronto &middot; Eastern Time</div>
+        <div class="clock-bottom">
+          <div class="clock-divider"></div>
+          <div class="seoul-line">
+            <span class="seoul-city">Seoul (KST)</span>
+            <span class="seoul-dot">&middot;</span>
+            <span class="seoul-time" id="seoulTime">--:--</span><span class="seoul-ampm" id="seoulAmPm"></span>
+            <span class="seoul-day" id="seoulDay">&nbsp;</span>
           </div>
         </div>
-
-        <div class="left-row left-row-bottom">
-          <div class="left-cell">
-
-            <div class="box box-word">
-              <div class="box-title">Today&rsquo;s Korean Word</div>
-              <div class="word-body">
-                <div class="word-word" id="kwWord" lang="ko">--</div>
-                <div class="word-line"><span class="word-roman" id="kwRoman">--</span><span class="word-sep">&middot;</span><span class="word-eng" id="kwEng">--</span></div>
-              </div>
-              <div class="word-foot" id="kwNote">A new word every day &middot; for the kids</div>
-            </div>
-
-          </div>
-        </div>
-
       </div>
+
+      <div class="box box-word">
+        <div class="box-title">Today&rsquo;s Korean Word</div>
+        <div class="word-body">
+          <div class="word-word" id="kwWord" lang="ko">--</div>
+          <div class="word-line"><span class="word-roman" id="kwRoman">--</span><span class="word-sep">&middot;</span><span class="word-eng" id="kwEng">--</span></div>
+        </div>
+        <div class="word-foot" id="kwNote">A new word every day &middot; for the kids</div>
+      </div>
+
     </div>
 
     <div class="col-right">
 
-            <div class="box box-weather">
-              <div class="box-title">Weather &middot; Wasaga Beach</div>
+      <div class="box box-weather">
+        <div class="box-title">Weather &middot; Wasaga Beach</div>
 
-              <div class="weather-now">
-                <div class="weather-temp-wrap">
-                  <div class="weather-temp" id="wTemp">--&deg;</div>
-                  <div class="weather-cond" id="wCond">Loading&hellip;</div>
-                </div>
-                <div class="weather-meta" id="wMeta">
-                  <div><span class="m-label">Feels like</span> <b id="wFeels">--&deg;</b></div>
-                  <div><span class="m-label">Humidity</span> <b id="wHum">--%</b></div>
-                  <div><span class="m-label">Wind</span> <b id="wWind">-- km/h</b></div>
-                  <div><span class="m-label">Today</span> <b id="wToday">--&deg; / --&deg;</b></div>
-                </div>
-                <div class="weather-precip" id="wPrecip"><span class="p-label">Precip today</span>--</div>
-              </div>
+        <div class="weather-now">
+          <div class="weather-temp-wrap">
+            <div class="weather-temp" id="wTemp">--&deg;</div>
+            <div class="weather-cond" id="wCond">Loading&hellip;</div>
+          </div>
+          <div class="weather-meta" id="wMeta">
+            <div><span class="m-label">Feels like</span> <b id="wFeels">--&deg;</b></div>
+            <div><span class="m-label">Humidity</span> <b id="wHum">--%</b></div>
+            <div><span class="m-label">Wind</span> <b id="wWind">-- km/h</b></div>
+            <div><span class="m-label">Today</span> <b id="wToday">--&deg; / --&deg;</b></div>
+          </div>
+          <div class="weather-precip" id="wPrecip"><span class="p-label">Precip today</span>--</div>
+        </div>
 
-              <div class="forecast-wrap">
-                <table class="forecast-table">
-                  <thead>
-                    <tr>
-                      <th>Day</th>
-                      <th>Conditions</th>
-                      <th style="text-align:right;">Rain</th>
-                      <th style="text-align:right;">High / Low</th>
-                    </tr>
-                  </thead>
-                  <tbody id="wForecast">
-                    <tr><td class="day">--</td><td class="cond">Waiting for data</td><td class="pop">--%</td><td class="temps">--&deg; / --&deg;</td></tr>
-                  </tbody>
-                </table>
-              </div>
+        <div class="forecast-wrap">
+          <table class="forecast-table">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Conditions</th>
+                <th style="text-align:right;">Rain</th>
+                <th style="text-align:right;">High / Low</th>
+              </tr>
+            </thead>
+            <tbody id="wForecast">
+              <tr><td class="day">--</td><td class="cond">Waiting for data</td><td class="pop">--%</td><td class="temps">--&deg; / --&deg;</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-              <div class="foot">
-                <span class="foot-left" id="wUpdated">Not updated yet</span>
-                <span class="foot-right">Data: <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></span>
-              </div>
-              <div class="status-msg" id="statusMsg">Auto-refresh every 15 min</div>
-            </div>
+        <div class="foot">
+          <span class="foot-left" id="wUpdated">Not updated yet</span>
+          <span class="foot-right">Data: <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></span>
+        </div>
+        <div class="status-msg" id="statusMsg">Auto-refresh every 15 min</div>
+      </div>
 
     </div>
 
   </div>
 
   <div class="box box-memo">
-        <div class="memo-head">
-          <div class="memo-title"><span class="memo-pin"></span>Family Memo</div>
-          <div class="memo-note">One pad each &middot; saved on this iPad</div>
+    <div class="memo-head">
+      <div class="memo-title"><span class="memo-pin"></span>Family Memo</div>
+      <div class="memo-note">One pad each &middot; saved on this iPad</div>
+    </div>
+
+    <div class="memo-grid">
+
+      <div class="memo-cell memo-c1">
+        <div class="cell-head">
+          <span class="cell-name">Justin</span>
+          <span class="cell-status" id="memoStatusJustin">Empty</span>
         </div>
-
-        <div class="memo-grid">
-
-          <div class="memo-cell memo-c1">
-            <div class="cell-head">
-              <span class="cell-name">Justin</span>
-              <span class="cell-status" id="memoStatusJustin">Empty</span>
-            </div>
-            <div class="cell-body">
-              <textarea class="memo-pad" id="memoJustin" placeholder="Justin's note" autocapitalize="sentences" autocorrect="on" spellcheck="false"></textarea>
-            </div>
-            <div class="cell-bar">
-              <span class="cell-hint" id="memoHintJustin">Auto-saves</span>
-              <span class="cell-btns">
-                <button type="button" class="btn btn-memo" id="memoSaveJustin">Save</button>
-                <button type="button" class="btn btn-memo" id="memoClearJustin">Clear</button>
-              </span>
-            </div>
-          </div>
-
-          <div class="memo-cell memo-c2">
-            <div class="cell-head">
-              <span class="cell-name">Harry</span>
-              <span class="cell-status" id="memoStatusHarry">Empty</span>
-            </div>
-            <div class="cell-body">
-              <textarea class="memo-pad" id="memoHarry" placeholder="Harry's note" autocapitalize="sentences" autocorrect="on" spellcheck="false"></textarea>
-            </div>
-            <div class="cell-bar">
-              <span class="cell-hint" id="memoHintHarry">Auto-saves</span>
-              <span class="cell-btns">
-                <button type="button" class="btn btn-memo" id="memoSaveHarry">Save</button>
-                <button type="button" class="btn btn-memo" id="memoClearHarry">Clear</button>
-              </span>
-            </div>
-          </div>
-
-          <div class="memo-cell memo-c3">
-            <div class="cell-head">
-              <span class="cell-name">Jaden</span>
-              <span class="cell-status" id="memoStatusJaden">Empty</span>
-            </div>
-            <div class="cell-body">
-              <textarea class="memo-pad" id="memoJaden" placeholder="Jaden's note" autocapitalize="sentences" autocorrect="on" spellcheck="false"></textarea>
-            </div>
-            <div class="cell-bar">
-              <span class="cell-hint" id="memoHintJaden">Auto-saves</span>
-              <span class="cell-btns">
-                <button type="button" class="btn btn-memo" id="memoSaveJaden">Save</button>
-                <button type="button" class="btn btn-memo" id="memoClearJaden">Clear</button>
-              </span>
-            </div>
-          </div>
-
-          <div class="memo-cell memo-c4">
-            <div class="cell-head">
-              <span class="cell-name">Benjamin</span>
-              <span class="cell-status" id="memoStatusBenjamin">Empty</span>
-            </div>
-            <div class="cell-body">
-              <textarea class="memo-pad" id="memoBenjamin" placeholder="Benjamin's note" autocapitalize="sentences" autocorrect="on" spellcheck="false"></textarea>
-            </div>
-            <div class="cell-bar">
-              <span class="cell-hint" id="memoHintBenjamin">Auto-saves</span>
-              <span class="cell-btns">
-                <button type="button" class="btn btn-memo" id="memoSaveBenjamin">Save</button>
-                <button type="button" class="btn btn-memo" id="memoClearBenjamin">Clear</button>
-              </span>
-            </div>
-          </div>
-
+        <div class="cell-body">
+          <textarea class="memo-pad" id="memoJustin" placeholder="Justin's note" autocapitalize="sentences" autocorrect="on" spellcheck="false"></textarea>
+        </div>
+        <div class="cell-bar">
+          <span class="cell-hint" id="memoHintJustin">Auto-saves</span>
+          <span class="cell-btns">
+            <button type="button" class="btn btn-memo" id="memoSaveJustin">Save</button>
+            <button type="button" class="btn btn-memo" id="memoClearJustin">Clear</button>
+          </span>
         </div>
       </div>
+
+      <div class="memo-cell memo-c2">
+        <div class="cell-head">
+          <span class="cell-name">Harry</span>
+          <span class="cell-status" id="memoStatusHarry">Empty</span>
+        </div>
+        <div class="cell-body">
+          <textarea class="memo-pad" id="memoHarry" placeholder="Harry's note" autocapitalize="sentences" autocorrect="on" spellcheck="false"></textarea>
+        </div>
+        <div class="cell-bar">
+          <span class="cell-hint" id="memoHintHarry">Auto-saves</span>
+          <span class="cell-btns">
+            <button type="button" class="btn btn-memo" id="memoSaveHarry">Save</button>
+            <button type="button" class="btn btn-memo" id="memoClearHarry">Clear</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="memo-cell memo-c3">
+        <div class="cell-head">
+          <span class="cell-name">Jaden</span>
+          <span class="cell-status" id="memoStatusJaden">Empty</span>
+        </div>
+        <div class="cell-body">
+          <textarea class="memo-pad" id="memoJaden" placeholder="Jaden's note" autocapitalize="sentences" autocorrect="on" spellcheck="false"></textarea>
+        </div>
+        <div class="cell-bar">
+          <span class="cell-hint" id="memoHintJaden">Auto-saves</span>
+          <span class="cell-btns">
+            <button type="button" class="btn btn-memo" id="memoSaveJaden">Save</button>
+            <button type="button" class="btn btn-memo" id="memoClearJaden">Clear</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="memo-cell memo-c4">
+        <div class="cell-head">
+          <span class="cell-name">Benjamin</span>
+          <span class="cell-status" id="memoStatusBenjamin">Empty</span>
+        </div>
+        <div class="cell-body">
+          <textarea class="memo-pad" id="memoBenjamin" placeholder="Benjamin's note" autocapitalize="sentences" autocorrect="on" spellcheck="false"></textarea>
+        </div>
+        <div class="cell-bar">
+          <span class="cell-hint" id="memoHintBenjamin">Auto-saves</span>
+          <span class="cell-btns">
+            <button type="button" class="btn btn-memo" id="memoSaveBenjamin">Save</button>
+            <button type="button" class="btn btn-memo" id="memoClearBenjamin">Clear</button>
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
 
 </div>
 
@@ -1704,7 +1683,7 @@ html, body {
       else this.setStatus("Empty", false);
     } else {
       this.setStatus("Cannot save", false);
-      this.setHint("This browser blocks local saving");
+      this.setHint("Saving blocked");
     }
     return ok;
   };
@@ -1766,7 +1745,7 @@ html, body {
       this.last = this.pad.value || "";
       if (!storageOk) {
         this.setStatus("Cannot save", false);
-        this.setHint("This browser blocks local saving");
+        this.setHint("Saving blocked");
       } else {
         this.setStatus(this.pad.value ? "Unsaved" : "Empty", false);
       }
@@ -1817,6 +1796,32 @@ html, body {
     updateClocks();
     loadWeather();
   }
+
+  // Old iPad Safari lays the page out at the height with the address bar folded
+  // away and only shows the part above it, which pushed the memo row off the
+  // screen. Pin the page to the height the user can actually see.
+  function pinHeight() {
+    var h = 0;
+    var w = 0;
+    try { h = window.innerHeight; } catch (e1) { h = 0; }
+    try { w = window.innerWidth; } catch (e2) { w = 0; }
+    if (w >= 721 && w > h && h > 400) {
+      document.documentElement.style.height = h + "px";
+      document.body.style.height = h + "px";
+    } else {
+      document.documentElement.style.height = "";
+      document.body.style.height = "";
+    }
+  }
+
+  pinHeight();
+  window.onresize = pinHeight;
+  if (window.addEventListener) {
+    window.addEventListener("orientationchange", function () {
+      setTimeout(pinHeight, 300);
+    }, false);
+  }
+  setTimeout(pinHeight, 600);
 
   document.getElementById("refreshBtn").onclick = refreshAll;
 
