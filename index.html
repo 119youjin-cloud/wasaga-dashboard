@@ -2405,18 +2405,29 @@ html.is-night .alarm-stop:active {
     syncNight();
   }
 
-  /* minutes past midnight at the Toronto wall clock, worked out from UTC the
-     same way the clock above is, so the iPad's own time zone never matters */
-  function torontoMinutes(nowMs) {
+  /* the Toronto wall clock, worked out from UTC the same way the big clock
+     above is, so the iPad's own time zone and daylight saving never matter */
+  function torontoNow(nowMs) {
     var tor = new Date(nowMs + (isTorontoDST(nowMs) ? -4 : -5) * 3600000);
-    return tor.getUTCHours() * 60 + tor.getUTCMinutes();
+    return {
+      day: Date.UTC(tor.getUTCFullYear(), tor.getUTCMonth(), tor.getUTCDate()) / 86400000,
+      min: tor.getUTCHours() * 60 + tor.getUTCMinutes()
+    };
   }
 
-  /* "night" from 22:00 to 06:30, "day" for the rest of the day */
-  function dayPart(nowMs) {
-    var m = torontoMinutes(nowMs);
-    if (m >= NIGHT_FROM_MIN || m < NIGHT_TO_MIN) return "night";
-    return "day";
+  /* one name per stretch between the two boundaries: the evening of a date for
+     the dark stretch (the part after midnight belongs to the evening before),
+     and the date itself for the bright one. A name that differs from the last
+     look means 22:00 or 06:30 has passed. */
+  function dayPartName(nowMs) {
+    var t = torontoNow(nowMs);
+    if (t.min < NIGHT_TO_MIN) return (t.day - 1) + "n";
+    if (t.min >= NIGHT_FROM_MIN) return t.day + "n";
+    return t.day + "d";
+  }
+
+  function isNightName(part) {
+    return part.charAt(part.length - 1) === "n";
   }
 
   function paintNight(on) {
@@ -2435,20 +2446,20 @@ html.is-night .alarm-stop:active {
     }
   }
 
-  // Follow the clock unless NIGHT was pressed in this part of the day; a part
-  // of the day that differs from the last one (22:00 or 06:30 passing) drops
+  // Follow the clock unless NIGHT was pressed in this stretch of the day; a
+  // different stretch (22:00 or 06:30 passing, even while the iPad slept) drops
   // the hand switch and hands the page back to the schedule.
   function syncNight() {
-    var part = dayPart(new Date().getTime());
+    var part = dayPartName(new Date().getTime());
     if (part !== nightPart) {
       nightPart = part;
       nightHand = null;
     }
-    paintNight(nightHand === null ? part === "night" : nightHand);
+    paintNight(nightHand === null ? isNightName(part) : nightHand);
   }
 
   function toggleNight() {
-    var part = dayPart(new Date().getTime());
+    var part = dayPartName(new Date().getTime());
     if (part !== nightPart) {
       nightPart = part;
       nightHand = null;
