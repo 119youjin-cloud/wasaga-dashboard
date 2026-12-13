@@ -3,7 +3,7 @@
 A single-page, e-ink style landscape dashboard made for an old iPad (iPad 4, iOS 10.3.3 Safari):
 
 - **Top row, left column (34%).** Toronto local time (EST/EDT daylight saving calculated from UTC) as the big clock, the date spelled out in full (`Sunday, December 13, 2026`) so the children learn it, a dashed rule, and the Seoul time in Korean (`서울 · 오후 12:20 (12월 14일 월요일)`). Refreshed every 15 seconds. Under it, **Today's Korean Word**: one of 56 basic words (`눈 · nun · Snow`) picked from the built-in `KOREAN_WORDS` list by the local date, so the children get a new word every midnight.
-- **Top row, middle column (42%) — weather.** Wasaga Beach current temperature and conditions, feels-like, humidity, wind, today's high/low, **the next four 3-hour time slots as four small cards** (time, a 18px line icon for the sky, the degrees and the rain chance), the 5-day forecast from the free [Open-Meteo](https://open-meteo.com/) API, refreshed every 15 minutes, and one footer line (`Updated Dec 13, 9:30 AM · LIVE · auto-refresh every 15 min` … `Data: Open-Meteo`).
+- **Top row, middle column (42%) — weather.** Wasaga Beach current temperature and conditions, feels-like, humidity, wind, today's high/low, **the next four 3-hour time slots as four small cards in two lines each** (the time beside an 18px line icon for the sky, then the degrees beside the rain chance), **the 5-day forecast from tomorrow** (Mon–Fri, Open-Meteo asked for 6 days and today skipped, since today is the big reading above), refreshed every 15 minutes, and one footer line (`Updated Dec 13, 9:30 AM · LIVE · auto-refresh every 15 min` … `Data: Open-Meteo`).
 - **Top row, right column (22%) — four kids timers.** `KIDS TIMERS` holds one cell per child, top to bottom: Justin (원준), Harry (현서), Jaden (민서), Benjamin (서준). A cell shows the time left (`MM:SS`), its state (`TAP TO SET`, `RUNNING`, `PAUSED`, `READY`, `TIME'S UP`) and the time used today (`TODAY 20M`).
 - **Bottom of the page, full width (27% of the height) — four memo pads.** No header line: just one row of four equal pads at the top of the panel, English and Korean names; each pad writes as you type and has a two-tap `CLEAR`, with room under it so the button never meets the bezel.
 
@@ -24,7 +24,7 @@ Tap a cell and the big timer for that child opens: `JUSTIN'S TIMER 원준`, the 
 Each pad:
 
 - Tap it and type: every keystroke is saved to `localStorage`, so the note survives a reload, the 15-minute weather refresh, and the iPad going to sleep. The pad header shows when it was last saved (`SAVED DEC 13, 8:55 AM`).
-- `CLEAR` asks first (`CLEAR?`) and erases that pad and its stored copy on the second tap; the question reverts after 4 seconds, and there is no browser confirm dialog. Only the tapped pad is cleared.
+- `CLEAR` asks first (`CLEAR?`) and erases that pad and its stored copy on the second tap; the question reverts after 4 seconds, and there is no browser confirm dialog. Only the tapped pad is cleared. The button is a small fixed box (`box-sizing: border-box`, 10px type, 3px 8px padding) inside a bar that no longer clips, because iOS 10 Safari draws a button taller than its padding suggests and used to cut the bottom frame off.
 - If `localStorage` is blocked the pads still work and say `CANNOT SAVE`.
 
 The notes never leave the device: they are not fetched from the repo, not sent anywhere, and a weather refresh only redraws the weather. The Korean word comes from the page itself, so it needs no network either.

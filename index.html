@@ -260,7 +260,7 @@ html, body {
 .forecast-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 2px;
+  margin-top: 8px;
 }
 .forecast-table th {
   font-size: 9px;
@@ -338,7 +338,10 @@ html, body {
   margin: 2px 0 0;
 }
 
-/* ---- the next few hours: four small cards, one per time slot ---- */
+/* ---- the next few hours: four small cards, two compact lines each.
+   Line 1 is the time and the sky icon side by side, line 2 the degrees and
+   the rain chance, so the strip is half the height it was and the weekly
+   table below it gets the room. ---- */
 .hour-strip {
   overflow: hidden;
   margin-top: 6px;
@@ -356,8 +359,15 @@ html, body {
 .hr-c1 {
   border-left: 0;
 }
-.hr-t {
+.hr-top {
   display: block;
+  height: 18px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.hr-t {
+  display: inline-block;
+  vertical-align: middle;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -366,9 +376,11 @@ html, body {
   white-space: nowrap;
 }
 .hr-icon {
-  display: block;
-  height: 20px;
-  margin: 3px auto 2px;
+  display: inline-block;
+  vertical-align: middle;
+  width: 18px;
+  height: 18px;
+  margin-left: 4px;
 }
 .hr-icon svg {
   display: block;
@@ -376,18 +388,21 @@ html, body {
   height: 18px;
   margin: 0 auto;
 }
+.hr-bot {
+  display: block;
+  line-height: 1.15;
+  white-space: nowrap;
+}
 .hr-deg {
   font-family: "Courier New", Courier, monospace;
   font-size: 15px;
   font-weight: 700;
-  line-height: 1.1;
 }
 .hr-pop {
-  display: block;
+  margin-left: 5px;
   font-size: 8.5px;
   font-weight: 700;
   color: #6b6960;
-  line-height: 1.2;
 }
 
 /* ---- family memo: four pads, one per name.
@@ -519,11 +534,14 @@ html, body {
 }
 .cell-bar {
   position: absolute;
-  bottom: 7px;
+  bottom: 6px;
   left: 10px;
   right: 10px;
   height: 26px;
-  overflow: hidden;
+  /* old iOS Safari draws a button a few pixels taller than its padding
+     suggests; with the bar clipping that cut the bottom frame off. The bar
+     no longer clips, and the button below is fixed to a small box. */
+  overflow: visible;
   border-top: 1px dashed #dedcd2;
 }
 .cell-hint {
@@ -544,6 +562,18 @@ html, body {
   margin-left: 5px;
   padding: 3px 9px;
   font-size: 9.5px;
+}
+/* the Clear button: one small, exactly measured box. Written as .btn.clear-btn
+   so it outranks every .btn-memo size rule: iOS 10 Safari draws a button a
+   little taller than its padding suggests, and that overran the bar. */
+.btn.clear-btn {
+  box-sizing: border-box;
+  height: auto;
+  padding: 3px 8px;
+  font-size: 10px;
+  line-height: 1.1;
+  vertical-align: top;
+  white-space: nowrap;
 }
 .btn-armed,
 .btn-armed:active {
@@ -1170,40 +1200,48 @@ html, body {
     height: 10.6vh;
     padding-bottom: 0.6vh;
   }
-  /* the next hours sit in the band the precip line leaves free */
+  /* the next hours sit in the band the precip line leaves free: two lines,
+     with a clear gap under the dashed rule so nothing touches it */
   .hour-strip {
     position: absolute;
-    top: 15.4vh;
+    top: 16.5vh;
     left: 1.2vw;
     right: 1.2vw;
     margin: 0;
     padding-top: 0;
     border-top: 0;
-    height: 9.6vh;
+    height: 5.9vh;
   }
   .hr-cell {
     padding: 0 0.25vw;
+  }
+  .hr-top {
+    height: 2.7vh;
+    line-height: 2.7vh;
   }
   .hr-t {
     font-size: 0.8vw;
   }
   .hr-icon {
-    height: 1.9vw;
-    margin: 0.5vh auto 0.3vh;
+    width: 1.6vw;
+    height: 1.6vw;
+    margin-left: 0.35vw;
   }
   .hr-icon svg {
-    width: 1.7vw;
-    height: 1.7vw;
+    width: 1.6vw;
+    height: 1.6vw;
   }
   .hr-deg {
     font-size: 1.35vw;
   }
   .hr-pop {
     font-size: 0.78vw;
+    margin-left: 0.45vw;
   }
+  /* the 2-line hour strip frees 3 vh, and the weekly table starts there */
   .forecast-wrap {
     position: absolute;
-    top: 26.2vh;
+    top: 23.3vh;
     left: 1.2vw;
     right: 1.2vw;
     bottom: 5.4vh;
@@ -1343,9 +1381,10 @@ html, body {
     bottom: 6px;
     left: 9px;
     right: 9px;
-    height: 24px;
+    height: 26px;
     margin: 0;
     padding-top: 0;
+    overflow: visible;
   }
   .cell-hint {
     font-size: 0.78vw;
@@ -1737,10 +1776,10 @@ html, body {
         </div>
 
         <div class="hour-strip" id="wHours">
-          <div class="hr-cell hr-c1"><span class="hr-t">12 PM</span><span class="hr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 17.5h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 12h-.9a2.8 2.8 0 0 0 0 5.5z"/></svg></span><span class="hr-deg">-3&deg;</span><span class="hr-pop">20%</span></div>
-          <div class="hr-cell"><span class="hr-t">3 PM</span><span class="hr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 14.5h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 9h-.9a2.8 2.8 0 0 0 0 5.5z"/><path d="M8.5 17l-1 2M12.5 17l-1 2M16.5 17l-1 2"/></svg></span><span class="hr-deg">-2&deg;</span><span class="hr-pop">80%</span></div>
-          <div class="hr-cell"><span class="hr-t">6 PM</span><span class="hr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 14.5h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 9h-.9a2.8 2.8 0 0 0 0 5.5z"/><path d="M8.6 16.8v2.6M7.3 17.5l2.6 1.5M9.9 17.5l-2.6 1.5M15.4 16.8v2.6M14.1 17.5l2.6 1.5M16.7 17.5l-2.6 1.5"/></svg></span><span class="hr-deg">-4&deg;</span><span class="hr-pop">75%</span></div>
-          <div class="hr-cell"><span class="hr-t">9 PM</span><span class="hr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 17.5h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 12h-.9a2.8 2.8 0 0 0 0 5.5z"/></svg></span><span class="hr-deg">-5&deg;</span><span class="hr-pop">40%</span></div>
+          <div class="hr-cell hr-c1"><span class="hr-top"><span class="hr-t">12 PM</span><span class="hr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 17.5h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 12h-.9a2.8 2.8 0 0 0 0 5.5z"/></svg></span></span><span class="hr-bot"><span class="hr-deg">-3&deg;</span><span class="hr-pop">20%</span></span></div>
+          <div class="hr-cell"><span class="hr-top"><span class="hr-t">3 PM</span><span class="hr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 14.5h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 9h-.9a2.8 2.8 0 0 0 0 5.5z"/><path d="M8.5 17l-1 2M12.5 17l-1 2M16.5 17l-1 2"/></svg></span></span><span class="hr-bot"><span class="hr-deg">-2&deg;</span><span class="hr-pop">80%</span></span></div>
+          <div class="hr-cell"><span class="hr-top"><span class="hr-t">6 PM</span><span class="hr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 14.5h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 9h-.9a2.8 2.8 0 0 0 0 5.5z"/><path d="M8.6 16.8v2.6M7.3 17.5l2.6 1.5M9.9 17.5l-2.6 1.5M15.4 16.8v2.6M14.1 17.5l2.6 1.5M16.7 17.5l-2.6 1.5"/></svg></span></span><span class="hr-bot"><span class="hr-deg">-4&deg;</span><span class="hr-pop">75%</span></span></div>
+          <div class="hr-cell"><span class="hr-top"><span class="hr-t">9 PM</span><span class="hr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 17.5h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 12h-.9a2.8 2.8 0 0 0 0 5.5z"/></svg></span></span><span class="hr-bot"><span class="hr-deg">-5&deg;</span><span class="hr-pop">40%</span></span></div>
         </div>
 
         <div class="forecast-wrap">
@@ -1754,7 +1793,11 @@ html, body {
               </tr>
             </thead>
             <tbody id="wForecast">
-              <tr><td class="day">--</td><td class="cond">Waiting for data</td><td class="pop">--%</td><td class="temps">--&deg; / --&deg;</td></tr>
+              <tr><td class="day">Mon<span>12/14</span></td><td class="cond">Waiting for data</td><td class="pop">--%</td><td class="temps">--&deg; / --&deg;</td></tr>
+              <tr><td class="day">Tue<span>12/15</span></td><td class="cond">Waiting for data</td><td class="pop">--%</td><td class="temps">--&deg; / --&deg;</td></tr>
+              <tr><td class="day">Wed<span>12/16</span></td><td class="cond">Waiting for data</td><td class="pop">--%</td><td class="temps">--&deg; / --&deg;</td></tr>
+              <tr><td class="day">Thu<span>12/17</span></td><td class="cond">Waiting for data</td><td class="pop">--%</td><td class="temps">--&deg; / --&deg;</td></tr>
+              <tr><td class="day">Fri<span>12/18</span></td><td class="cond">Waiting for data</td><td class="pop">--%</td><td class="temps">--&deg; / --&deg;</td></tr>
             </tbody>
           </table>
         </div>
@@ -1833,7 +1876,7 @@ html, body {
         <div class="cell-bar">
           <span class="cell-hint" id="memoHintJustin">Auto-saves</span>
           <span class="cell-btns">
-            <button type="button" class="btn btn-memo" id="memoClearJustin">Clear</button>
+            <button type="button" class="btn btn-memo clear-btn" id="memoClearJustin">Clear</button>
           </span>
         </div>
       </div>
@@ -1849,7 +1892,7 @@ html, body {
         <div class="cell-bar">
           <span class="cell-hint" id="memoHintHarry">Auto-saves</span>
           <span class="cell-btns">
-            <button type="button" class="btn btn-memo" id="memoClearHarry">Clear</button>
+            <button type="button" class="btn btn-memo clear-btn" id="memoClearHarry">Clear</button>
           </span>
         </div>
       </div>
@@ -1865,7 +1908,7 @@ html, body {
         <div class="cell-bar">
           <span class="cell-hint" id="memoHintJaden">Auto-saves</span>
           <span class="cell-btns">
-            <button type="button" class="btn btn-memo" id="memoClearJaden">Clear</button>
+            <button type="button" class="btn btn-memo clear-btn" id="memoClearJaden">Clear</button>
           </span>
         </div>
       </div>
@@ -1881,7 +1924,7 @@ html, body {
         <div class="cell-bar">
           <span class="cell-hint" id="memoHintBenjamin">Auto-saves</span>
           <span class="cell-btns">
-            <button type="button" class="btn btn-memo" id="memoClearBenjamin">Clear</button>
+            <button type="button" class="btn btn-memo clear-btn" id="memoClearBenjamin">Clear</button>
           </span>
         </div>
       </div>
@@ -1961,7 +2004,7 @@ html, body {
     "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m" +
     "&hourly=temperature_2m,precipitation_probability,weather_code" +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
-    "&timezone=America%2FToronto&forecast_days=5";
+    "&timezone=America%2FToronto&forecast_days=6";
   var MEMO_KEY_BASE = "wasaga-beach.memo.";
   var MEMO_PEOPLE = ["Justin", "Harry", "Jaden", "Benjamin"];
   var MEMO_HINT = "Auto-saves";
@@ -2198,7 +2241,8 @@ html, body {
     return ICON_HEAD + body + "</svg>";
   }
 
-  // The next hours in four cards: time, icon, degrees, rain chance.
+  // The next hours in four cards, two compact lines each: the time beside the
+  // sky icon, then the degrees beside the rain chance.
   function renderHours(cur, hourly) {
     var el = document.getElementById("wHours");
     if (!el || !hourly || !hourly.time || !hourly.time.length) return;
@@ -2229,10 +2273,10 @@ html, body {
       var code = hourly.weather_code ? hourly.weather_code[at] : null;
       var popTxt = (pop === null || pop === undefined) ? "--" : Math.round(pop) + "%";
       html = html + '<div class="hr-cell' + (made === 0 ? " hr-c1" : "") + '">' +
-        '<span class="hr-t">' + hourLabel12(h) + "</span>" +
-        '<span class="hr-icon">' + weatherIcon(code) + "</span>" +
-        '<span class="hr-deg">' + deg(temp) + "</span>" +
-        '<span class="hr-pop">' + popTxt + "</span></div>";
+        '<span class="hr-top"><span class="hr-t">' + hourLabel12(h) + "</span>" +
+        '<span class="hr-icon">' + weatherIcon(code) + "</span></span>" +
+        '<span class="hr-bot"><span class="hr-deg">' + deg(temp) + "</span>" +
+        '<span class="hr-pop">' + popTxt + "</span></span></div>";
       made = made + 1;
     }
     if (made) {
@@ -2274,7 +2318,10 @@ html, body {
 
     var rows = "";
     var times = daily.time || [];
-    for (var i = 0; i < times.length; i++) {
+    /* the wall shows tomorrow to five days out: today is the big reading above,
+       so the table starts at index 1 (open-meteo is asked for 6 days) */
+    var last = Math.min(times.length - 1, 5);
+    for (var i = 1; i <= last; i++) {
       var d = new Date(times[i] + "T12:00:00Z");
       var label = DAYS[d.getUTCDay()] + '<span>' +
         (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + "</span>";
@@ -2425,7 +2472,7 @@ html, body {
     var self = this;
     this.armed = true;
     if (this.clearBtn) {
-      this.clearBtn.className = "btn btn-memo btn-armed";
+      this.clearBtn.className = "btn btn-memo clear-btn btn-armed";
       this.clearBtn.innerHTML = "Clear?";
     }
     this.setHint("Tap again to erase");
@@ -2442,7 +2489,7 @@ html, body {
       this.timer = null;
     }
     if (this.clearBtn) {
-      this.clearBtn.className = "btn btn-memo";
+      this.clearBtn.className = "btn btn-memo clear-btn";
       this.clearBtn.innerHTML = "Clear";
     }
     this.setHint(MEMO_HINT);

@@ -137,7 +137,10 @@ need 'id="torontoDate"'
 need 'id="seoulCity"'
 need 'id="wForecast"'
 need 'id="wUpdated"'
-need 'forecast_days=5'
+need 'forecast_days=6'
+need 'class="hr-top"'
+need 'class="hr-bot"'
+need 'clear-btn'
 
 echo "== textarea count (must be 4) =="
 ta=$(grep -c '<textarea' index.html)
