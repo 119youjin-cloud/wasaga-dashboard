@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>Wasaga Beach · Home Dashboard</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #f2f1eb;
+  color: #161614;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  width: 100%;
+  min-height: 100%;
+  padding: 18px 22px 16px;
+}
+.topbar {
+  border-bottom: 3px solid #161614;
+  padding-bottom: 9px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.topbar-left {
+  float: left;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.topbar-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #161614;
+  border-radius: 5px;
+  margin: 0 9px 3px 2px;
+  vertical-align: middle;
+}
+.topbar-right {
+  float: right;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4a4a44;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 22px;
+}
+.btn {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 12px;
+  border: 2px solid #161614;
+  border-radius: 4px;
+  background: #faf9f5;
+  color: #161614;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+.btn:active {
+  background: #161614;
+  color: #f2f1eb;
+}
+
+/* ---- 2 column landscape layout (old-Safari safe) ---- */
+.grid {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.col-left {
+  display: table-cell;
+  width: 46%;
+  vertical-align: top;
+  padding-right: 9px;
+}
+.col-right {
+  display: table-cell;
+  width: 54%;
+  vertical-align: top;
+  padding-left: 9px;
+}
+.box {
+  background: #faf9f5;
+  border: 2px solid #161614;
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.box-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4a4a44;
+  border-bottom: 1px solid #c9c7bd;
+  padding-bottom: 7px;
+  margin-bottom: 12px;
+}
+
+/* ---- clock ---- */
+.clock-main {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 116px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.clock-ampm {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-left: 8px;
+  vertical-align: top;
+  position: relative;
+  top: 8px;
+}
+.date-line {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 12px;
+  letter-spacing: 0.01em;
+}
+.tz-note {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5b5b53;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+/* ---- seoul ---- */
+.seoul-row {
+  overflow: hidden;
+}
+.seoul-left {
+  float: left;
+}
+.seoul-city {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4a4a44;
+}
+.seoul-day {
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.seoul-right {
+  float: right;
+  text-align: right;
+}
+.seoul-time {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.seoul-ampm {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-left: 5px;
+}
+
+/* ---- weather ---- */
+.weather-now {
+  overflow: hidden;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #9d9b91;
+}
+.weather-temp-wrap {
+  float: left;
+  width: 46%;
+}
+.weather-temp {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 76px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.weather-cond {
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 6px;
+  line-height: 1.2;
+}
+.weather-meta {
+  float: right;
+  width: 52%;
+  text-align: right;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #2b2b26;
+}
+.weather-meta b {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 15px;
+}
+.weather-meta .m-label {
+  color: #6b6960;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.forecast-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4px;
+}
+.forecast-table th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b6960;
+  text-align: left;
+  padding: 8px 4px 6px;
+  border-bottom: 1px solid #161614;
+}
+.forecast-table td {
+  font-size: 15px;
+  padding: 11px 4px;
+  border-bottom: 1px solid #e2e0d6;
+  vertical-align: middle;
+}
+.forecast-table tr:last-child td {
+  border-bottom: 0;
+}
+.forecast-table td.day {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.forecast-table td.day span {
+  color: #6b6960;
+  font-weight: 700;
+  font-size: 12px;
+  margin-left: 4px;
+}
+.forecast-table td.cond {
+  color: #2b2b26;
+}
+.forecast-table td.pop,
+.forecast-table td.temps {
+  text-align: right;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.forecast-table td.temps {
+  font-size: 16px;
+}
+.forecast-table td.temps span {
+  color: #6b6960;
+  font-weight: 700;
+}
+.foot {
+  overflow: hidden;
+  margin-top: 10px;
+  font-size: 11px;
+  color: #5b5b53;
+  letter-spacing: 0.04em;
+}
+.foot-left {
+  float: left;
+}
+.foot-right {
+  float: right;
+  text-align: right;
+}
+.foot a {
+  color: #161614;
+  font-weight: 700;
+  text-decoration: none;
+}
+.status-msg {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b6960;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* ---- narrow / portrait fallback ---- */
+@media (max-width: 720px) {
+  .page {
+    padding: 12px 14px;
+  }
+  .grid, .col-left, .col-right {
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+  .topbar-left, .topbar-right {
+    float: none;
+    display: block;
+  }
+  .topbar-right {
+    margin-top: 6px;
+  }
+  .box {
+    padding: 14px;
+  }
+  .clock-main {
+    font-size: 68px;
+  }
+  .clock-ampm {
+    font-size: 18px;
+    top: 4px;
+  }
+  .seoul-time {
+    font-size: 32px;
+  }
+  .weather-temp {
+    font-size: 54px;
+  }
+  .weather-temp-wrap, .weather-meta {
+    float: none;
+    width: 100%;
+    text-align: left;
+  }
+  .weather-meta {
+    margin-top: 10px;
+  }
+  .forecast-table td {
+    font-size: 14px;
+    padding: 9px 3px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <div class="topbar-left"><span class="topbar-dot"></span>Wasaga Beach</div>
+    <div class="topbar-right">
+      Home Dashboard
+      <button type="button" class="btn" id="refreshBtn">Refresh</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="col-left">
+
+      <div class="box">
+        <div class="box-title">Local Time</div>
+        <div class="clock-main"><span id="torontoTime">--:--</span><span class="clock-ampm" id="torontoAmPm"></span></div>
+        <div class="date-line" id="torontoDate">&nbsp;</div>
+        <div class="tz-note" id="torontoZone">Toronto &middot; Eastern Time</div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Seoul Time</div>
+        <div class="seoul-row">
+          <div class="seoul-left">
+            <div class="seoul-city">Seoul &middot; KST (UTC+9)</div>
+            <div class="seoul-day" id="seoulDay">&nbsp;</div>
+          </div>
+          <div class="seoul-right">
+            <div class="seoul-time"><span id="seoulTime">--:--</span><span class="seoul-ampm" id="seoulAmPm"></span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-right">
+
+      <div class="box">
+        <div class="box-title">Weather &middot; Wasaga Beach</div>
+
+        <div class="weather-now">
+          <div class="weather-temp-wrap">
+            <div class="weather-temp" id="wTemp">--&deg;</div>
+            <div class="weather-cond" id="wCond">Loading&hellip;</div>
+          </div>
+          <div class="weather-meta" id="wMeta">
+            <div><span class="m-label">Feels like</span> <b id="wFeels">--&deg;</b></div>
+            <div><span class="m-label">Humidity</span> <b id="wHum">--%</b></div>
+            <div><span class="m-label">Wind</span> <b id="wWind">-- km/h</b></div>
+            <div><span class="m-label">Today</span> <b id="wToday">--&deg; / --&deg;</b></div>
+          </div>
+        </div>
+
+        <table class="forecast-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Conditions</th>
+              <th style="text-align:right;">Rain</th>
+              <th style="text-align:right;">High / Low</th>
+            </tr>
+          </thead>
+          <tbody id="wForecast">
+            <tr><td class="day">--</td><td class="cond">Waiting for data</td><td class="pop">--%</td><td class="temps">--&deg; / --&deg;</td></tr>
+          </tbody>
+        </table>
+
+        <div class="foot">
+          <span class="foot-left" id="wUpdated">Not updated yet</span>
+          <span class="foot-right">Data: <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></span>
+        </div>
+        <div class="status-msg" id="statusMsg">Auto-refresh every 15 min</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var WEATHER_URL = "https://api.open-meteo.com/v1/forecast" +
+    "?latitude=44.5207&longitude=-80.0167" +
+    "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m" +
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+    "&timezone=America%2FToronto&forecast_days=5";
+  var CLOCK_TICK_MS = 15000;
+  var WEATHER_TICK_MS = 900000;
+  var RETRY_TICK_MS = 120000;
+
+  var xhr = null;
+  var lastOkMs = 0;
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : "" + n;
+  }
+
+  function isTorontoDST(utcMs) {
+    var d = new Date(utcMs);
+    var y = d.getUTCFullYear();
+    var m = d.getUTCMonth();
+    if (m < 2 || m > 10) return false;
+    if (m > 2 && m < 10) return true;
+    var day = d.getUTCDate();
+    if (m === 2) {
+      // second Sunday of March, 2:00 AM local (7:00 UTC) switch
+      var secondSun = 14 - ((new Date(Date.UTC(y, 2, 1)).getUTCDay() + 6) % 7);
+      if (day > secondSun) return true;
+      if (day < secondSun) return false;
+      return d.getUTCHours() >= 7;
+    }
+    // first Sunday of November, 2:00 AM local (6:00 UTC) switch back
+    var firstSun = 7 - ((new Date(Date.UTC(y, 10, 1)).getUTCDay() + 6) % 7);
+    if (day < firstSun) return true;
+    if (day > firstSun) return false;
+    return d.getUTCHours() < 6;
+  }
+
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = value;
+  }
+
+  function updateClocks() {
+    var nowMs = new Date().getTime();
+    var dst = isTorontoDST(nowMs);
+    var torMs = nowMs + (dst ? -4 : -5) * 3600000;
+    var kstMs = nowMs + 9 * 3600000;
+    var tor = new Date(torMs);
+    var kst = new Date(kstMs);
+
+    var th = tor.getUTCHours();
+    var th12 = th % 12;
+    if (th12 === 0) th12 = 12;
+    setText("torontoTime", pad2(th12) + ":" + pad2(tor.getUTCMinutes()));
+    setText("torontoAmPm", th >= 12 ? "PM" : "AM");
+    setText("torontoDate",
+      DAYS[tor.getUTCDay()] + ", " + MONTHS[tor.getUTCMonth()] + " " +
+      tor.getUTCDate() + ", " + tor.getUTCFullYear());
+    setText("torontoZone", dst ? "Toronto &middot; Eastern Daylight Time" : "Toronto &middot; Eastern Standard Time");
+
+    var kh = kst.getUTCHours();
+    var kh12 = kh % 12;
+    if (kh12 === 0) kh12 = 12;
+    setText("seoulTime", pad2(kh12) + ":" + pad2(kst.getUTCMinutes()));
+    setText("seoulAmPm", kh >= 12 ? "PM" : "AM");
+    setText("seoulDay",
+      DAYS[kst.getUTCDay()] + ", " + MONTHS[kst.getUTCMonth()] + " " + kst.getUTCDate());
+  }
+
+  function weatherText(code) {
+    if (code === 0) return "Clear sky";
+    if (code === 1) return "Mainly clear";
+    if (code === 2) return "Partly cloudy";
+    if (code === 3) return "Overcast";
+    if (code === 45 || code === 48) return "Fog";
+    if (code === 51) return "Light drizzle";
+    if (code === 53 || code === 55) return "Drizzle";
+    if (code === 56 || code === 57) return "Freezing drizzle";
+    if (code === 61) return "Light rain";
+    if (code === 63 || code === 65) return "Rain";
+    if (code === 66 || code === 67) return "Freezing rain";
+    if (code === 71) return "Light snow";
+    if (code === 73 || code === 75) return "Snow";
+    if (code === 77) return "Snow grains";
+    if (code === 80) return "Light showers";
+    if (code === 81 || code === 82) return "Rain showers";
+    if (code === 85 || code === 86) return "Snow showers";
+    if (code === 95) return "Thunderstorm";
+    if (code === 96 || code === 99) return "Storm with hail";
+    return "Cloudy";
+  }
+
+  function deg(v) {
+    if (v === null || v === undefined || isNaN(v)) return "--&deg;";
+    return Math.round(v) + "&deg;";
+  }
+
+  function setStatus(msg) {
+    setText("statusMsg", msg);
+  }
+
+  function updatedLabel(isoLocal) {
+    // isoLocal like "2026-12-13T00:15"
+    if (!isoLocal || isoLocal.length < 16) return "Updated just now";
+    var hh = parseInt(isoLocal.substring(11, 13), 10);
+    var mm = isoLocal.substring(14, 16);
+    var ap = hh >= 12 ? "PM" : "AM";
+    var h12 = hh % 12;
+    if (h12 === 0) h12 = 12;
+    return "Updated " + MONTHS[parseInt(isoLocal.substring(5, 7), 10) - 1] + " " +
+      parseInt(isoLocal.substring(8, 10), 10) + ", " + h12 + ":" + mm + " " + ap;
+  }
+
+  function renderWeather(data) {
+    if (!data) return;
+    var cur = data.current;
+    var daily = data.daily;
+    if (!cur || !daily) return;
+
+    setText("wTemp", deg(cur.temperature_2m));
+    setText("wCond", weatherText(cur.weather_code));
+    setText("wFeels", deg(cur.apparent_temperature));
+    setText("wHum", (cur.relative_humidity_2m === null || cur.relative_humidity_2m === undefined)
+      ? "--%" : Math.round(cur.relative_humidity_2m) + "%");
+    setText("wWind", (cur.wind_speed_10m === null || cur.wind_speed_10m === undefined)
+      ? "-- km/h" : Math.round(cur.wind_speed_10m) + " km/h");
+
+    if (daily.temperature_2m_max && daily.temperature_2m_max.length) {
+      setText("wToday", deg(daily.temperature_2m_max[0]) + " / " + deg(daily.temperature_2m_min[0]));
+    }
+
+    var rows = "";
+    var times = daily.time || [];
+    for (var i = 0; i < times.length; i++) {
+      var d = new Date(times[i] + "T12:00:00Z");
+      var label = DAYS[d.getUTCDay()] + '<span>' +
+        (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + "</span>";
+      var pop = (daily.precipitation_probability_max && daily.precipitation_probability_max[i] !== null &&
+        daily.precipitation_probability_max[i] !== undefined)
+        ? Math.round(daily.precipitation_probability_max[i]) + "%" : "--";
+      rows += '<tr>' +
+        '<td class="day">' + label + '</td>' +
+        '<td class="cond">' + weatherText(daily.weather_code ? daily.weather_code[i] : null) + '</td>' +
+        '<td class="pop">' + pop + '</td>' +
+        '<td class="temps">' + deg(daily.temperature_2m_max[i]) + ' / ' + deg(daily.temperature_2m_min[i]) + '</td>' +
+        '</tr>';
+    }
+    setText("wForecast", rows);
+    setText("wUpdated", updatedLabel(cur.time));
+    lastOkMs = new Date().getTime();
+    setStatus("Live &middot; auto-refresh every 15 min");
+  }
+
+  function loadWeather() {
+    var req;
+    try {
+      req = new XMLHttpRequest();
+    } catch (e) {
+      setStatus("Weather unavailable on this browser");
+      return;
+    }
+    xhr = req;
+    try {
+      req.open("GET", WEATHER_URL + "&_=" + new Date().getTime(), true);
+    } catch (e2) {
+      setStatus("Weather request failed");
+      return;
+    }
+    req.onreadystatechange = function () {
+      if (req.readyState !== 4) return;
+      xhr = null;
+      if (req.status >= 200 && req.status < 300) {
+        var data = null;
+        try {
+          data = JSON.parse(req.responseText);
+        } catch (e3) {
+          data = null;
+        }
+        if (data) {
+          renderWeather(data);
+          return;
+        }
+        setStatus("Weather data could not be read");
+      } else {
+        setStatus("Weather offline &middot; retrying in 2 min");
+        setTimeout(loadWeather, RETRY_TICK_MS);
+      }
+    };
+    req.send(null);
+  }
+
+  function refreshAll() {
+    updateClocks();
+    loadWeather();
+  }
+
+  document.getElementById("refreshBtn").onclick = refreshAll;
+
+  updateClocks();
+  setInterval(updateClocks, CLOCK_TICK_MS);
+  loadWeather();
+  setInterval(loadWeather, WEATHER_TICK_MS);
+
+  // Keep the clock accurate after iPad sleep / tab switch.
+  document.addEventListener("visibilitychange", function () {
+    updateClocks();
+    if (!xhr && (new Date().getTime() - lastOkMs) > WEATHER_TICK_MS) loadWeather();
+  });
+
+  // Old Safari ignores this gracefully; keeps the page fresh over long uptime.
+  setTimeout(function () {
+    if (new Date().getTime() - lastOkMs > WEATHER_TICK_MS) loadWeather();
+  }, 3600000);
+})();
+</script>
+
+</body>
+</html>
