@@ -311,6 +311,71 @@ html, body {
   margin-top: 6px;
 }
 
+/* ---- landscape: fill the whole screen (iPad wall display) ---- */
+@media (min-width: 721px) {
+  html, body {
+    height: 100%;
+  }
+  .page {
+    min-height: 100%;
+  }
+  .clock-main {
+    font-size: 12.4vw;
+  }
+  .clock-ampm {
+    font-size: 2.6vw;
+    top: 1.2vw;
+    margin-left: 0.8vw;
+  }
+  .date-line {
+    font-size: 2vw;
+    margin-top: 1.4vw;
+  }
+  .seoul-time {
+    font-size: 5.4vw;
+  }
+  .seoul-ampm {
+    font-size: 1.6vw;
+  }
+  .weather-temp {
+    font-size: 8vw;
+  }
+  .weather-cond {
+    font-size: 1.9vw;
+  }
+  .weather-meta {
+    font-size: 1.35vw;
+  }
+  .weather-meta b {
+    font-size: 1.5vw;
+  }
+  .weather-meta .m-label {
+    font-size: 1.05vw;
+  }
+  .forecast-table th {
+    font-size: 1.05vw;
+  }
+  .forecast-table td {
+    font-size: 1.45vw;
+    padding: 1.35vh 0.4vw;
+  }
+  .forecast-table td.temps {
+    font-size: 1.55vw;
+  }
+  .forecast-table td.day span {
+    font-size: 1.15vw;
+  }
+  .col-right .box {
+    min-height: 84vh;
+  }
+  .col-left .box-time {
+    min-height: 49vh;
+  }
+  .col-left .box-seoul {
+    min-height: 31vh;
+  }
+}
+
 /* ---- narrow / portrait fallback ---- */
 @media (max-width: 720px) {
   .page {
@@ -373,14 +438,14 @@ html, body {
   <div class="grid">
     <div class="col-left">
 
-      <div class="box">
+      <div class="box box-time">
         <div class="box-title">Local Time</div>
         <div class="clock-main"><span id="torontoTime">--:--</span><span class="clock-ampm" id="torontoAmPm"></span></div>
         <div class="date-line" id="torontoDate">&nbsp;</div>
         <div class="tz-note" id="torontoZone">Toronto &middot; Eastern Time</div>
       </div>
 
-      <div class="box">
+      <div class="box box-seoul">
         <div class="box-title">Seoul Time</div>
         <div class="seoul-row">
           <div class="seoul-left">
