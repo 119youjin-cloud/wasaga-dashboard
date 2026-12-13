@@ -213,6 +213,20 @@ else
   echo "  step row removed"
 fi
 
+echo "== night mode: 22:00 to 06:30, plus the NIGHT button =="
+need 'id="nightBtn"'
+need 'aria-pressed'
+need 'function syncNight'
+need 'function toggleNight'
+need 'function dayPart'
+need 'NIGHT_FROM_MIN'
+need 'NIGHT_TO_MIN'
+need 'html.is-night .kid-cell'
+need 'html.is-night .memo-cell'
+need 'html.is-night .modal-card'
+need 'kidBlinkNight'
+need 'syncNight()'
+
 memo_save=$(grep -c 'memoSave' index.html || true)
 echo "  memo SAVE buttons left: $memo_save (must be 0)"
 [ "$memo_save" = "0" ] || fail=1

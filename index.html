@@ -1725,6 +1725,254 @@ html, body {
     font-size: 10px;
   }
 }
+
+/* ---- night mode, 22:00 to 06:30 Toronto time, and the NIGHT button beside
+   REFRESH. A wall display in a dark living room should not light the room:
+   the paper goes near-black, cards sit one shade above it, the rules and
+   frames become a dim line instead of black, and the type turns a calm warm
+   grey instead of white. The time-up blink keeps its contrast, only dimmed,
+   so a child running out of time is still plain to see across the room. ---- */
+html.is-night,
+html.is-night body {
+  background: #080807;
+  color: #9c9a90;
+}
+html.is-night .topbar {
+  border-bottom-color: #2b2b28;
+}
+html.is-night .topbar-left {
+  color: #b3b0a5;
+}
+html.is-night .topbar-dot,
+html.is-night .memo-pin {
+  background: #6f6d65;
+}
+html.is-night .topbar-right {
+  color: #6f6d65;
+}
+html.is-night .btn {
+  background: #151513;
+  border-color: #34342e;
+  color: #b3b0a5;
+}
+html.is-night .btn:active {
+  background: #b3b0a5;
+  color: #080807;
+}
+html.is-night .btn.is-on {
+  background: #2c2c27;
+  border-color: #4d4d44;
+  color: #d6d3c6;
+}
+html.is-night .box {
+  background: #111110;
+  border-color: #2b2b28;
+}
+html.is-night .box-title {
+  color: #6f6d65;
+  border-bottom-color: #2b2b28;
+}
+html.is-night .clock-main,
+html.is-night .seoul-time,
+html.is-night .weather-temp,
+html.is-night .kid-time,
+html.is-night .modal-time {
+  color: #a9a69b;
+}
+html.is-night .date-line {
+  color: #b3b0a5;
+}
+html.is-night .tz-note,
+html.is-night .seoul-city,
+html.is-night .seoul-day {
+  color: #6f6d65;
+}
+html.is-night .seoul-dot,
+html.is-night .word-sep {
+  color: #46463f;
+}
+html.is-night .clock-divider,
+html.is-night .weather-now,
+html.is-night .weather-precip,
+html.is-night .hour-strip {
+  border-color: #2b2b28;
+}
+html.is-night .weather-meta,
+html.is-night .weather-precip,
+html.is-night .forecast-table td.cond {
+  color: #9c9a90;
+}
+html.is-night .weather-meta .m-label,
+html.is-night .weather-precip .p-label,
+html.is-night .weather-precip .p-cond,
+html.is-night .forecast-table th,
+html.is-night .forecast-table td.day span,
+html.is-night .forecast-table td.temps span {
+  color: #6f6d65;
+}
+html.is-night .forecast-table th {
+  border-bottom-color: #2b2b28;
+}
+html.is-night .forecast-table td {
+  border-bottom-color: #1d1d1a;
+}
+html.is-night .forecast-table td.pop,
+html.is-night .forecast-table td.temps {
+  color: #a9a69b;
+}
+html.is-night .hr-cell {
+  border-left-color: #1d1d1a;
+}
+html.is-night .hr-t,
+html.is-night .hr-icon svg {
+  color: #8d8a80;
+  stroke: #8d8a80;
+}
+html.is-night .hr-deg {
+  color: #a9a69b;
+}
+html.is-night .hr-pop {
+  color: #6f6d65;
+}
+html.is-night .foot {
+  color: #6f6d65;
+}
+html.is-night .foot a {
+  color: #b3b0a5;
+}
+html.is-night .status-msg {
+  color: #6f6d65;
+}
+html.is-night .word-word {
+  color: #a9a69b;
+}
+html.is-night .word-eng {
+  color: #6f6d65;
+}
+html.is-night .word-foot {
+  color: #6f6d65;
+  border-top-color: #2b2b28;
+}
+html.is-night .memo-cell {
+  background: #0d0d0c;
+  border-color: #2b2b28;
+}
+html.is-night .cell-head {
+  border-bottom-color: #242420;
+}
+html.is-night .cell-name {
+  color: #b3b0a5;
+}
+html.is-night .cell-ko,
+html.is-night .cell-status,
+html.is-night .cell-hint {
+  color: #6f6d65;
+}
+html.is-night .cell-status.is-saved {
+  color: #9c9a90;
+}
+html.is-night .cell-bar {
+  border-top-color: #242420;
+}
+html.is-night .memo-pad {
+  color: #a9a69b;
+}
+html.is-night .memo-pad::-webkit-input-placeholder {
+  color: #4d4c45;
+}
+html.is-night .btn-armed,
+html.is-night .btn-armed:active {
+  background: #b3b0a5;
+  border-color: #b3b0a5;
+  color: #080807;
+}
+html.is-night .kid-cell {
+  background: #0d0d0c;
+  border-color: #2b2b28;
+}
+html.is-night .kid-name {
+  color: #b3b0a5;
+}
+html.is-night .kid-ko {
+  color: #6f6d65;
+}
+html.is-night .kid-status,
+html.is-night .kid-today {
+  color: #6f6d65;
+}
+html.is-night .kid-cell.is-running .kid-status {
+  color: #b3b0a5;
+}
+html.is-night .kid-cell.is-paused .kid-status {
+  color: #9c9a90;
+}
+html.is-night .kid-cell.is-up {
+  border-color: #55554c;
+  -webkit-animation: kidBlinkNight 0.9s steps(1) infinite;
+  animation: kidBlinkNight 0.9s steps(1) infinite;
+}
+@-webkit-keyframes kidBlinkNight {
+  0%, 55% { background: #2c2c27; color: #d6d3c6; }
+  56%, 100% { background: #0d0d0c; color: #6f6d65; }
+}
+@keyframes kidBlinkNight {
+  0%, 55% { background: #2c2c27; color: #d6d3c6; }
+  56%, 100% { background: #0d0d0c; color: #6f6d65; }
+}
+html.is-night .sheet {
+  background: rgba(0, 0, 0, 0.82);
+}
+html.is-night .sheet-alarm {
+  background: #060606;
+}
+html.is-night .modal-card {
+  background: #111110;
+  border-color: #2b2b28;
+}
+html.is-night .modal-head {
+  border-bottom-color: #2b2b28;
+}
+html.is-night .modal-ko,
+html.is-night .modal-sub {
+  color: #6f6d65;
+}
+html.is-night .modal-total {
+  border-top-color: #2b2b28;
+}
+html.is-night .modal-close,
+html.is-night .preset-btn,
+html.is-night .big-btn,
+html.is-night .manual-in {
+  background: #171715;
+  border-color: #34342e;
+  color: #b3b0a5;
+}
+html.is-night .modal-close:active,
+html.is-night .preset-btn:active,
+html.is-night .big-btn:active {
+  background: #b3b0a5;
+  color: #080807;
+}
+html.is-night .big-btn.is-go {
+  background: #2c2c27;
+  border-color: #4d4d44;
+  color: #d6d3c6;
+}
+html.is-night .alarm-card {
+  color: #cfccc1;
+}
+html.is-night .alarm-rule {
+  background: #6f6d65;
+}
+html.is-night .alarm-stop {
+  background: #cfccc1;
+  border-color: #cfccc1;
+  color: #080807;
+}
+html.is-night .alarm-stop:active {
+  background: #080807;
+  color: #cfccc1;
+}
 </style>
 </head>
 <body>
@@ -1734,6 +1982,7 @@ html, body {
     <div class="topbar-left"><span class="topbar-dot"></span>Wasaga Beach</div>
     <div class="topbar-right">
       Home Dashboard
+      <button type="button" class="btn" id="nightBtn" aria-pressed="false">Night</button>
       <button type="button" class="btn" id="refreshBtn">Refresh</button>
     </div>
   </div>
@@ -2081,6 +2330,15 @@ html, body {
   var CLOCK_TICK_MS = 15000;
   var WEATHER_TICK_MS = 900000;
   var RETRY_TICK_MS = 120000;
+  /* Night mode: the wall dims itself between 22:00 and 06:30 Toronto time.
+     The NIGHT button beside REFRESH switches it by hand; that hand switch
+     lasts only until the next boundary (22:00 or 06:30), where the schedule
+     takes over again. Times here are minutes past midnight. */
+  var NIGHT_FROM_MIN = 22 * 60;
+  var NIGHT_TO_MIN = 6 * 60 + 30;
+  var nightOn = false;
+  var nightPart = "";
+  var nightHand = null;
 
   var xhr = null;
   var lastOkMs = 0;
@@ -2144,6 +2402,59 @@ html, body {
       " " + KOREAN_WEEKDAYS[kst.getUTCDay()] + ")");
 
     updateKoreanWord();
+    syncNight();
+  }
+
+  /* minutes past midnight at the Toronto wall clock, worked out from UTC the
+     same way the clock above is, so the iPad's own time zone never matters */
+  function torontoMinutes(nowMs) {
+    var tor = new Date(nowMs + (isTorontoDST(nowMs) ? -4 : -5) * 3600000);
+    return tor.getUTCHours() * 60 + tor.getUTCMinutes();
+  }
+
+  /* "night" from 22:00 to 06:30, "day" for the rest of the day */
+  function dayPart(nowMs) {
+    var m = torontoMinutes(nowMs);
+    if (m >= NIGHT_FROM_MIN || m < NIGHT_TO_MIN) return "night";
+    return "day";
+  }
+
+  function paintNight(on) {
+    nightOn = !!on;
+    var cls = on ? "is-night" : "";
+    if (document.documentElement.className !== cls) {
+      document.documentElement.className = cls;
+    }
+    if (document.body && document.body.className !== cls) {
+      document.body.className = cls;
+    }
+    var btn = document.getElementById("nightBtn");
+    if (btn) {
+      btn.className = on ? "btn is-on" : "btn";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  // Follow the clock unless NIGHT was pressed in this part of the day; a part
+  // of the day that differs from the last one (22:00 or 06:30 passing) drops
+  // the hand switch and hands the page back to the schedule.
+  function syncNight() {
+    var part = dayPart(new Date().getTime());
+    if (part !== nightPart) {
+      nightPart = part;
+      nightHand = null;
+    }
+    paintNight(nightHand === null ? part === "night" : nightHand);
+  }
+
+  function toggleNight() {
+    var part = dayPart(new Date().getTime());
+    if (part !== nightPart) {
+      nightPart = part;
+      nightHand = null;
+    }
+    nightHand = !nightOn;
+    paintNight(nightHand);
   }
 
   // One basic Korean word per local date, picked from KOREAN_WORDS.
@@ -3213,6 +3524,7 @@ html, body {
   setTimeout(pinHeight, 600);
 
   document.getElementById("refreshBtn").onclick = refreshAll;
+  document.getElementById("nightBtn").onclick = toggleNight;
 
   updateClocks();
   setInterval(updateClocks, CLOCK_TICK_MS);

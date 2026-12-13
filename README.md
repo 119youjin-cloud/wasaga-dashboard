@@ -6,6 +6,18 @@ A single-page, e-ink style landscape dashboard made for an old iPad (iPad 4, iOS
 - **Top row, middle column (42%) — weather.** Wasaga Beach current temperature and conditions, feels-like, humidity, wind, today's high/low, **the next four 3-hour time slots as four small cards in two lines each** (the time beside an 18px line icon for the sky, then the degrees beside the rain chance), **the 5-day forecast from tomorrow** (Mon–Fri, Open-Meteo asked for 6 days and today skipped, since today is the big reading above), refreshed every 15 minutes, and one footer line (`Updated Dec 13, 9:30 AM · LIVE · auto-refresh every 15 min` … `Data: Open-Meteo`).
 - **Top row, right column (22%) — four kids timers.** `KIDS TIMERS` holds one cell per child, top to bottom: Justin (원준), Harry (현서), Jaden (민서), Benjamin (서준). A cell shows the time left (`MM:SS`), its state (`TAP TO SET`, `RUNNING`, `PAUSED`, `READY`, `TIME'S UP`) and the time used today (`TODAY 20M`).
 - **Bottom of the page, full width (27% of the height) — four memo pads.** No header line: just one row of four equal pads at the top of the panel, English and Korean names; each pad writes as you type and has a two-tap `CLEAR`, sitting between the dashed rule and the pad edge with a small gap on both sides.
+- **Night mode, 22:00 to 06:30 Toronto time.** The whole wall turns dark by itself so a dark living room is not lit up, and goes back to the bright e-ink paper at 06:30. A small `NIGHT` button beside `REFRESH` switches it by hand for a look during the day or a brighter minute at night.
+
+## Night mode
+
+The page dims itself every night from **22:00 (10:00 PM) to 06:30 (6:30 AM)** Toronto time and returns to the bright paper at 06:30, with no taps needed. The Toronto minute is worked out from UTC the same way the big clock is, so the iPad's own time zone and daylight saving never shift the boundary.
+
+- The clock loop checks the hour every 15 seconds and marks the page `is-night` from `22 * 60` minutes past midnight until `6 * 60 + 30`, and clears it after that.
+- The night palette is made for a dark room: the paper is `#080807`, the cards `#111110`, every frame and dashed rule `#2b2b28`, the type a calm warm grey `#9c9a90` with `#6f6d65` for the small labels, and the big numbers one step brighter (`#a9a69b`) so they still read from the sofa. Nothing is white. The four timer cells, the four memo pads and their text areas, the timer popup with its presets and typed `MM:SS` boxes, the header buttons and the `TIME'S UP!` notice all follow it.
+- The time-up blink stays: the cell still inverts and blinks, but through its own dimmed `kidBlinkNight` frames (`#2c2c27` against `#0d0d0c`) instead of flashing a near-white block, and the notice uses the same warm grey.
+- `NIGHT` beside `REFRESH` is a hand switch for now: it turns the dark on or off and stays where it was put, until the next boundary. When the page crosses 22:00 or 06:30 it goes back to the schedule, so a look during the day never leaves the wall bright at midnight.
+
+The mode is only a class on the page (`is-night`) with plain CSS under it, so it costs no extra request and works with the network down.
 
 ## Kids timers
 
