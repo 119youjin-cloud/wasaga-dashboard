@@ -314,6 +314,73 @@ html, body {
   margin-top: 6px;
 }
 
+/* ---- family memo (full-width strip under both columns) ---- */
+.memo-box {
+  padding: 11px 16px;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+.memo-table {
+  display: table;
+  width: 100%;
+}
+.memo-label {
+  display: table-cell;
+  width: 15%;
+  border-right: 2px solid #161614;
+  padding-right: 14px;
+  vertical-align: middle;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4a4a44;
+  line-height: 1.35;
+}
+.memo-pin {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #161614;
+  border-radius: 5px;
+  margin: 0 7px 2px 0;
+  vertical-align: middle;
+}
+.memo-date {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #8a887e;
+}
+.memo-body {
+  display: table-cell;
+  vertical-align: middle;
+  padding-left: 18px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #161614;
+}
+.memo-group {
+  display: inline-block;
+  margin-right: 26px;
+}
+.memo-group-label {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4a4a44;
+  margin-right: 8px;
+}
+.memo-item {
+  white-space: nowrap;
+}
+.memo-sep {
+  color: #b3b1a6;
+  margin: 0 9px;
+}
+
 /* ---- landscape: fill the whole screen (iPad wall display) ---- */
 @media (min-width: 721px) {
   html, body {
@@ -372,13 +439,36 @@ html, body {
     font-size: 1.15vw;
   }
   .col-right .box {
-    min-height: 84vh;
+    min-height: 74vh;
   }
   .col-left .box-time {
-    min-height: 49vh;
+    min-height: 43vh;
   }
   .col-left .box-seoul {
-    min-height: 31vh;
+    min-height: 27vh;
+  }
+  .memo-box {
+    padding: 0.9vh 1.6vw;
+  }
+  .memo-label {
+    font-size: 1.05vw;
+  }
+  .memo-date {
+    font-size: 0.85vw;
+    margin-top: 0.3vh;
+  }
+  .memo-body {
+    font-size: 1.55vw;
+    padding-left: 1.4vw;
+  }
+  .memo-group-label {
+    font-size: 1.05vw;
+  }
+  .memo-sep {
+    margin: 0 0.8vw;
+  }
+  .memo-group {
+    margin-right: 2.2vw;
   }
 }
 
@@ -426,6 +516,28 @@ html, body {
   .forecast-table td {
     font-size: 14px;
     padding: 9px 3px;
+  }
+  .memo-box {
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+  .memo-label {
+    width: 32%;
+    font-size: 11px;
+    padding-right: 10px;
+  }
+  .memo-body {
+    font-size: 14px;
+    padding-left: 12px;
+  }
+  .memo-group-label {
+    font-size: 11px;
+  }
+  .memo-sep {
+    margin: 0 5px;
+  }
+  .memo-group {
+    margin-right: 12px;
   }
 }
 </style>
@@ -508,6 +620,16 @@ html, body {
     </div>
   </div>
 
+  <div class="box memo-box">
+    <div class="memo-table">
+      <div class="memo-label">
+        <span class="memo-pin"></span>Family Memo
+        <span class="memo-date" id="memoDate">Updated Dec 13</span>
+      </div>
+      <div class="memo-body" id="memoBody"><span class="memo-group"><span class="memo-group-label">TV Time</span><span class="memo-item">Justin: 1 hr</span><span class="memo-sep">&middot;</span><span class="memo-item">Harry: 2 hrs</span><span class="memo-sep">&middot;</span><span class="memo-item">Jayden: 1 hr</span></span></div>
+    </div>
+  </div>
+
 </div>
 
 <script>
@@ -521,11 +643,13 @@ html, body {
     "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m" +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
     "&timezone=America%2FToronto&forecast_days=5";
+  var MEMOS_URL = "memos.json";
   var CLOCK_TICK_MS = 15000;
   var WEATHER_TICK_MS = 900000;
   var RETRY_TICK_MS = 120000;
 
   var xhr = null;
+  var memoXhr = null;
   var lastOkMs = 0;
 
   function pad2(n) {
@@ -707,9 +831,84 @@ html, body {
     req.send(null);
   }
 
+  // ---- family memo: memos.json is optional; the markup above is the fallback ----
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function setMemoDate(iso) {
+    if (!iso || iso.length < 10) return;
+    var mm = parseInt(iso.substring(5, 7), 10);
+    var dd = parseInt(iso.substring(8, 10), 10);
+    if (isNaN(mm) || isNaN(dd) || mm < 1 || mm > 12) return;
+    setText("memoDate", "Updated " + MONTHS[mm - 1] + " " + dd);
+  }
+
+  function renderMemos(groups) {
+    var body = document.getElementById("memoBody");
+    if (!body || !groups || !groups.length) return false;
+    var html = "";
+    for (var i = 0; i < groups.length; i++) {
+      var g = groups[i];
+      if (!g) continue;
+      var chunk = "";
+      if (g.label) {
+        chunk += '<span class="memo-group-label">' + escHtml(g.label) + "</span>";
+      }
+      var items = g.items || [];
+      var n = 0;
+      for (var j = 0; j < items.length; j++) {
+        if (!items[j]) continue;
+        if (n > 0) chunk += '<span class="memo-sep">&middot;</span>';
+        chunk += '<span class="memo-item">' + escHtml(items[j]) + "</span>";
+        n++;
+      }
+      if (chunk) html += '<span class="memo-group">' + chunk + "</span>";
+    }
+    if (!html) return false;
+    body.innerHTML = html;
+    return true;
+  }
+
+  function loadMemos() {
+    var req;
+    try {
+      req = new XMLHttpRequest();
+    } catch (e) {
+      return;
+    }
+    memoXhr = req;
+    try {
+      req.open("GET", MEMOS_URL + "?t=" + new Date().getTime(), true);
+    } catch (e2) {
+      memoXhr = null;
+      return;
+    }
+    req.onreadystatechange = function () {
+      if (req.readyState !== 4) return;
+      memoXhr = null;
+      if (req.status < 200 || req.status >= 300) return;
+      var data = null;
+      try {
+        data = JSON.parse(req.responseText);
+      } catch (e3) {
+        data = null;
+      }
+      if (data && data.groups) {
+        if (renderMemos(data.groups)) setMemoDate(data.updated);
+      }
+    };
+    req.send(null);
+  }
+
   function refreshAll() {
     updateClocks();
     loadWeather();
+    loadMemos();
   }
 
   document.getElementById("refreshBtn").onclick = refreshAll;
@@ -718,11 +917,14 @@ html, body {
   setInterval(updateClocks, CLOCK_TICK_MS);
   loadWeather();
   setInterval(loadWeather, WEATHER_TICK_MS);
+  loadMemos();
+  setInterval(loadMemos, WEATHER_TICK_MS);
 
   // Keep the clock accurate after iPad sleep / tab switch.
   document.addEventListener("visibilitychange", function () {
     updateClocks();
     if (!xhr && (new Date().getTime() - lastOkMs) > WEATHER_TICK_MS) loadWeather();
+    if (!memoXhr) loadMemos();
   });
 
   // Old Safari ignores this gracefully; keeps the page fresh over long uptime.
