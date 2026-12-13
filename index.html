@@ -340,16 +340,15 @@ html, body {
   margin-top: 6px;
 }
 
-/* ---- family memo (big panel under the clock, left column) ---- */
+/* ---- family memo: editable note pad (left column, under the clock) ---- */
 .box-memo {
-  padding: 14px 18px 16px;
+  padding: 12px 16px 12px;
   margin-bottom: 0;
 }
 .memo-head {
   overflow: hidden;
   border-bottom: 1px solid #c9c7bd;
-  padding-bottom: 8px;
-  margin-bottom: 6px;
+  padding-bottom: 7px;
 }
 .memo-title {
   float: left;
@@ -368,45 +367,79 @@ html, body {
   margin: 0 7px 2px 0;
   vertical-align: middle;
 }
-.memo-date {
+.memo-status {
   float: right;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #8a887e;
+  line-height: 17px;
+}
+.memo-status.is-saved {
+  color: #4a4a44;
 }
 .memo-body {
-  font-size: 17px;
-  font-weight: 700;
-  color: #161614;
-}
-.memo-group {
+  position: relative;
+  height: 250px;
   margin-top: 8px;
 }
-.memo-group-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #4a4a44;
-  padding: 2px 0 4px;
+.memo-pad {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #161614;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.42;
+  resize: none;
+  -webkit-appearance: none;
+  -webkit-border-radius: 0;
+  -webkit-overflow-scrolling: touch;
 }
-.memo-item {
+.memo-pad::-webkit-input-placeholder {
+  color: #b9b7ac;
+  font-weight: 400;
+}
+.memo-bar {
   overflow: hidden;
-  padding: 6px 0;
-  border-bottom: 1px dotted #c9c7bd;
-  line-height: 1.3;
+  border-top: 1px dashed #c9c7bd;
+  margin-top: 8px;
+  padding-top: 8px;
 }
-.memo-items .memo-item:last-child {
-  border-bottom: 0;
-}
-.memo-item-name {
+.memo-hint {
   float: left;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a887e;
+  line-height: 27px;
 }
-.memo-item-value {
+.memo-btns {
   float: right;
-  font-family: "Courier New", Courier, monospace;
+}
+.btn-memo {
+  margin-left: 8px;
+  padding: 4px 13px;
+  font-size: 11px;
+}
+.btn-armed,
+.btn-armed:active {
+  background: #161614;
+  color: #f2f1eb;
+  border-color: #161614;
 }
 
 /* ---- landscape: fill the whole screen (iPad wall display) ---- */
@@ -458,6 +491,7 @@ html, body {
   }
   .box-memo {
     height: 100%;
+    padding: 1.3vh 1.3vw 1.2vh;
     display: -webkit-box;
     display: -webkit-flex;
     display: flex;
@@ -469,39 +503,9 @@ html, body {
     -webkit-box-flex: 1;
     -webkit-flex: 1 1 auto;
     flex: 1 1 auto;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    padding-top: 0.6vh;
-  }
-  .memo-group {
-    -webkit-box-flex: 1;
-    -webkit-flex: 1 1 auto;
-    flex: 1 1 auto;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    margin-top: 0;
-  }
-  .memo-items {
-    -webkit-box-flex: 1;
-    -webkit-flex: 1 1 auto;
-    flex: 1 1 auto;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-box-orient: vertical;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    -webkit-box-pack: justify;
-    -webkit-justify-content: space-between;
-    justify-content: space-between;
+    height: auto;
+    min-height: 0;
+    margin-top: 0.9vh;
   }
 
   /* right column: weather box fills the same height as the left column */
@@ -616,55 +620,163 @@ html, body {
   .memo-title {
     font-size: 1.1vw;
   }
-  .memo-date {
-    font-size: 0.9vw;
+  .memo-status {
+    font-size: 0.88vw;
+    line-height: 1.35vw;
   }
   .memo-head {
-    padding-bottom: 0.8vh;
-    margin-bottom: 0.6vh;
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    flex: 0 0 auto;
+    padding-bottom: 0.75vh;
   }
-  .memo-body {
-    font-size: 2.1vw;
+  .memo-pad {
+    font-size: 1.8vw;
   }
-  .memo-group-label {
-    font-size: 1.05vw;
-    padding: 0.3vh 0 0.5vh;
+  .memo-bar {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    flex: 0 0 auto;
+    margin-top: 0.8vh;
+    padding-top: 0.8vh;
   }
-  .memo-group + .memo-group {
-    border-top: 1px solid #c9c7bd;
-    padding-top: 0.3vh;
+  .memo-hint {
+    font-size: 0.85vw;
+    line-height: 2.2vh;
   }
-  .memo-item {
-    padding: 0.4vh 0;
-  }
-  .memo-item-value {
-    font-size: 1.9vw;
+  .btn-memo {
+    margin-left: 0.6vw;
+    padding: 0.5vh 1vw;
+    font-size: 1vw;
   }
 }
 
 /* ---- small landscape (iPad portrait) keeps the memo readable ---- */
 @media (min-width: 721px) and (max-width: 900px) {
-  .memo-body {
-    font-size: 18px;
+  .memo-pad {
+    font-size: 15px;
   }
-  .memo-item-value {
-    font-size: 17px;
+  .memo-status {
+    font-size: 9px;
+    line-height: 15px;
+  }
+  .btn-memo {
+    font-size: 10px;
+    padding: 3px 9px;
+  }
+  .memo-hint {
+    font-size: 9px;
   }
 }
 
 /* ---- narrow / portrait fallback ---- */
 @media (max-width: 720px) {
   .page {
+    height: 100%;
     padding: 12px 14px 14px;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
   }
-  .grid, .col-left, .col-right {
+  .topbar {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    flex: 0 0 auto;
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+  }
+  .grid {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+  }
+  .col-left {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+  }
+  .col-right {
     display: block;
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    flex: 0 0 auto;
     width: 100%;
     padding: 0;
   }
-  .topbar {
-    padding-bottom: 7px;
-    margin-bottom: 10px;
+  .left-stack {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+  }
+  .left-row,
+  .left-cell {
+    display: block;
+  }
+  .left-row-top {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    flex: 0 0 auto;
+  }
+  .left-row-bottom {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .left-row-bottom .left-cell {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .box-memo {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    min-height: 0;
   }
   .topbar-left {
     font-size: 14px;
@@ -784,30 +896,47 @@ html, body {
     margin-top: 4px;
   }
   .memo-head {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    flex: 0 0 auto;
     padding-bottom: 5px;
-    margin-bottom: 2px;
   }
   .memo-title {
     font-size: 11px;
   }
-  .memo-date {
+  .memo-status {
     font-size: 9px;
+    line-height: 15px;
   }
   .memo-body {
-    font-size: 17px;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 84px;
+    margin-top: 6px;
   }
-  .memo-group {
-    margin-top: 4px;
-  }
-  .memo-group-label {
-    font-size: 9px;
-    padding: 1px 0 2px;
-  }
-  .memo-item {
-    padding: 3px 0;
-  }
-  .memo-item-value {
+  .memo-pad {
     font-size: 16px;
+  }
+  .memo-bar {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    flex: 0 0 auto;
+    margin-top: 5px;
+    padding-top: 5px;
+  }
+  .memo-hint {
+    font-size: 9px;
+    line-height: 25px;
+  }
+  .btn-memo {
+    margin-left: 6px;
+    padding: 4px 10px;
+    font-size: 10px;
+  }
+  .box-memo {
+    padding: 10px 12px;
   }
 }
 </style>
@@ -853,17 +982,16 @@ html, body {
             <div class="box box-memo">
               <div class="memo-head">
                 <div class="memo-title"><span class="memo-pin"></span>Family Memo</div>
-                <div class="memo-date" id="memoDate">Updated Dec 13</div>
+                <div class="memo-status" id="memoStatus">Empty</div>
               </div>
-              <div class="memo-body" id="memoBody">
-                <div class="memo-group">
-                  <div class="memo-group-label">TV Time</div>
-                  <div class="memo-items">
-                    <div class="memo-item"><span class="memo-item-name">Justin</span><span class="memo-item-value">1 hr</span></div>
-                    <div class="memo-item"><span class="memo-item-name">Harry</span><span class="memo-item-value">2 hrs</span></div>
-                    <div class="memo-item"><span class="memo-item-name">Jaden</span><span class="memo-item-value">1 hr</span></div>
-                    <div class="memo-item"><span class="memo-item-name">Benjamin</span><span class="memo-item-value">0 hrs</span></div>
-                  </div>
+              <div class="memo-body">
+                <textarea class="memo-pad" id="memoText" placeholder="Write a note for the family" autocapitalize="sentences" autocorrect="on" spellcheck="false"></textarea>
+              </div>
+              <div class="memo-bar">
+                <div class="memo-hint" id="memoHint">Auto-saves as you type</div>
+                <div class="memo-btns">
+                  <button type="button" class="btn btn-memo" id="memoSave">Save</button>
+                  <button type="button" class="btn btn-memo" id="memoClear">Clear</button>
                 </div>
               </div>
             </div>
@@ -933,13 +1061,14 @@ html, body {
     "&hourly=precipitation_probability,weather_code" +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
     "&timezone=America%2FToronto&forecast_days=5";
-  var MEMOS_URL = "memos.json";
+  var MEMO_KEY = "wasaga-beach.memo.text";
+  var MEMO_AT_KEY = "wasaga-beach.memo.savedAt";
+  var MEMO_HINT = "Auto-saves as you type";
   var CLOCK_TICK_MS = 15000;
   var WEATHER_TICK_MS = 900000;
   var RETRY_TICK_MS = 120000;
 
   var xhr = null;
-  var memoXhr = null;
   var lastOkMs = 0;
 
   function pad2(n) {
@@ -1092,7 +1221,7 @@ html, body {
     var span = rangeLabel(groups[0].start, groups[groups.length - 1].end) + ", on and off";
     var summary = (groups.length > 3) ? span : parts.join(", ");
     el.innerHTML = precipLine(summary, cond);
-    // Never let the line run past the box edge (old Safari has no text-overflow help here).
+    // Never allow the line to run past the box edge (old Safari has no text-overflow help here).
     if (el.scrollWidth > el.clientWidth + 1) {
       el.innerHTML = precipLine(span, cond);
     }
@@ -1194,111 +1323,191 @@ html, body {
     req.send(null);
   }
 
-  // ---- family memo: memos.json is optional; the markup above is the fallback ----
-  function escHtml(s) {
-    return String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  // ---- family memo: an editable pad kept in this browser's localStorage ----
+  var memoLast = null;
+  var clearArmed = false;
+  var clearTimer = null;
+  var storageOk = true;
+
+  function memoPad() {
+    return document.getElementById("memoText");
   }
 
-  function setMemoDate(iso) {
-    if (!iso || iso.length < 10) return;
-    var mm = parseInt(iso.substring(5, 7), 10);
-    var dd = parseInt(iso.substring(8, 10), 10);
-    if (isNaN(mm) || isNaN(dd) || mm < 1 || mm > 12) return;
-    setText("memoDate", "Updated " + MONTHS[mm - 1] + " " + dd);
-  }
-
-  function memoItemHtml(text) {
-    var s = String(text);
-    var cut = s.indexOf(": ");
-    if (cut > 0 && cut < (s.length - 2)) {
-      return '<div class="memo-item">' +
-        '<span class="memo-item-name">' + escHtml(s.substring(0, cut)) + "</span>" +
-        '<span class="memo-item-value">' + escHtml(s.substring(cut + 2)) + "</span>" +
-        "</div>";
-    }
-    return '<div class="memo-item"><span class="memo-item-name">' + escHtml(s) + "</span></div>";
-  }
-
-  function renderMemos(groups) {
-    var body = document.getElementById("memoBody");
-    if (!body || !groups || !groups.length) return false;
-    var html = "";
-    for (var i = 0; i < groups.length; i++) {
-      var g = groups[i];
-      if (!g) continue;
-      var items = g.items || [];
-      var chunk = "";
-      for (var j = 0; j < items.length; j++) {
-        if (!items[j]) continue;
-        chunk += memoItemHtml(items[j]);
-      }
-      if (!chunk) continue;
-      html += '<div class="memo-group">';
-      if (g.label) {
-        html += '<div class="memo-group-label">' + escHtml(g.label) + "</div>";
-      }
-      html += '<div class="memo-items">' + chunk + "</div></div>";
-    }
-    if (!html) return false;
-    body.innerHTML = html;
-    return true;
-  }
-
-  function loadMemos() {
-    var req;
+  function storageGet(key) {
     try {
-      req = new XMLHttpRequest();
+      if (!window.localStorage) return null;
+      return window.localStorage.getItem(key);
     } catch (e) {
-      return;
+      storageOk = false;
+      return null;
     }
-    memoXhr = req;
-    try {
-      req.open("GET", MEMOS_URL + "?t=" + new Date().getTime(), true);
-    } catch (e2) {
-      memoXhr = null;
-      return;
-    }
-    req.onreadystatechange = function () {
-      if (req.readyState !== 4) return;
-      memoXhr = null;
-      if (req.status < 200 || req.status >= 300) return;
-      var data = null;
-      try {
-        data = JSON.parse(req.responseText);
-      } catch (e3) {
-        data = null;
-      }
-      if (data && data.groups) {
-        if (renderMemos(data.groups)) setMemoDate(data.updated);
-      }
-    };
-    req.send(null);
   }
 
+  function storageSet(key, value) {
+    try {
+      if (!window.localStorage) return false;
+      window.localStorage.setItem(key, value);
+      return true;
+    } catch (e2) {
+      storageOk = false;
+      return false;
+    }
+  }
+
+  function storageRemove(key) {
+    try {
+      if (!window.localStorage) return;
+      window.localStorage.removeItem(key);
+    } catch (e3) {
+      storageOk = false;
+    }
+  }
+
+  function clockStamp(ms) {
+    var d = new Date(ms);
+    var hh = d.getHours();
+    var mm = d.getMinutes();
+    var h12 = hh % 12;
+    if (h12 === 0) h12 = 12;
+    return MONTHS[d.getMonth()] + " " + d.getDate() + ", " + h12 + ":" +
+      pad2(mm) + " " + (hh >= 12 ? "PM" : "AM");
+  }
+
+  function setMemoStatus(text, saved) {
+    var el = document.getElementById("memoStatus");
+    if (!el) return;
+    el.innerHTML = text;
+    el.className = saved ? "memo-status is-saved" : "memo-status";
+  }
+
+  function setMemoHint(text) {
+    setText("memoHint", text);
+  }
+
+  function saveMemo() {
+    var el = memoPad();
+    if (!el) return false;
+    var nowMs = new Date().getTime();
+    var ok = storageSet(MEMO_KEY, el.value);
+    if (ok) storageSet(MEMO_AT_KEY, "" + nowMs);
+    memoLast = el.value;
+    if (ok) {
+      if (el.value) setMemoStatus("Saved " + clockStamp(nowMs), true);
+      else setMemoStatus("Empty", false);
+    } else {
+      setMemoStatus("Cannot save", false);
+      setMemoHint("This browser blocks local saving");
+    }
+    return ok;
+  }
+
+  // Every keystroke saves; value is compared first so input/keyup/change never double-work.
+  function onMemoEdit() {
+    var el = memoPad();
+    if (!el) return;
+    if (clearArmed) disarmClear();
+    if (memoLast !== null && el.value === memoLast) return;
+    saveMemo();
+  }
+
+  function armClear() {
+    clearArmed = true;
+    var b = document.getElementById("memoClear");
+    if (b) {
+      b.className = "btn btn-memo btn-armed";
+      b.innerHTML = "Clear?";
+    }
+    setMemoHint("Tap again to erase");
+    if (clearTimer) clearTimeout(clearTimer);
+    clearTimer = setTimeout(disarmClear, 4000);
+  }
+
+  function disarmClear() {
+    clearArmed = false;
+    if (clearTimer) {
+      clearTimeout(clearTimer);
+      clearTimer = null;
+    }
+    var b = document.getElementById("memoClear");
+    if (b) {
+      b.className = "btn btn-memo";
+      b.innerHTML = "Clear";
+    }
+    setMemoHint(MEMO_HINT);
+  }
+
+  // Two taps: the first asks, the second erases the note and its stored copy.
+  function onClearTap() {
+    if (!clearArmed) {
+      armClear();
+      return;
+    }
+    disarmClear();
+    var el = memoPad();
+    if (el) el.value = "";
+    memoLast = "";
+    storageRemove(MEMO_KEY);
+    storageRemove(MEMO_AT_KEY);
+    setMemoStatus("Cleared", false);
+  }
+
+  function loadMemo() {
+    var el = memoPad();
+    if (!el) return;
+    var saved = storageGet(MEMO_KEY);
+    var at = storageGet(MEMO_AT_KEY);
+    if (saved === null || saved === "") {
+      memoLast = el.value || "";
+      if (!storageOk) {
+        setMemoStatus("Cannot save", false);
+        setMemoHint("This browser blocks local saving");
+      } else {
+        setMemoStatus(el.value ? "Unsaved" : "Empty", false);
+      }
+      return;
+    }
+    el.value = saved;
+    memoLast = saved;
+    var ms = at ? parseInt(at, 10) : 0;
+    if (!ms || isNaN(ms)) ms = new Date().getTime();
+    setMemoStatus("Saved " + clockStamp(ms), true);
+  }
+
+  function initMemo() {
+    var el = memoPad();
+    if (!el) return;
+    loadMemo();
+    el.oninput = onMemoEdit;
+    el.onkeyup = onMemoEdit;
+    el.onchange = onMemoEdit;
+    var saveBtn = document.getElementById("memoSave");
+    if (saveBtn) {
+      saveBtn.onclick = function () {
+        saveMemo();
+      };
+    }
+    var clearBtn = document.getElementById("memoClear");
+    if (clearBtn) clearBtn.onclick = onClearTap;
+  }
+
+  // Weather only. The memo lives on this device and is never re-fetched.
   function refreshAll() {
     updateClocks();
     loadWeather();
-    loadMemos();
   }
 
   document.getElementById("refreshBtn").onclick = refreshAll;
 
   updateClocks();
   setInterval(updateClocks, CLOCK_TICK_MS);
+  initMemo();
   loadWeather();
   setInterval(loadWeather, WEATHER_TICK_MS);
-  loadMemos();
-  setInterval(loadMemos, WEATHER_TICK_MS);
 
-  // Keep the clock accurate after iPad sleep / tab switch.
+  // Keep the clock accurate after iPad sleep / tab switch; the memo is untouched.
   document.addEventListener("visibilitychange", function () {
     updateClocks();
     if (!xhr && (new Date().getTime() - lastOkMs) > WEATHER_TICK_MS) loadWeather();
-    if (!memoXhr) loadMemos();
   });
 
   // Old Safari ignores this gracefully; keeps the page fresh over long uptime.
