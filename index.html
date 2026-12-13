@@ -844,26 +844,10 @@ html, body {
   border-top: 1px dashed #9d9b91;
 }
 .preset-row,
-.adjust-row,
 .modal-btns {
   margin-top: 8px;
   text-align: center;
   line-height: 1;
-}
-/* the seven steps stay on one line: minutes, a thin rule, then seconds */
-.adjust-row {
-  white-space: nowrap;
-}
-.adjust-sec {
-  display: inline;
-}
-.adjust-sep {
-  display: inline-block;
-  width: 0;
-  height: 15px;
-  margin: 3px 4px 3px 6px;
-  border-left: 1px solid #9d9b91;
-  vertical-align: middle;
 }
 .preset-btn {
   display: inline-block;
@@ -1534,7 +1518,6 @@ html, body {
     padding-top: 0.8vh;
   }
   .preset-row,
-  .adjust-row,
   .modal-btns {
     margin-top: 1vh;
   }
@@ -1615,15 +1598,12 @@ html, body {
   }
 }
 
-/* ---- a phone: the seven step buttons still share one line ---- */
+/* ---- a phone: the preset buttons stay compact ---- */
 @media (max-width: 560px) {
   .preset-btn {
     margin: 3px 1px;
     padding: 6px 6px;
     font-size: 11px;
-  }
-  .adjust-sep {
-    margin: 3px 2px 3px 4px;
   }
 }
 
@@ -1982,19 +1962,6 @@ html, body {
       <button type="button" class="preset-btn" data-ms="2400000">40m</button>
       <button type="button" class="preset-btn" data-ms="3000000">50m</button>
       <button type="button" class="preset-btn" data-ms="3600000">60m</button>
-    </div>
-    <!-- one row of seven: minutes, a rule, then seconds; every one of them
-         moves the time up or down (see handleStep with isAdjust) -->
-    <div class="adjust-row" id="adjustRow">
-      <button type="button" class="preset-btn" data-ms="-300000">-5m</button>
-      <button type="button" class="preset-btn" data-ms="-60000">-1m</button>
-      <button type="button" class="preset-btn" data-ms="60000">+1m</button>
-      <button type="button" class="preset-btn" data-ms="300000">+5m</button>
-      <span class="adjust-sep" id="adjustSep" aria-hidden="true"></span><span class="adjust-sec" id="adjustRowSec">
-        <button type="button" class="preset-btn" data-ms="-10000">-10s</button>
-        <button type="button" class="preset-btn" data-ms="10000">+10s</button>
-        <button type="button" class="preset-btn" data-ms="30000">+30s</button>
-      </span>
     </div>
     <div class="manual-row">
       <input type="tel" id="inMin" class="manual-in" maxlength="3" value="05" pattern="[0-9]*" inputmode="numeric" aria-label="Minutes">
@@ -2865,24 +2832,6 @@ html, body {
     this.paint(now);
   };
 
-  /* -1m / +1m / -5m / +5m move the time that is left, running or not */
-  KidTimer.prototype.adjust = function (delta) {
-    var now = new Date().getTime();
-    this.clearAlarm();
-    if (this.running) {
-      this.accrue(now);
-      this.endAt += delta;
-      if (this.endAt < now + 1000) this.endAt = now + 1000;
-      this.leftMs = this.endAt - now;
-    } else {
-      this.leftMs += delta;
-      if (this.leftMs < 0) this.leftMs = 0;
-    }
-    this.setMs = this.leftMs;
-    this.save(now);
-    this.paint(now);
-  };
-
   KidTimer.prototype.reset = function () {
     var now = new Date().getTime();
     this.accrue(now);
@@ -3103,7 +3052,7 @@ html, body {
     return true;
   }
 
-  function handleStep(ev, isAdjust) {
+  function handleStep(ev) {
     var e = ev || window.event;
     var t = e.target || e.srcElement;
     while (t && !t.getAttribute) t = t.parentNode;
@@ -3114,8 +3063,7 @@ html, body {
     if (isNaN(ms)) return;
     if (openKid < 0) return;
     unlockAudio();
-    if (isAdjust) kids[openKid].adjust(ms);
-    else kids[openKid].setLength(ms);
+    kids[openKid].setLength(ms);
     paintModal();
     fillManual(kids[openKid]);
   }
@@ -3167,15 +3115,7 @@ html, body {
     var presetRow = document.getElementById("presetRow");
     if (presetRow) {
       presetRow.onclick = function (ev) {
-        handleStep(ev, false);
-      };
-    }
-    var adjustRow = document.getElementById("adjustRow");
-    if (adjustRow) {
-      /* the -10s / +10s / +30s buttons sit inside this row, so this one
-         handler moves them all; a second handler would count them twice */
-      adjustRow.onclick = function (ev) {
-        handleStep(ev, true);
+        handleStep(ev);
       };
     }
     var setBtn = document.getElementById("manualSet");

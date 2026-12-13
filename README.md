@@ -9,7 +9,7 @@ A single-page, e-ink style landscape dashboard made for an old iPad (iPad 4, iOS
 
 ## Kids timers
 
-Tap a cell and the big timer for that child opens: `JUSTIN'S TIMER 원준`, the countdown in large digits, `TODAY'S TOTAL: 20m`, presets in tens of minutes `10m 20m 30m 40m 50m 60m`, then one row of seven steps — `-5m -1m +1m +5m`, a thin rule, `-10s +10s +30s` — then a typed `MM : SS` row with `SET` (Enter works, `type="tel"` so the number pad comes up) and its own small `Clear`, and `START` / `PAUSE` / `RESET` / `TEST SOUND` plus `CLOSE ×`.
+Tap a cell and the big timer for that child opens: `JUSTIN'S TIMER 원준`, the countdown in large digits, `TODAY'S TOTAL: 20m`, presets in tens of minutes `10m 20m 30m 40m 50m 60m`, then a typed `MM : SS` row with `SET` (Enter works, `type="tel"` so the number pad comes up) and its own small `Clear`, and `START` / `PAUSE` / `RESET` / `TEST SOUND` plus `CLOSE ×`.
 
 - A fresh time (preset, typed, after `RESET`) reads `READY · PRESS START` with the button on `START`; only a timer that was started and then paused says `PAUSED` and turns the button into `RESUME`. While it counts, `START` is dimmed and `PAUSE` is the dark button.
 - A time that was picked but never started is dropped when the popup closes (`CLOSE ×` or a tap on the dark background): the cell goes back to `00:00 · TAP TO SET`. A timer that was started keeps its time and state across the close, running or paused.
