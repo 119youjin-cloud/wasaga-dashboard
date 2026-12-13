@@ -338,7 +338,7 @@ html, body {
   margin: 2px 0 0;
 }
 
-/* ---- the next few hours, four small cells under PRECIP TODAY ---- */
+/* ---- the next few hours: four small cards, one per time slot ---- */
 .hour-strip {
   overflow: hidden;
   margin-top: 6px;
@@ -350,34 +350,44 @@ html, body {
   width: 25%;
   padding: 0 3px;
   overflow: hidden;
-  white-space: nowrap;
+  text-align: center;
+  border-left: 1px dotted #c9c7bd;
+}
+.hr-c1 {
+  border-left: 0;
 }
 .hr-t {
-  display: inline-block;
-  margin-right: 4px;
-  font-size: 8.5px;
+  display: block;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  color: #6b6960;
+  letter-spacing: 0.05em;
+  color: #4a4a44;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+.hr-icon {
+  display: block;
+  height: 20px;
+  margin: 3px auto 2px;
+}
+.hr-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0 auto;
 }
 .hr-deg {
   font-family: "Courier New", Courier, monospace;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
+  line-height: 1.1;
 }
-.hr-cond {
+.hr-pop {
   display: block;
   font-size: 8.5px;
   font-weight: 700;
-  color: #4a4a44;
-  letter-spacing: 0.02em;
-  line-height: 1.25;
-  overflow: hidden;
-}
-.hr-pop {
-  margin-right: 4px;
-  color: #8a887e;
+  color: #6b6960;
+  line-height: 1.2;
 }
 
 /* ---- family memo: four pads, one per name.
@@ -852,6 +862,34 @@ html, body {
   background: #161614;
   color: #f2f1eb;
 }
+.manual-row {
+  margin-top: 8px;
+  text-align: center;
+  line-height: 1;
+}
+.manual-in {
+  width: 56px;
+  margin: 0 2px;
+  padding: 7px 4px;
+  border: 2px solid #161614;
+  border-radius: 6px;
+  background: #f2f1eb;
+  color: #161614;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  -webkit-appearance: none;
+}
+.manual-sep {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 2px;
+}
+.manual-set {
+  margin-left: 8px;
+}
 .alarm-card {
   position: absolute;
   top: 50%;
@@ -1032,20 +1070,23 @@ html, body {
   .clock-divider {
     margin: 0 0 1.2vh;
   }
+  .seoul-line {
+    text-align: center;
+  }
   .seoul-city {
-    font-size: 1.15vw;
+    font-size: 1.3vw;
     letter-spacing: 0.06em;
   }
   .seoul-time {
-    font-size: 2.1vw;
+    font-size: 2.45vw;
     margin-left: 0.25vw;
   }
   .seoul-ampm {
-    font-size: 1.05vw;
+    font-size: 1.18vw;
     margin-left: 0;
   }
   .seoul-day {
-    font-size: 1vw;
+    font-size: 1.08vw;
     margin-left: 0.5vw;
   }
 
@@ -1066,7 +1107,7 @@ html, body {
   }
   .word-body {
     position: absolute;
-    top: 26%;
+    top: 36%;
     left: 1.2vw;
     right: 1.2vw;
     padding: 0;
@@ -1126,37 +1167,43 @@ html, body {
     top: 4.7vh;
     left: 1.2vw;
     right: 1.2vw;
-    height: 13.2vh;
+    height: 10.6vh;
     padding-bottom: 0.6vh;
   }
   /* the next hours sit in the band the precip line leaves free */
   .hour-strip {
     position: absolute;
-    top: 19vh;
+    top: 15.4vh;
     left: 1.2vw;
     right: 1.2vw;
     margin: 0;
     padding-top: 0;
     border-top: 0;
-    height: 4.9vh;
+    height: 9.6vh;
   }
   .hr-cell {
     padding: 0 0.25vw;
   }
   .hr-t {
-    font-size: 0.76vw;
-    margin-right: 0.3vw;
+    font-size: 0.8vw;
+  }
+  .hr-icon {
+    height: 1.9vw;
+    margin: 0.5vh auto 0.3vh;
+  }
+  .hr-icon svg {
+    width: 1.7vw;
+    height: 1.7vw;
   }
   .hr-deg {
-    font-size: 1vw;
+    font-size: 1.35vw;
   }
-  .hr-cond {
-    font-size: 0.76vw;
-    line-height: 1.3;
+  .hr-pop {
+    font-size: 0.78vw;
   }
   .forecast-wrap {
     position: absolute;
-    top: 24.6vh;
+    top: 26.2vh;
     left: 1.2vw;
     right: 1.2vw;
     bottom: 5.4vh;
@@ -1209,18 +1256,18 @@ html, body {
     height: 100%;
   }
   .forecast-table th {
-    font-size: 0.76vw;
+    font-size: 0.84vw;
     padding: 0.6vh 0.3vw 0.5vh;
   }
   .forecast-table td {
-    font-size: 1vw;
+    font-size: 1.16vw;
     padding: 0.5vh 0.3vw;
   }
   .forecast-table td.temps {
-    font-size: 1.06vw;
+    font-size: 1.22vw;
   }
   .forecast-table td.day span {
-    font-size: 0.8vw;
+    font-size: 0.88vw;
   }
 
   /* family memo: a compact row of four pads along the bottom edge */
@@ -1249,10 +1296,10 @@ html, body {
   }
   .memo-grid {
     position: absolute;
-    top: 4.8vh;
+    top: 1.6vh;
     left: 1.2vw;
     right: 1.2vw;
-    bottom: 1.1vh;
+    bottom: 2.4vh;
     margin: 0;
   }
   .memo-cell {
@@ -1284,7 +1331,7 @@ html, body {
   }
   .cell-body {
     top: 26px;
-    bottom: 31px;
+    bottom: 34px;
     left: 9px;
     right: 9px;
     margin: 0;
@@ -1293,7 +1340,7 @@ html, body {
     font-size: 1.5vw;
   }
   .cell-bar {
-    bottom: 3px;
+    bottom: 6px;
     left: 9px;
     right: 9px;
     height: 24px;
@@ -1651,7 +1698,7 @@ html, body {
         <div class="date-line" id="torontoDate">&nbsp;</div>
         <div class="clock-bottom">
           <div class="clock-divider"></div>
-          <div class="seoul-line">
+          <div class="seoul-line" id="seoulLine">
             <span class="seoul-city" id="seoulCity">Seoul</span>
             <span class="seoul-dot">&middot;</span>
             <span class="seoul-ampm" id="seoulAmPm"></span> <span class="seoul-time" id="seoulTime">--:--</span>
@@ -1687,14 +1734,13 @@ html, body {
             <div><span class="m-label">Wind</span> <b id="wWind">-- km/h</b></div>
             <div><span class="m-label">Today</span> <b id="wToday">--&deg; / --&deg;</b></div>
           </div>
-          <div class="weather-precip" id="wPrecip"><span class="p-label">Precip today</span>--</div>
         </div>
 
         <div class="hour-strip" id="wHours">
-          <div class="hr-cell"><span class="hr-t">12P</span><span class="hr-deg">-3&deg;</span><span class="hr-cond"><span class="hr-pop">20%</span>Overcast</span></div>
-          <div class="hr-cell"><span class="hr-t">3P</span><span class="hr-deg">-2&deg;</span><span class="hr-cond"><span class="hr-pop">80%</span>Light snow</span></div>
-          <div class="hr-cell"><span class="hr-t">6P</span><span class="hr-deg">-4&deg;</span><span class="hr-cond"><span class="hr-pop">75%</span>Snow</span></div>
-          <div class="hr-cell"><span class="hr-t">9P</span><span class="hr-deg">-5&deg;</span><span class="hr-cond"><span class="hr-pop">40%</span>Overcast</span></div>
+          <div class="hr-cell hr-c1"><span class="hr-t">12 PM</span><span class="hr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 17.5h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 12h-.9a2.8 2.8 0 0 0 0 5.5z"/></svg></span><span class="hr-deg">-3&deg;</span><span class="hr-pop">20%</span></div>
+          <div class="hr-cell"><span class="hr-t">3 PM</span><span class="hr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 14.5h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 9h-.9a2.8 2.8 0 0 0 0 5.5z"/><path d="M8.5 17l-1 2M12.5 17l-1 2M16.5 17l-1 2"/></svg></span><span class="hr-deg">-2&deg;</span><span class="hr-pop">80%</span></div>
+          <div class="hr-cell"><span class="hr-t">6 PM</span><span class="hr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 14.5h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 9h-.9a2.8 2.8 0 0 0 0 5.5z"/><path d="M8.6 16.8v2.6M7.3 17.5l2.6 1.5M9.9 17.5l-2.6 1.5M15.4 16.8v2.6M14.1 17.5l2.6 1.5M16.7 17.5l-2.6 1.5"/></svg></span><span class="hr-deg">-4&deg;</span><span class="hr-pop">75%</span></div>
+          <div class="hr-cell"><span class="hr-t">9 PM</span><span class="hr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 17.5h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 12h-.9a2.8 2.8 0 0 0 0 5.5z"/></svg></span><span class="hr-deg">-5&deg;</span><span class="hr-pop">40%</span></div>
         </div>
 
         <div class="forecast-wrap">
@@ -1725,7 +1771,7 @@ html, body {
     <div class="col-kids">
 
       <div class="box box-kids">
-        <div class="box-title">TV / Kids Timers</div>
+        <div class="box-title">Kids Timers</div>
 
         <div class="kid-stack">
 
@@ -1773,10 +1819,6 @@ html, body {
   </div>
 
   <div class="box box-memo">
-    <div class="memo-head">
-      <div class="memo-title"><span class="memo-pin"></span>Memo</div>
-      <div class="memo-note">One pad each &middot; saved on this iPad</div>
-    </div>
 
     <div class="memo-grid">
 
@@ -1873,6 +1915,17 @@ html, body {
       <button type="button" class="preset-btn" data-ms="-60000">-1m</button>
       <button type="button" class="preset-btn" data-ms="60000">+1m</button>
       <button type="button" class="preset-btn" data-ms="300000">+5m</button>
+    </div>
+    <div class="adjust-row adjust-row-sec" id="adjustRowSec">
+      <button type="button" class="preset-btn" data-ms="-10000">-10s</button>
+      <button type="button" class="preset-btn" data-ms="10000">+10s</button>
+      <button type="button" class="preset-btn" data-ms="30000">+30s</button>
+    </div>
+    <div class="manual-row">
+      <input type="tel" id="inMin" class="manual-in" maxlength="3" value="05" pattern="[0-9]*" inputmode="numeric" aria-label="Minutes">
+      <span class="manual-sep">:</span>
+      <input type="tel" id="inSec" class="manual-in" maxlength="2" value="00" pattern="[0-9]*" inputmode="numeric" aria-label="Seconds">
+      <button type="button" class="preset-btn manual-set" id="manualSet">Set</button>
     </div>
     <div class="modal-btns">
       <button type="button" class="big-btn is-go" id="modalStart">Start</button>
@@ -2100,99 +2153,59 @@ html, body {
     return Math.round(v) + "&deg;";
   }
 
-  function hourLabel(h) {
+  function setStatus(msg) {
+    setText("statusMsg", msg);
+  }
+
+  function hourLabel12(h) {
     var hh = h % 24;
     var h12 = hh % 12;
     if (h12 === 0) h12 = 12;
     return h12 + (hh >= 12 ? " PM" : " AM");
   }
 
-  function rangeLabel(start, end) {
-    if (start === 0 && end === 24) return "All day";
-    return hourLabel(start) + " &ndash; " + hourLabel(end);
+  // E-ink line icons, 18px, one per weather code family.
+  var ICON_HEAD = '<svg viewBox="0 0 24 24" fill="none" stroke="#161614" ' +
+    'stroke-width="1.7" stroke-linecap="round">';
+  var ICON_CLOUD = '<path d="M6.5 17.5h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 12h-.9a2.8 2.8 0 0 0 0 5.5z"/>';
+  var ICON_SUN = '<circle cx="12" cy="12" r="4.4"/>' +
+    '<path d="M12 3.2v2M12 18.8v2M3.2 12h2M18.8 12h2M5.8 5.8l1.4 1.4M16.8 16.8l1.4 1.4' +
+    'M18.2 5.8l-1.4 1.4M7.2 16.8l-1.4 1.4"/>';
+  var ICON_SUN_CLOUD = '<circle cx="9" cy="8" r="2.8"/>' +
+    '<path d="M9 2.8v1.4M3.6 8H2.2M5.4 4.4l1 1"/>' +
+    '<path d="M9.6 19.2h7.9c1.5 0 2.7-1.2 2.7-2.7s-1.2-2.7-2.7-2.7h-.5A4 4 0 0 0 9.9 14h-.8a2.5 2.5 0 0 0 0 5.2z"/>';
+  var ICON_FOG = '<path d="M4 9h16M6 13h13M4 17h16"/>';
+  var ICON_DRIZZLE = '<path d="M6.5 13.6h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 8.1h-.9a2.8 2.8 0 0 0 0 5.5z"/>' +
+    '<path d="M9.4 16.4v1.6M14.6 16.4v1.6"/>';
+  var ICON_RAIN = '<path d="M6.5 13.6h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 8.1h-.9a2.8 2.8 0 0 0 0 5.5z"/>' +
+    '<path d="M8.6 15.8l-.9 2M12.4 15.8l-.9 2M16.2 15.8l-.9 2"/>';
+  var ICON_SNOW = '<path d="M6.5 13.4h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 7.9h-.9a2.8 2.8 0 0 0 0 5.5z"/>' +
+    '<path d="M8.6 15.8v2.4M7.4 16.4l2.4 1.4M9.8 16.4L7.4 17.8M15.4 15.8v2.4M14.2 16.4l2.4 1.4M16.6 16.4l-2.4 1.4"/>';
+  var ICON_STORM = '<path d="M6.5 13.2h10c1.7 0 3-1.3 3-3s-1.3-3-3-3h-.6A4.5 4.5 0 0 0 7.4 7.7h-.9a2.8 2.8 0 0 0 0 5.5z"/>' +
+    '<path d="M12.8 14.4l-2.4 3.6h3l-1.8 3.2"/>';
+
+  function weatherIcon(code) {
+    var body = ICON_CLOUD;
+    if (code === 0 || code === 1) body = ICON_SUN;
+    else if (code === 2) body = ICON_SUN_CLOUD;
+    else if (code === 45 || code === 48) body = ICON_FOG;
+    else if (code >= 51 && code <= 57) body = ICON_DRIZZLE;
+    else if (code >= 61 && code <= 67) body = ICON_RAIN;
+    else if (code >= 71 && code <= 77) body = ICON_SNOW;
+    else if (code >= 80 && code <= 82) body = ICON_RAIN;
+    else if (code === 85 || code === 86) body = ICON_SNOW;
+    else if (code >= 95) body = ICON_STORM;
+    return ICON_HEAD + body + "</svg>";
   }
 
-  function precipLine(summary, cond) {
-    return '<span class="p-label">Precip today</span>' + summary +
-      ' <span class="p-cond">(' + cond + ")</span>";
-  }
-
-  function isWetHour(pop, code) {
-    if (code !== null && code !== undefined && code >= 51 && code <= 99) return true;
-    if (pop !== null && pop !== undefined && pop >= 30) return true;
-    return false;
-  }
-
-  // One line under the current weather: when rain or snow is expected later today.
-  function renderPrecipToday(cur, hourly) {
-    var el = document.getElementById("wPrecip");
-    if (!el || !hourly || !hourly.time || !hourly.time.length) return;
-    var today = (cur && cur.time) ? cur.time.substring(0, 10) : hourly.time[0].substring(0, 10);
-    var nowHour = (cur && cur.time) ? parseInt(cur.time.substring(11, 13), 10) : 0;
-    if (isNaN(nowHour)) nowHour = 0;
-
-    var groups = [];
-    var g = null;
-    var top = -1;
-    var i;
-    for (i = 0; i < hourly.time.length; i++) {
-      var t = hourly.time[i];
-      if (!t || t.substring(0, 10) !== today) continue;
-      var h = parseInt(t.substring(11, 13), 10);
-      if (isNaN(h) || h < nowHour) continue;
-      var pop = hourly.precipitation_probability ? hourly.precipitation_probability[i] : null;
-      var code = hourly.weather_code ? hourly.weather_code[i] : null;
-      if (!isWetHour(pop, code)) continue;
-      if (g && g.end === h) {
-        g.end = h + 1;
-      } else {
-        g = { start: h, end: h + 1 };
-        groups.push(g);
-      }
-      if (code !== null && code !== undefined && code > top) top = code;
-    }
-
-    if (!groups.length) {
-      el.innerHTML = '<span class="p-label">Precip today</span>No rain or snow expected today';
-      return;
-    }
-
-    var parts = [];
-    for (i = 0; i < groups.length; i++) {
-      parts.push(rangeLabel(groups[i].start, groups[i].end));
-    }
-    var cond = (top >= 51) ? weatherText(top) : "Chance of precipitation";
-    var span = rangeLabel(groups[0].start, groups[groups.length - 1].end) + ", on and off";
-    var summary = (groups.length > 3) ? span : parts.join(", ");
-    el.innerHTML = precipLine(summary, cond);
-    // Never allow the line to run past the box edge (old Safari has no text-overflow help here).
-    if (el.scrollWidth > el.clientWidth + 1) {
-      el.innerHTML = precipLine(span, cond);
-    }
-  }
-
-  function setStatus(msg) {
-    setText("statusMsg", msg);
-  }
-
-  function hourShort(h) {
-    var hh = h % 24;
-    var h12 = hh % 12;
-    if (h12 === 0) h12 = 12;
-    return h12 + (hh >= 12 ? "P" : "A");
-  }
-
-  // The next hours in four small cells: time, degrees, rain chance and sky.
+  // The next hours in four cards: time, icon, degrees, rain chance.
   function renderHours(cur, hourly) {
     var el = document.getElementById("wHours");
     if (!el || !hourly || !hourly.time || !hourly.time.length) return;
-    var stamp = "";
     var wanted = "";
     if (cur && cur.time && cur.time.length >= 13) {
-      stamp = cur.time.substring(0, 10);
       wanted = cur.time.substring(0, 13) + ":00";
     } else {
-      stamp = hourly.time[0].substring(0, 10);
       wanted = hourly.time[0];
     }
     var start = -1;
@@ -2215,11 +2228,11 @@ html, body {
       var pop = hourly.precipitation_probability ? hourly.precipitation_probability[at] : null;
       var code = hourly.weather_code ? hourly.weather_code[at] : null;
       var popTxt = (pop === null || pop === undefined) ? "--" : Math.round(pop) + "%";
-      html = html + '<div class="hr-cell">' +
-        '<span class="hr-t">' + hourShort(h) + "</span>" +
+      html = html + '<div class="hr-cell' + (made === 0 ? " hr-c1" : "") + '">' +
+        '<span class="hr-t">' + hourLabel12(h) + "</span>" +
+        '<span class="hr-icon">' + weatherIcon(code) + "</span>" +
         '<span class="hr-deg">' + deg(temp) + "</span>" +
-        '<span class="hr-cond"><span class="hr-pop">' + popTxt + "</span>" +
-        weatherText(code) + "</span></div>";
+        '<span class="hr-pop">' + popTxt + "</span></div>";
       made = made + 1;
     }
     if (made) {
@@ -2257,7 +2270,6 @@ html, body {
       setText("wToday", deg(daily.temperature_2m_max[0]) + " / " + deg(daily.temperature_2m_min[0]));
     }
 
-    renderPrecipToday(cur, data.hourly);
     renderHours(cur, data.hourly);
 
     var rows = "";
@@ -2611,7 +2623,7 @@ html, body {
 
   function fmtTotal(ms) {
     if (!ms || ms < 0) ms = 0;
-    var mins = (ms > 0) ? Math.ceil(ms / 60000) : 0;
+    var mins = Math.floor(ms / 60000);
     if (mins < 60) return mins + "m";
     var hrs = Math.floor(mins / 60);
     var rest = mins % 60;
@@ -2628,6 +2640,7 @@ html, body {
     this.statusEl = document.getElementById("kidStatus" + this.name);
     this.todayEl = document.getElementById("kidToday" + this.name);
     this.running = false;
+    this.paused = false;
     this.endAt = 0;
     this.leftMs = 0;
     this.setMs = 0;
@@ -2654,6 +2667,7 @@ html, body {
     this.setMs = (typeof v.s === "number" && v.s > 0) ? v.s : 0;
     this.leftMs = (typeof v.m === "number" && v.m > 0) ? v.m : 0;
     this.running = (v.r === true);
+    this.paused = (v.p === true) && !this.running;
     this.endAt = (typeof v.e === "number" && v.e > 0) ? v.e : 0;
     /* a new day starts the used-time count at zero */
     this.todayMs = (v.d === this.todayDay && typeof v.t === "number" && v.t > 0) ? v.t : 0;
@@ -2700,6 +2714,7 @@ html, body {
   KidTimer.prototype.save = function (now) {
     var state = {
       r: this.running,
+      p: this.paused,
       e: this.running ? this.endAt : 0,
       m: this.running ? 0 : this.leftMs,
       s: this.setMs,
@@ -2737,6 +2752,7 @@ html, body {
     }
     this.setMs = this.leftMs;
     this.running = true;
+    this.paused = false;
     this.endAt = now + this.leftMs;
     this.lastAt = now;
     this.save(now);
@@ -2749,6 +2765,7 @@ html, body {
     this.accrue(now);
     this.leftMs = this.endAt > now ? this.endAt - now : 0;
     this.running = false;
+    this.paused = this.leftMs > 0;
     this.endAt = 0;
     this.save(now);
     this.paint(now);
@@ -2759,6 +2776,7 @@ html, body {
     var now = new Date().getTime();
     this.accrue(now);
     this.running = false;
+    this.paused = false;
     this.endAt = 0;
     this.clearAlarm();
     this.leftMs = ms > 0 ? ms : 0;
@@ -2792,8 +2810,10 @@ html, body {
     this.endAt = 0;
     this.clearAlarm();
     this.leftMs = this.setMs;
+    this.paused = false;
     this.save(now);
     this.paint(now);
+    clearManual();
   };
 
   KidTimer.prototype.finish = function (now) {
@@ -2801,9 +2821,11 @@ html, body {
     this.running = false;
     this.endAt = 0;
     this.leftMs = this.setMs;
+    this.paused = false;
     this.up = true;
     this.save(now);
     this.paint(now);
+    clearManual();
   };
 
   KidTimer.prototype.paint = function (now) {
@@ -2818,7 +2840,7 @@ html, body {
       status = "Running";
       cls = cls + " is-running";
     } else if (left > 0) {
-      status = (this.setMs > 0 && left === this.setMs) ? "Ready" : "Paused";
+      status = this.paused ? "Paused" : "Ready";
       cls = cls + " is-paused";
     }
     if (this.cellEl) this.cellEl.className = cls;
@@ -2878,6 +2900,7 @@ html, body {
     stopAlarmLoop();
     ringing = [];
     hideAlarm();
+    clearManual();
     for (var i = 0; i < kids.length; i++) {
       if (kids[i].up) {
         kids[i].up = false;
@@ -2905,28 +2928,79 @@ html, body {
     if (subEl) {
       if (k.up) subEl.innerHTML = "Time&rsquo;s up";
       else if (k.running) subEl.innerHTML = "Counting down";
-      else if (left > 0) subEl.innerHTML = (left === k.setMs) ? "Ready &middot; press start" : "Paused";
+      else if (left > 0) subEl.innerHTML = k.paused ? "Paused" : "Ready &middot; press start";
       else subEl.innerHTML = "Tap a preset to set the time";
     }
     if (totalEl) totalEl.innerHTML = "Today&rsquo;s total: " + fmtTotal(k.todayMs);
+    var pauseBtn = document.getElementById("modalPause");
     if (startBtn) {
-      startBtn.innerHTML = (k.running || left <= 0) ? "Start" : "Resume";
-      startBtn.className = k.running ? "big-btn" : "big-btn is-go";
+      startBtn.innerHTML = (!k.running && k.paused) ? "Resume" : "Start";
+      startBtn.className = k.running ? "big-btn is-off" : "big-btn is-go";
     }
+    if (pauseBtn) pauseBtn.className = k.running ? "big-btn is-go" : "big-btn";
   }
 
   function openTimer(index) {
     openKid = index;
     unlockAudio();
     paintModal();
+    fillManual(kids[index]);
     var sheet = document.getElementById("timerSheet");
     if (sheet) sheet.className = "sheet is-open";
   }
 
   function closeTimer() {
     openKid = -1;
+    clearManual();
     var sheet = document.getElementById("timerSheet");
     if (sheet) sheet.className = "sheet";
+  }
+
+  // The typed MM : SS boxes are only filled from the timer when the popup opens
+  // or a preset is used; they are emptied on close, reset and time-up.
+  function fillManual(k) {
+    var inMin = document.getElementById("inMin");
+    var inSec = document.getElementById("inSec");
+    if (!k) return;
+    var secs = Math.round(k.remaining(new Date().getTime()) / 1000);
+    var mm = Math.floor(secs / 60);
+    if (mm > 180) mm = 180;
+    if (inMin) inMin.value = pad2(mm);
+    if (inSec) inSec.value = pad2(secs % 60);
+  }
+
+  function clearManual() {
+    var inMin = document.getElementById("inMin");
+    var inSec = document.getElementById("inSec");
+    if (inMin) inMin.value = "";
+    if (inSec) inSec.value = "";
+  }
+
+  function readManual() {
+    var inMin = document.getElementById("inMin");
+    var inSec = document.getElementById("inSec");
+    if (!inMin || !inSec || openKid < 0) return;
+    var mm = parseInt(inMin.value, 10);
+    var ss = parseInt(inSec.value, 10);
+    if (isNaN(mm) || mm < 0) mm = 0;
+    if (isNaN(ss) || ss < 0) ss = 0;
+    if (mm > 180) mm = 180;
+    if (ss > 59) ss = 59;
+    unlockAudio();
+    kids[openKid].setLength((mm * 60 + ss) * 1000);
+    fillManual(kids[openKid]);
+    paintModal();
+  }
+
+  function manualKey(ev) {
+    var e = ev || window.event;
+    var code = e.keyCode || e.which;
+    if (code === 13) {
+      if (e.preventDefault) e.preventDefault();
+      readManual();
+      return false;
+    }
+    return true;
   }
 
   function handleStep(ev, isAdjust) {
@@ -2943,6 +3017,7 @@ html, body {
     if (isAdjust) kids[openKid].adjust(ms);
     else kids[openKid].setLength(ms);
     paintModal();
+    fillManual(kids[openKid]);
   }
 
   function bindKid(k) {
@@ -2999,6 +3074,26 @@ html, body {
     if (adjustRow) {
       adjustRow.onclick = function (ev) {
         handleStep(ev, true);
+      };
+    }
+    var secRow = document.getElementById("adjustRowSec");
+    if (secRow) {
+      secRow.onclick = function (ev) {
+        handleStep(ev, true);
+      };
+    }
+    var setBtn = document.getElementById("manualSet");
+    if (setBtn) setBtn.onclick = readManual;
+    var inMin = document.getElementById("inMin");
+    if (inMin) inMin.onkeydown = manualKey;
+    var inSec = document.getElementById("inSec");
+    if (inSec) inSec.onkeydown = manualKey;
+    var sheet = document.getElementById("timerSheet");
+    if (sheet) {
+      sheet.onclick = function (ev) {
+        var e = ev || window.event;
+        var t = e.target || e.srcElement;
+        if (t === sheet) closeTimer();
       };
     }
     var stopBtn = document.getElementById("alarmStop");
