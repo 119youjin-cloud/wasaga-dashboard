@@ -21,7 +21,7 @@ bt=$(grep -c '`' index.html || true)
 echo "$bt"
 [ "$bt" = "0" ] || fail=1
 
-echo "== Korean scan: UI chrome is English, only the KOREAN_WORDS block holds Hangul =="
+echo "== Korean scan: UI chrome is English; Hangul only in KOREAN_WORDS and the kids' Korean names =="
 python3 - <<'PY' || fail=1
 import io
 bad = 0
@@ -29,6 +29,8 @@ name = "index.html"
 text = io.open(name, encoding="utf-8").read()
 in_data = False
 words = 0
+# the four children's Korean names, allowed beside the English names
+NAMES_KO = (u"\uc6d0\uc900", u"\ud604\uc11c", u"\ubbfc\uc11c", u"\uc11c\uc900")
 for i, line in enumerate(text.split("\n")):
     if "KOREAN-DATA-START" in line:
         in_data = True
@@ -40,8 +42,15 @@ for i, line in enumerate(text.split("\n")):
         if '{ w: "' in line:
             words += 1
         continue
-    if any(u'\uac00' <= c <= u'\ud7a3' for c in line):
+    rest = line
+    for nm in NAMES_KO:
+        rest = rest.replace(nm, "")
+    if any(u'\uac00' <= c <= u'\ud7a3' for c in rest):
         print("Hangul outside KOREAN_WORDS %s:%d: %s" % (name, i + 1, line.strip()[:80]))
+        bad += 1
+for nm in NAMES_KO:
+    if nm not in text:
+        print("Korean name missing: %s" % nm)
         bad += 1
 print("Hangul lines outside the word list: %d" % bad)
 print("KOREAN_WORDS entries: %d" % words)
@@ -91,10 +100,6 @@ need 'id="memoStatusJustin"'
 need 'id="memoStatusHarry"'
 need 'id="memoStatusJaden"'
 need 'id="memoStatusBenjamin"'
-need 'id="memoSaveJustin"'
-need 'id="memoSaveHarry"'
-need 'id="memoSaveJaden"'
-need 'id="memoSaveBenjamin"'
 need 'id="memoClearJustin"'
 need 'id="memoClearHarry"'
 need 'id="memoClearJaden"'
@@ -103,6 +108,12 @@ need '>Justin<'
 need '>Harry<'
 need '>Jaden<'
 need '>Benjamin<'
+need 'class="cell-ko">원준</span>'
+need 'class="cell-ko">현서</span>'
+need 'class="cell-ko">민서</span>'
+need 'class="cell-ko">서준</span>'
+need '>Memo<'
+need 'One pad each'
 need 'var MEMO_PEOPLE = \["Justin", "Harry", "Jaden", "Benjamin"\]'
 need 'var MEMO_KEY_BASE = "wasaga-beach.memo."'
 need '.savedAt'
@@ -132,6 +143,59 @@ echo "== textarea count (must be 4) =="
 ta=$(grep -c '<textarea' index.html)
 echo "  $ta"
 [ "$ta" = "4" ] || fail=1
+
+echo "== kids timers: four cells, popup, sounds, today's totals =="
+need 'class="box box-kids"'
+need 'TV / Kids Timers'
+need 'id="kidJustin"'
+need 'id="kidHarry"'
+need 'id="kidJaden"'
+need 'id="kidBenjamin"'
+need 'id="kidTimeJustin"'
+need 'id="kidTimeHarry"'
+need 'id="kidTimeJaden"'
+need 'id="kidTimeBenjamin"'
+need 'id="kidTodayJustin"'
+need 'id="kidTodayBenjamin"'
+need 'class="kid-ko">원준</span>'
+need 'class="kid-ko">현서</span>'
+need 'class="kid-ko">민서</span>'
+need 'class="kid-ko">서준</span>'
+need 'id="timerSheet"'
+need 'id="modalTitle"'
+need 'id="modalKo"'
+need 'id="modalTime"'
+need 'id="modalTotal"'
+need 'id="modalStart"'
+need 'id="modalPause"'
+need 'id="modalReset"'
+need 'id="modalTest"'
+need 'id="alarmSheet"'
+need 'id="alarmStop"'
+need 'TIME&rsquo;S UP!'
+need 'Stop alarm'
+need 'data-ms="300000"'
+need 'data-ms="-300000"'
+need 'data-ms="60000"'
+need 'window.AudioContext || window.webkitAudioContext'
+need 'function playKidMelody'
+need 'function unlockAudio'
+need 'function kidsTick'
+need 'function openTimer'
+need 'function stopAlarm'
+need 'var TIMER_KEY_BASE = "wasaga-beach.timer."'
+need 'var TIMER_KOREAN'
+need 'todayMs'
+need 'function torontoDay'
+need 'function fmtTotal'
+need 'function initTimers'
+need 'initTimers()'
+need 'setInterval(kidsTick'
+need 'saveAllTimers'
+
+memo_save=$(grep -c 'memoSave' index.html || true)
+echo "  memo SAVE buttons left: $memo_save (must be 0)"
+[ "$memo_save" = "0" ] || fail=1
 
 echo "== forbidden (must be absent) =="
 forbid() {

@@ -2,23 +2,35 @@
 
 A single-page, e-ink style landscape dashboard made for an old iPad (iPad 4, iOS 10.3.3 Safari):
 
-- **Top row, left column (40%).** Toronto local time (EST/EDT daylight saving calculated from UTC) as the big clock, with the date and time-zone line, and Seoul time (KST, UTC+9) on the card's bottom edge under a dashed rule. Refreshed every 15 seconds. The clock card takes 63% of the column so the time can be large on the wall; under it sits a low **Today's Korean Word** card, one of 56 basic words (`눈 · nun · Snow`) picked from the built-in `KOREAN_WORDS` list by the local date, so the children get a new word every midnight. Only the word itself is Korean; the labels stay English.
-- **Top row, right column (60%) — weather.** Wasaga Beach current temperature and conditions, feels-like, humidity, wind, today's high/low, a one-line "Precip today" summary of when rain or snow is due for the rest of the day (hourly precipitation probability and weather codes grouped into time ranges), and the 5-day forecast from the free [Open-Meteo](https://open-meteo.com/) API, refreshed every 15 minutes. Nothing was dropped to make room; the free height lets the forecast rows breathe.
-- **Bottom of the page, full width — four family memo pads.** `FAMILY MEMO` runs from the left edge to the right edge along the bottom, one row of four equal pads: Justin, Harry, Jaden, Benjamin. Each pad is its own `<textarea>` saved to this browser under its own `localStorage` key (`wasaga-beach.memo.justin` and so on, plus a `.savedAt` stamp), so one child's note can never land in another's square.
+- **Top row, left column (34%).** Toronto local time (EST/EDT daylight saving calculated from UTC) as the big clock, the date spelled out in full (`Sunday, December 13, 2026`) so the children learn it, a dashed rule, and the Seoul time in Korean (`서울 · 오후 12:20 (12월 14일 월요일)`). Refreshed every 15 seconds. Under it, **Today's Korean Word**: one of 56 basic words (`눈 · nun · Snow`) picked from the built-in `KOREAN_WORDS` list by the local date, so the children get a new word every midnight.
+- **Top row, middle column (42%) — weather.** Wasaga Beach current temperature and conditions, feels-like, humidity, wind, today's high/low, a one-line "Precip today" summary, **the next four 3-hour time slots** (`12P -3° / 2% Partly cloudy`), the 5-day forecast from the free [Open-Meteo](https://open-meteo.com/) API, refreshed every 15 minutes, and one footer line (`Updated Dec 13, 9:30 AM · LIVE · auto-refresh every 15 min` … `Data: Open-Meteo`).
+- **Top row, right column (22%) — four kids timers.** `TV / KIDS TIMERS` holds one cell per child, top to bottom: Justin (원준), Harry (현서), Jaden (민서), Benjamin (서준). A cell shows the time left (`MM:SS`), its state (`TAP TO SET`, `RUNNING`, `PAUSED`, `READY`, `TIME'S UP`) and the time used today (`TODAY 20M`).
+- **Bottom of the page, full width (27% of the height) — four memo pads.** One row of four equal pads, English and Korean names; each pad writes as you type and has a two-tap `CLEAR`.
+
+## Kids timers
+
+Tap a cell and the big timer for that child opens: `JUSTIN'S TIMER 원준`, the countdown in large digits, `TODAY'S TOTAL: 20m`, presets `5m 10m 15m 20m 30m 45m 60m`, fine steps `-5m -1m +1m +5m`, and `START` / `PAUSE` / `RESET` / `TEST SOUND` plus `CLOSE ×`.
+
+- All four run independently and at the same time.
+- Each child keeps his own state in `localStorage` (`wasaga-beach.timer.justin` and so on: running, end stamp, time left, set length, the used-time total and its date). A run to zero, a pause or a reset never loses the minutes already used; the 15-minute weather refresh and a manual reload restore the exact time left.
+- The used-time total is stored with the Toronto date; after midnight it starts again from zero. There is no reset button on the wall — the date does it.
+- At `00:00` the child's cell inverts and blinks, his own melody rings (Web Audio API, no sound files) until stopped, and a full-screen `TIME'S UP!` names him (every child whose time ran out, if more than one). `STOP ALARM` ends it.
+  - Justin: high three-note chime (C5-E5-G5) · Harry: two bright bells (G5-C6) · Jaden: low soft four notes (C4-E4-G4-E4) · Benjamin: rising three notes (E5-G5-B5).
+  - The speaker is unlocked on the first tap (a silent sample), which is what old iOS Safari needs.
 
 Each pad:
 
 - Tap it and type: every keystroke is saved to `localStorage`, so the note survives a reload, the 15-minute weather refresh, and the iPad going to sleep. The pad header shows when it was last saved (`SAVED DEC 13, 8:55 AM`).
-- `SAVE` writes it again. `CLEAR` asks first (`CLEAR?`) and erases that pad and its stored copy on the second tap; the question reverts after 4 seconds, and there is no browser confirm dialog. Only the tapped pad is cleared.
+- `CLEAR` asks first (`CLEAR?`) and erases that pad and its stored copy on the second tap; the question reverts after 4 seconds, and there is no browser confirm dialog. Only the tapped pad is cleared.
 - If `localStorage` is blocked the pads still work and say `CANNOT SAVE`.
 
 The notes never leave the device: they are not fetched from the repo, not sent anywhere, and a weather refresh only redraws the weather. The Korean word comes from the page itself, so it needs no network either.
 
-Below 721 px wide, or on any portrait screen, the page stacks into one column (clock, word of the day, weather, then the four pads) and scrolls; each pad keeps a minimum height so it never squashes. Between 721 px and 900 px wide in landscape the type is held at fixed sizes instead of scaling with the viewport.
+Below 721 px wide, or on any portrait screen, the page stacks into one column (clock, word of the day, weather, the four timers, then the four pads) and scrolls; each pad keeps a minimum height so it never squashes. Between 721 px and 900 px wide in landscape the type is held at fixed sizes instead of scaling with the viewport.
 
-In landscape nothing is laid out with flexbox and no block takes `height: 100%` of a flex parent: the bar, the two cards of the top row and the memo panel are absolutely placed and measured in percentages of the page height, so they always add up to one screen. iOS 10 Safari measures `vh` with the address bar folded away, so a small script also pins the page to `window.innerHeight` on load, resize and rotation; that keeps the memo row visible with the Safari bar showing (about 690 px) and with it hidden (768 px). Inside each pad the name/status line, the writing area and the Save/Clear bar are pinned with `position: absolute`, so old WebKit cannot overlap them.
+In landscape nothing is laid out with flexbox and no block takes `height: 100%` of a flex parent: the bar, the three top-row columns and the memo panel are absolutely placed and measured in percentages of the page height, so they always add up to one screen. iOS 10 Safari measures `vh` with the address bar folded away, so a small script also pins the page to `window.innerHeight` on load, resize and rotation; that keeps the memo row visible with the Safari bar showing (about 690 px) and with it hidden (768 px). Inside each pad the name/status line, the writing area and the Clear bar are pinned with `position: absolute`, so old WebKit cannot overlap them.
 
-No accounts, no trackers, and the notes are stored only on the device. It is plain HTML/CSS/ES5 JavaScript in one file, so it also runs on very old browsers (iOS 10.3.3 Safari).
+No accounts, no trackers, and the notes and timers are stored only on the device. It is plain HTML/CSS/ES5 JavaScript in one file, so it also runs on very old browsers (iOS 10.3.3 Safari).
 
 Live: https://119youjin-cloud.github.io/wasaga-dashboard/
 
