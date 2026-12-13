@@ -33,7 +33,7 @@ html, body {
 .topbar {
   border-bottom: 3px solid #161614;
   padding-bottom: 9px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   overflow: hidden;
 }
 .topbar-left {
@@ -120,10 +120,10 @@ html, body {
   margin-bottom: 12px;
 }
 
-/* ---- clock ---- */
+/* ---- clock (Toronto + Seoul in one box) ---- */
 .clock-main {
   font-family: "Courier New", Courier, monospace;
-  font-size: 116px;
+  font-size: 104px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -131,7 +131,7 @@ html, body {
 }
 .clock-ampm {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: 0.06em;
   margin-left: 8px;
@@ -153,44 +153,46 @@ html, body {
   text-transform: uppercase;
   margin-top: 5px;
 }
-
-/* ---- seoul ---- */
-.seoul-row {
-  overflow: hidden;
+.clock-divider {
+  border-top: 1px dashed #9d9b91;
+  margin: 14px 0 11px;
 }
-.seoul-left {
-  float: left;
+.seoul-line {
+  line-height: 1.15;
+  white-space: nowrap;
 }
 .seoul-city {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #4a4a44;
 }
-.seoul-day {
-  font-size: 14px;
-  font-weight: 700;
-  margin-top: 4px;
-}
-.seoul-right {
-  float: right;
-  text-align: right;
+.seoul-dot {
+  color: #b3b1a6;
+  margin: 0 6px;
 }
 .seoul-time {
   font-family: "Courier New", Courier, monospace;
-  font-size: 46px;
+  font-size: 34px;
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
+  letter-spacing: -0.02em;
+  vertical-align: baseline;
 }
 .seoul-ampm {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  margin-left: 5px;
+  margin-left: 4px;
+  vertical-align: baseline;
+}
+.seoul-day {
+  font-size: 14px;
+  font-weight: 700;
+  color: #5b5b53;
+  margin-left: 8px;
+  vertical-align: baseline;
 }
 
 /* ---- weather ---- */
@@ -314,29 +316,24 @@ html, body {
   margin-top: 6px;
 }
 
-/* ---- family memo (full-width strip under both columns) ---- */
-.memo-box {
-  padding: 11px 16px;
-  margin-top: 10px;
+/* ---- family memo (big panel under the clock, left column) ---- */
+.box-memo {
+  padding: 14px 18px 16px;
   margin-bottom: 0;
 }
-.memo-table {
-  display: table;
-  width: 100%;
-  table-layout: fixed;
+.memo-head {
+  overflow: hidden;
+  border-bottom: 1px solid #c9c7bd;
+  padding-bottom: 8px;
+  margin-bottom: 6px;
 }
-.memo-label {
-  display: table-cell;
-  width: 15%;
-  border-right: 2px solid #161614;
-  padding-right: 14px;
-  vertical-align: middle;
-  font-size: 12px;
+.memo-title {
+  float: left;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #4a4a44;
-  line-height: 1.35;
 }
 .memo-pin {
   display: inline-block;
@@ -348,38 +345,44 @@ html, body {
   vertical-align: middle;
 }
 .memo-date {
-  display: block;
-  margin-top: 3px;
-  font-size: 10px;
+  float: right;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: #8a887e;
 }
 .memo-body {
-  display: table-cell;
-  vertical-align: middle;
-  padding-left: 18px;
   font-size: 17px;
   font-weight: 700;
-  line-height: 1.55;
   color: #161614;
 }
 .memo-group {
-  display: inline-block;
-  margin-right: 26px;
+  margin-top: 8px;
 }
 .memo-group-label {
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #4a4a44;
-  margin-right: 10px;
+  padding: 2px 0 4px;
 }
 .memo-item {
-  padding-right: 2px;
+  overflow: hidden;
+  padding: 6px 0;
+  border-bottom: 1px dotted #c9c7bd;
+  line-height: 1.3;
 }
-.memo-sep {
-  color: #b3b1a6;
-  margin: 0 9px;
+.memo-items .memo-item:last-child {
+  border-bottom: 0;
+}
+.memo-item-name {
+  float: left;
+}
+.memo-item-value {
+  float: right;
+  font-family: "Courier New", Courier, monospace;
 }
 
 /* ---- landscape: fill the whole screen (iPad wall display) ---- */
@@ -388,158 +391,381 @@ html, body {
     height: 100%;
   }
   .page {
-    min-height: 100%;
+    height: 100%;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    padding: 18px 22px 16px;
   }
-  .clock-main {
-    font-size: 12.4vw;
+  .topbar {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    flex: 0 0 auto;
   }
-  .clock-ampm {
-    font-size: 2.6vw;
-    top: 1.2vw;
-    margin-left: 0.8vw;
+  .grid {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    height: 100%;
   }
-  .date-line {
-    font-size: 2vw;
-    margin-top: 1.4vw;
+
+  /* left column: clock on top, memo takes every pixel left over */
+  .left-stack {
+    display: table;
+    width: 100%;
+    height: 100%;
+    table-layout: fixed;
   }
-  .seoul-time {
-    font-size: 5.4vw;
+  .left-row {
+    display: table-row;
   }
-  .seoul-ampm {
-    font-size: 1.6vw;
+  .left-cell {
+    display: table-cell;
+    vertical-align: top;
   }
-  .weather-temp {
-    font-size: 8vw;
+  .left-row-bottom .left-cell {
+    height: 100%;
   }
-  .weather-cond {
-    font-size: 1.9vw;
+  .box-clock {
+    margin-bottom: 12px;
   }
-  .weather-meta {
-    font-size: 1.35vw;
-  }
-  .weather-meta b {
-    font-size: 1.5vw;
-  }
-  .weather-meta .m-label {
-    font-size: 1.05vw;
-  }
-  .forecast-table th {
-    font-size: 1.05vw;
-  }
-  .forecast-table td {
-    font-size: 1.45vw;
-    padding: 1.4vh 0.4vw;
-  }
-  .forecast-table tr {
-    height: 7.4vh;
-  }
-  .forecast-table td.temps {
-    font-size: 1.55vw;
-  }
-  .forecast-table td.day span {
-    font-size: 1.15vw;
-  }
-  .col-right .box {
-    min-height: 78.8vh;
-  }
-  .col-left .box-time {
-    min-height: 46.4vh;
-  }
-  .col-left .box-seoul {
-    min-height: 30.6vh;
-  }
-  .memo-box {
-    padding: 0.9vh 1.6vw;
-  }
-  .memo-label {
-    font-size: 1.05vw;
-  }
-  .memo-date {
-    font-size: 0.85vw;
-    margin-top: 0.3vh;
+  .box-memo {
+    height: 100%;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
   }
   .memo-body {
-    font-size: 1.55vw;
-    padding-left: 1.4vw;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    padding-top: 0.6vh;
+  }
+  .memo-group {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    margin-top: 0;
+  }
+  .memo-items {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+  }
+
+  /* right column: weather box fills the same height as the left column */
+  .box-weather {
+    height: 100%;
+    margin-bottom: 0;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+  }
+  .forecast-wrap {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+  }
+  .forecast-table {
+    height: 100%;
+  }
+
+  .clock-main {
+    font-size: 11.2vw;
+  }
+  .clock-ampm {
+    font-size: 2.4vw;
+    top: 1vw;
+    margin-left: 0.7vw;
+  }
+  .date-line {
+    font-size: 1.9vw;
+    margin-top: 1.2vw;
+  }
+  .tz-note {
+    font-size: 1.05vw;
+    margin-top: 0.5vw;
+  }
+  .clock-divider {
+    margin: 1.3vw 0 1vw;
+  }
+  .seoul-city {
+    font-size: 1.05vw;
+  }
+  .seoul-time {
+    font-size: 3.1vw;
+  }
+  .seoul-ampm {
+    font-size: 1.2vw;
+  }
+  .seoul-day {
+    font-size: 1.3vw;
+    margin-left: 0.8vw;
+  }
+  .box-title {
+    font-size: 1.05vw;
+    padding-bottom: 0.7vh;
+    margin-bottom: 1.2vh;
+  }
+  .weather-temp {
+    font-size: 7.4vw;
+  }
+  .weather-cond {
+    font-size: 1.8vw;
+  }
+  .weather-meta {
+    font-size: 1.3vw;
+  }
+  .weather-meta b {
+    font-size: 1.45vw;
+  }
+  .weather-meta .m-label {
+    font-size: 1vw;
+  }
+  .forecast-table {
+    margin-top: 0.4vh;
+  }
+  .forecast-table th {
+    font-size: 1vw;
+    padding: 0.8vh 0.4vw 0.6vh;
+  }
+  .forecast-table td {
+    font-size: 1.4vw;
+    padding: 0.8vh 0.4vw;
+  }
+  .forecast-table tr {
+    height: 7.6vh;
+  }
+  .forecast-table td.temps {
+    font-size: 1.5vw;
+  }
+  .forecast-table td.day span {
+    font-size: 1.1vw;
+  }
+  .foot {
+    font-size: 0.95vw;
+    margin-top: 1vh;
+  }
+  .status-msg {
+    font-size: 0.95vw;
+    margin-top: 0.5vh;
+  }
+  .memo-title {
+    font-size: 1.1vw;
+  }
+  .memo-date {
+    font-size: 0.9vw;
+  }
+  .memo-head {
+    padding-bottom: 0.8vh;
+    margin-bottom: 0.6vh;
+  }
+  .memo-body {
+    font-size: 2.1vw;
   }
   .memo-group-label {
     font-size: 1.05vw;
-    margin-right: 0.9vw;
+    padding: 0.3vh 0 0.5vh;
   }
-  .memo-sep {
-    margin: 0 0.8vw;
+  .memo-group + .memo-group {
+    border-top: 1px solid #c9c7bd;
+    padding-top: 0.3vh;
   }
-  .memo-group {
-    margin-right: 2.2vw;
+  .memo-item {
+    padding: 0.4vh 0;
+  }
+  .memo-item-value {
+    font-size: 1.9vw;
+  }
+}
+
+/* ---- small landscape (iPad portrait) keeps the memo readable ---- */
+@media (min-width: 721px) and (max-width: 900px) {
+  .memo-body {
+    font-size: 18px;
+  }
+  .memo-item-value {
+    font-size: 17px;
   }
 }
 
 /* ---- narrow / portrait fallback ---- */
 @media (max-width: 720px) {
   .page {
-    padding: 12px 14px;
+    padding: 12px 14px 14px;
   }
   .grid, .col-left, .col-right {
     display: block;
     width: 100%;
     padding: 0;
   }
-  .topbar-left, .topbar-right {
-    float: none;
-    display: block;
+  .topbar {
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+  }
+  .topbar-left {
+    font-size: 14px;
   }
   .topbar-right {
-    margin-top: 6px;
+    font-size: 11px;
+    line-height: 20px;
+  }
+  .btn {
+    margin-left: 6px;
+    padding: 1px 8px;
+    font-size: 10px;
   }
   .box {
-    padding: 14px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+  }
+  .box-title {
+    font-size: 10px;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
   }
   .clock-main {
-    font-size: 68px;
+    font-size: 54px;
   }
   .clock-ampm {
-    font-size: 18px;
-    top: 4px;
+    font-size: 15px;
+    top: 3px;
+    margin-left: 4px;
+  }
+  .date-line {
+    font-size: 16px;
+    margin-top: 6px;
+  }
+  .tz-note {
+    font-size: 9px;
+    margin-top: 2px;
+  }
+  .clock-divider {
+    margin: 8px 0 7px;
+  }
+  .seoul-city {
+    font-size: 9px;
+  }
+  .seoul-dot {
+    margin: 0 4px;
   }
   .seoul-time {
-    font-size: 32px;
+    font-size: 22px;
   }
-  .weather-temp {
-    font-size: 54px;
+  .seoul-ampm {
+    font-size: 10px;
+  }
+  .seoul-day {
+    font-size: 11px;
+    margin-left: 5px;
+  }
+  .weather-now {
+    padding-bottom: 7px;
   }
   .weather-temp-wrap, .weather-meta {
     float: none;
     width: 100%;
     text-align: left;
   }
+  .weather-temp {
+    font-size: 42px;
+  }
+  .weather-cond {
+    font-size: 15px;
+    margin-top: 2px;
+  }
   .weather-meta {
-    margin-top: 10px;
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  .weather-meta b {
+    font-size: 12px;
+  }
+  .weather-meta .m-label {
+    font-size: 9px;
+  }
+  .forecast-table {
+    margin-top: 2px;
+  }
+  .forecast-table th {
+    font-size: 9px;
+    padding: 5px 2px 4px;
   }
   .forecast-table td {
-    font-size: 14px;
-    padding: 9px 3px;
+    font-size: 12px;
+    padding: 6px 2px;
   }
-  .memo-box {
-    padding: 12px 14px;
-    margin-top: 10px;
+  .forecast-table td.day span {
+    font-size: 9px;
+    margin-left: 2px;
   }
-  .memo-label {
-    width: 32%;
+  .forecast-table td.temps {
+    font-size: 12px;
+  }
+  .foot {
+    margin-top: 6px;
+    font-size: 9px;
+  }
+  .status-msg {
+    font-size: 9px;
+    margin-top: 4px;
+  }
+  .memo-head {
+    padding-bottom: 5px;
+    margin-bottom: 2px;
+  }
+  .memo-title {
     font-size: 11px;
-    padding-right: 10px;
+  }
+  .memo-date {
+    font-size: 9px;
   }
   .memo-body {
-    font-size: 14px;
-    padding-left: 12px;
-  }
-  .memo-group-label {
-    font-size: 11px;
-  }
-  .memo-sep {
-    margin: 0 5px;
+    font-size: 17px;
   }
   .memo-group {
-    margin-right: 12px;
+    margin-top: 4px;
+  }
+  .memo-group-label {
+    font-size: 9px;
+    padding: 1px 0 2px;
+  }
+  .memo-item {
+    padding: 5px 0;
+  }
+  .memo-item-value {
+    font-size: 16px;
   }
 }
 </style>
@@ -557,32 +783,57 @@ html, body {
 
   <div class="grid">
     <div class="col-left">
+      <div class="left-stack">
 
-      <div class="box box-time">
-        <div class="box-title">Local Time</div>
-        <div class="clock-main"><span id="torontoTime">--:--</span><span class="clock-ampm" id="torontoAmPm"></span></div>
-        <div class="date-line" id="torontoDate">&nbsp;</div>
-        <div class="tz-note" id="torontoZone">Toronto &middot; Eastern Time</div>
-      </div>
+        <div class="left-row left-row-top">
+          <div class="left-cell">
 
-      <div class="box box-seoul">
-        <div class="box-title">Seoul Time</div>
-        <div class="seoul-row">
-          <div class="seoul-left">
-            <div class="seoul-city">Seoul &middot; KST (UTC+9)</div>
-            <div class="seoul-day" id="seoulDay">&nbsp;</div>
-          </div>
-          <div class="seoul-right">
-            <div class="seoul-time"><span id="seoulTime">--:--</span><span class="seoul-ampm" id="seoulAmPm"></span></div>
+            <div class="box box-clock">
+              <div class="box-title">Local Time</div>
+              <div class="clock-main"><span id="torontoTime">--:--</span><span class="clock-ampm" id="torontoAmPm"></span></div>
+              <div class="date-line" id="torontoDate">&nbsp;</div>
+              <div class="tz-note" id="torontoZone">Toronto &middot; Eastern Time</div>
+              <div class="clock-divider"></div>
+              <div class="seoul-line">
+                <span class="seoul-city">Seoul (KST)</span>
+                <span class="seoul-dot">&middot;</span>
+                <span class="seoul-time" id="seoulTime">--:--</span><span class="seoul-ampm" id="seoulAmPm"></span>
+                <span class="seoul-day" id="seoulDay">&nbsp;</span>
+              </div>
+            </div>
+
           </div>
         </div>
-      </div>
 
+        <div class="left-row left-row-bottom">
+          <div class="left-cell">
+
+            <div class="box box-memo">
+              <div class="memo-head">
+                <div class="memo-title"><span class="memo-pin"></span>Family Memo</div>
+                <div class="memo-date" id="memoDate">Updated Dec 13</div>
+              </div>
+              <div class="memo-body" id="memoBody">
+                <div class="memo-group">
+                  <div class="memo-group-label">TV Time</div>
+                  <div class="memo-items">
+                    <div class="memo-item"><span class="memo-item-name">Justin</span><span class="memo-item-value">1 hr</span></div>
+                    <div class="memo-item"><span class="memo-item-name">Harry</span><span class="memo-item-value">2 hrs</span></div>
+                    <div class="memo-item"><span class="memo-item-name">Jaden</span><span class="memo-item-value">1 hr</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
     </div>
 
     <div class="col-right">
 
-      <div class="box">
+      <div class="box box-weather">
         <div class="box-title">Weather &middot; Wasaga Beach</div>
 
         <div class="weather-now">
@@ -598,19 +849,21 @@ html, body {
           </div>
         </div>
 
-        <table class="forecast-table">
-          <thead>
-            <tr>
-              <th>Day</th>
-              <th>Conditions</th>
-              <th style="text-align:right;">Rain</th>
-              <th style="text-align:right;">High / Low</th>
-            </tr>
-          </thead>
-          <tbody id="wForecast">
-            <tr><td class="day">--</td><td class="cond">Waiting for data</td><td class="pop">--%</td><td class="temps">--&deg; / --&deg;</td></tr>
-          </tbody>
-        </table>
+        <div class="forecast-wrap">
+          <table class="forecast-table">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Conditions</th>
+                <th style="text-align:right;">Rain</th>
+                <th style="text-align:right;">High / Low</th>
+              </tr>
+            </thead>
+            <tbody id="wForecast">
+              <tr><td class="day">--</td><td class="cond">Waiting for data</td><td class="pop">--%</td><td class="temps">--&deg; / --&deg;</td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <div class="foot">
           <span class="foot-left" id="wUpdated">Not updated yet</span>
@@ -619,16 +872,6 @@ html, body {
         <div class="status-msg" id="statusMsg">Auto-refresh every 15 min</div>
       </div>
 
-    </div>
-  </div>
-
-  <div class="box memo-box">
-    <div class="memo-table">
-      <div class="memo-label">
-        <span class="memo-pin"></span>Family Memo
-        <span class="memo-date" id="memoDate">Updated Dec 13</span>
-      </div>
-      <div class="memo-body" id="memoBody"><span class="memo-group"><span class="memo-group-label">TV Time</span><span class="memo-item">Justin: 1 hr</span><span class="memo-sep">&middot;</span><span class="memo-item">Harry: 2 hrs</span><span class="memo-sep">&middot;</span><span class="memo-item">Jayden: 1 hr</span></span></div>
     </div>
   </div>
 
@@ -708,7 +951,7 @@ html, body {
     setText("seoulTime", pad2(kh12) + ":" + pad2(kst.getUTCMinutes()));
     setText("seoulAmPm", kh >= 12 ? "PM" : "AM");
     setText("seoulDay",
-      DAYS[kst.getUTCDay()] + ", " + MONTHS[kst.getUTCMonth()] + " " + kst.getUTCDate());
+      "(" + DAYS[kst.getUTCDay()] + ", " + MONTHS[kst.getUTCMonth()] + " " + kst.getUTCDate() + ")");
   }
 
   function weatherText(code) {
@@ -782,12 +1025,12 @@ html, body {
       var pop = (daily.precipitation_probability_max && daily.precipitation_probability_max[i] !== null &&
         daily.precipitation_probability_max[i] !== undefined)
         ? Math.round(daily.precipitation_probability_max[i]) + "%" : "--";
-      rows += '<tr>' +
-        '<td class="day">' + label + '</td>' +
-        '<td class="cond">' + weatherText(daily.weather_code ? daily.weather_code[i] : null) + '</td>' +
-        '<td class="pop">' + pop + '</td>' +
-        '<td class="temps">' + deg(daily.temperature_2m_max[i]) + ' / ' + deg(daily.temperature_2m_min[i]) + '</td>' +
-        '</tr>';
+      rows += "<tr>" +
+        '<td class="day">' + label + "</td>" +
+        '<td class="cond">' + weatherText(daily.weather_code ? daily.weather_code[i] : null) + "</td>" +
+        '<td class="pop">' + pop + "</td>" +
+        '<td class="temps">' + deg(daily.temperature_2m_max[i]) + " / " + deg(daily.temperature_2m_min[i]) + "</td>" +
+        "</tr>";
     }
     setText("wForecast", rows);
     setText("wUpdated", updatedLabel(cur.time));
@@ -850,6 +1093,18 @@ html, body {
     setText("memoDate", "Updated " + MONTHS[mm - 1] + " " + dd);
   }
 
+  function memoItemHtml(text) {
+    var s = String(text);
+    var cut = s.indexOf(": ");
+    if (cut > 0 && cut < (s.length - 2)) {
+      return '<div class="memo-item">' +
+        '<span class="memo-item-name">' + escHtml(s.substring(0, cut)) + "</span>" +
+        '<span class="memo-item-value">' + escHtml(s.substring(cut + 2)) + "</span>" +
+        "</div>";
+    }
+    return '<div class="memo-item"><span class="memo-item-name">' + escHtml(s) + "</span></div>";
+  }
+
   function renderMemos(groups) {
     var body = document.getElementById("memoBody");
     if (!body || !groups || !groups.length) return false;
@@ -857,19 +1112,18 @@ html, body {
     for (var i = 0; i < groups.length; i++) {
       var g = groups[i];
       if (!g) continue;
-      var chunk = "";
-      if (g.label) {
-        chunk += '<span class="memo-group-label">' + escHtml(g.label) + "</span>";
-      }
       var items = g.items || [];
-      var n = 0;
+      var chunk = "";
       for (var j = 0; j < items.length; j++) {
         if (!items[j]) continue;
-        if (n > 0) chunk += '<span class="memo-sep">&middot;</span>';
-        chunk += '<span class="memo-item">' + escHtml(items[j]) + "</span>";
-        n++;
+        chunk += memoItemHtml(items[j]);
       }
-      if (chunk) html += '<span class="memo-group">' + chunk + "</span>";
+      if (!chunk) continue;
+      html += '<div class="memo-group">';
+      if (g.label) {
+        html += '<div class="memo-group-label">' + escHtml(g.label) + "</div>";
+      }
+      html += '<div class="memo-items">' + chunk + "</div></div>";
     }
     if (!html) return false;
     body.innerHTML = html;
