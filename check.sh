@@ -180,15 +180,8 @@ need 'id="inSec"'
 need 'id="manualSet"'
 need 'type="tel"'
 need 'inputmode="numeric"'
-need 'data-ms="-10000"'
-need 'data-ms="10000"'
-need 'data-ms="30000"'
-need 'id="adjustRowSec"'
 need 'TIME&rsquo;S UP!'
 need 'Stop alarm'
-need 'data-ms="300000"'
-need 'data-ms="-300000"'
-need 'data-ms="60000"'
 need 'window.AudioContext || window.webkitAudioContext'
 need 'function playKidMelody'
 need 'function unlockAudio'
@@ -205,15 +198,20 @@ need 'initTimers()'
 need 'setInterval(kidsTick'
 need 'saveAllTimers'
 
-echo "== timer popup rows: 10m presets, one step row, typed Clear =="
+echo "== timer popup rows: 10m presets, typed MM:SS with Clear, no step row =="
 need 'data-ms="600000">10m'
 need 'data-ms="2400000">40m'
 need 'data-ms="3000000">50m'
-need 'class="adjust-sep" id="adjustSep"'
-need 'class="adjust-sec" id="adjustRowSec"'
+need 'data-ms="3600000">60m'
 need 'id="manualClear"'
 need 'function clearManualTyped'
-need '.adjust-row {'
+# option 1 drops the -5m / -1m / +1m / +5m and -10s / +10s / +30s row
+if grep -qE 'adjustRow|adjust-row|adjust-sep|data-ms="-' index.html; then
+  echo "  FOUND (bad): the step row is back"
+  fail=1
+else
+  echo "  step row removed"
+fi
 
 memo_save=$(grep -c 'memoSave' index.html || true)
 echo "  memo SAVE buttons left: $memo_save (must be 0)"
