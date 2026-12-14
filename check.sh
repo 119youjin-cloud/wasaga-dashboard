@@ -213,6 +213,45 @@ else
   echo "  step row removed"
 fi
 
+echo "== timer log: today's log in the popup, the whole week behind LOG =="
+need 'id="logBtn"'
+need 'id="logSheet"'
+need 'id="logClose"'
+need 'id="logDays"'
+need 'id="logFilter"'
+need 'id="logClear"'
+need 'id="modalLog"'
+need 'Today&rsquo;s log'
+need 'data-kid="-1"'
+need 'var LOG_KEY = "wasaga-beach.log"'
+need 'var LOG_DAYS = 7'
+need 'function logBegin'
+need 'function logEnd'
+need 'function logTrim'
+need 'function renderModalLog'
+need 'function renderFullLog'
+need 'function openLog'
+need 'function logClearTap'
+need '.log-list'
+need '.log-days'
+# a run ends at 00:00: both the length that was set and the time left clear
+python3 - <<'PY' || fail=1
+import io
+bad = 0
+text = io.open("index.html", encoding="utf-8").read()
+at = text.find("KidTimer.prototype.finish")
+body = text[at:at + 900] if at >= 0 else ""
+for line in ("this.setMs = 0;", "this.leftMs = 0;", "this.up = true;", "this.accrue(now);"):
+    if line not in body:
+        print("  MISSING in finish(): %s" % line)
+        bad += 1
+if "this.leftMs = this.setMs;" in body:
+    print("  FOUND (bad): finish still holds the length it was set to")
+    bad += 1
+print("  finish() goes back to 00:00: %s" % ("ok" if not bad else "bad"))
+raise SystemExit(1 if bad else 0)
+PY
+
 echo "== night mode: 22:00 to 06:30, plus the NIGHT button =="
 need 'id="nightBtn"'
 need 'aria-pressed'

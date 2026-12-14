@@ -6,7 +6,18 @@ A single-page, e-ink style landscape dashboard made for an old iPad (iPad 4, iOS
 - **Top row, middle column (42%) — weather.** Wasaga Beach current temperature and conditions, feels-like, humidity, wind, today's high/low, **the next four 3-hour time slots as four small cards in two lines each** (the time beside a line icon for the sky, then the degrees beside the rain chance), **the 5-day forecast from tomorrow** (Mon–Fri, Open-Meteo asked for 6 days and today skipped, since today is the big reading above), refreshed every 15 minutes, and one footer line (`Updated Dec 13, 9:30 AM · LIVE · auto-refresh every 15 min` … `Data: Open-Meteo`). The card keeps its frame, but the type is sized up to fill each band: the reading and its condition in `vh`, the forecast table at 1.74vw, so a row reads from the sofa without crowding the rules or the next column at 1024×690, 1024×748 and wider screens.
 - **Top row, right column (22%) — four kids timers.** `KIDS TIMERS` holds one cell per child, top to bottom: Justin (원준), Harry (현서), Jaden (민서), Benjamin (서준). A cell shows the time left (`MM:SS`), its state (`TAP TO SET`, `RUNNING`, `PAUSED`, `READY`, `TIME'S UP`) and the time used today (`TODAY 20M`).
 - **Bottom of the page, full width (27% of the height) — four memo pads.** No header line: just one row of four equal pads at the top of the panel, English and Korean names; each pad writes as you type and has a two-tap `CLEAR`, sitting between the dashed rule and the pad edge with a small gap on both sides.
-- **Night mode, 22:00 to 06:30 Toronto time.** The whole wall turns dark by itself so a dark living room is not lit up, and goes back to the bright e-ink paper at 06:30. A small `NIGHT` button beside `REFRESH` switches it by hand for a look during the day or a brighter minute at night.
+- **Night mode, 22:00 to 06:30 Toronto time.** The whole wall turns dark by itself so a dark living room is not lit up, and goes back to the bright e-ink paper at 06:30. Three small buttons sit in the header: `LOG` opens the timer log, `NIGHT` switches the dark by hand for a look during the day or a brighter minute at night, and `REFRESH` redraws the clock and the weather.
+
+## Timer log
+
+Every run that was **started** is written down, so the wall remembers what the children did with their time. It lives in this iPad's `localStorage` (`wasaga-beach.log`) and never leaves the device.
+
+- A row is written the moment `START` is pressed — a time that was only picked is not a run. Each row keeps the Toronto date, the child, the start time (`17:10`), the length that was set (`30m`, `20m 30s`), the state and the end time.
+- `PAUSE` then `START` continues the same row instead of writing a second one. `RESET` closes it as `stopped 17:41`. Running to `00:00` closes it as `done 17:40`. Picking a new preset or typing a new time while a run is going (or held on pause) closes that run as `stopped`.
+- **The popup's `TODAY'S LOG`** sits under the `START / PAUSE / RESET / TEST SOUND` row, below a thin dashed rule: that child's runs for today, newest first (`17:10 · 30m set · done 17:40`, `18:05 · 20m set · running`), or `No runs today`. The list scrolls inside itself (14% of the wall's height) so the popup never grows off the screen.
+- **`LOG` in the header** opens the whole week: the last seven Toronto days, newest first, grouped under `TODAY 12/14`, `SUN 12/13` … Each row names the child. `All / Justin / Harry / Jaden / Benjamin` filters to one child, and `CLEAR ALL` asks first (`CLEAR?`, falling back after four seconds) and erases the log on the second tap — the same two-tap question the memo pads use, with no browser dialog.
+- Rows older than seven days fall away by themselves, and the log never holds more than 240 runs. The list scrolls inside the popup (44% of the height), so the popup keeps its place on a 1024×690 wall as well as a 1024×748 one.
+- Day and night both follow the same palette as the rest of the wall.
 
 ## Night mode
 
@@ -31,6 +42,7 @@ Tap a cell and the big timer for that child opens: `JUSTIN'S TIMER 원준`, the 
 - Each child keeps his own state in `localStorage` (`wasaga-beach.timer.justin` and so on: running, end stamp, time left, set length, the used-time total and its date). A run to zero, a pause or a reset never loses the minutes already used; the 15-minute weather refresh and a manual reload restore the exact time left.
 - The used-time total is stored with the Toronto date; after midnight it starts again from zero. There is no reset button on the wall — the date does it.
 - At `00:00` the child's cell inverts and blinks, his own melody rings (Web Audio API, no sound files) until stopped, and a full-screen `TIME'S UP!` names him (every child whose time ran out, if more than one). `STOP ALARM` ends it.
+  - A run that reaches `00:00` also clears itself: it goes into the log, and the cell (and the popup) rest at `00:00 · TAP TO SET` instead of holding the length it was set to. `RESET` after that, and a reload, leave the same `00:00`.
   - Justin: high three-note chime (C5-E5-G5) · Harry: two bright bells (G5-C6) · Jaden: low soft four notes (C4-E4-G4-E4) · Benjamin: rising three notes (E5-G5-B5).
   - The speaker is unlocked on the first tap (a silent sample), which is what old iOS Safari needs.
 

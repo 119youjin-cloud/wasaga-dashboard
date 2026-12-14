@@ -925,6 +925,127 @@ html, body {
 .manual-clear {
   margin-left: 4px;
 }
+
+/* ---- timer log: today's runs under the popup buttons, the whole week behind LOG ---- */
+.log-wrap {
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px dashed #9d9b91;
+}
+.log-title-row {
+  overflow: hidden;
+}
+.log-title {
+  float: left;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4a4a44;
+}
+.log-hint {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #6b6960;
+}
+.log-title-row .log-hint {
+  float: right;
+}
+.log-list {
+  margin-top: 4px;
+  max-height: 15vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.log-row {
+  font-size: 11px;
+  line-height: 1.45;
+  padding: 3px 0;
+  border-bottom: 1px dotted #d3d1c7;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.log-row:last-child {
+  border-bottom: 0;
+}
+.log-row .lt {
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+}
+.log-row .lk {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.log-row .lsep {
+  color: #9d9b91;
+  margin: 0 3px;
+}
+.log-row .ls {
+  color: #6b6960;
+}
+.log-row .ls.is-run {
+  color: #161614;
+  font-weight: 700;
+}
+.log-row .ls.is-stop {
+  color: #8a877c;
+}
+.log-empty {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #8a877c;
+  padding: 4px 0 2px;
+}
+.log-card {
+  max-width: 780px;
+}
+.filter-row {
+  margin-top: 8px;
+}
+.filter-btn.is-on {
+  background: #161614;
+  border-color: #161614;
+  color: #f2f1eb;
+}
+.log-days {
+  margin-top: 6px;
+  max-height: 44vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.log-day + .log-day {
+  margin-top: 7px;
+}
+.log-day-title {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4a4a44;
+  border-bottom: 1px solid #c9c7bd;
+  padding-bottom: 3px;
+  margin-bottom: 2px;
+}
+.log-day-date {
+  color: #6b6960;
+  letter-spacing: 0.06em;
+}
+.log-foot {
+  overflow: hidden;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed #9d9b91;
+}
+.log-foot .log-hint {
+  float: left;
+  line-height: 22px;
+}
+.log-foot .clear-btn {
+  float: right;
+  margin-top: 0;
+}
 .alarm-card {
   position: absolute;
   top: 50%;
@@ -1553,6 +1674,61 @@ html, body {
     padding: 0.9vh 0.9vw;
     font-size: 1.15vw;
   }
+  .filter-btn {
+    margin: 0.4vh 0.25vw;
+    padding: 0.7vh 0.85vw;
+    font-size: 1.05vw;
+  }
+  /* today's runs under the popup buttons, and the whole week behind LOG */
+  .log-wrap {
+    margin-top: 1vh;
+    padding-top: 0.9vh;
+  }
+  .log-title,
+  .log-hint {
+    font-size: 0.82vw;
+  }
+  .log-title-row .log-hint {
+    line-height: 1.6vh;
+  }
+  .log-list {
+    margin-top: 0.5vh;
+    max-height: 14vh;
+  }
+  .log-row {
+    font-size: 1.12vw;
+    padding: 0.35vh 0;
+  }
+  .log-empty {
+    font-size: 0.9vw;
+    padding: 0.4vh 0;
+  }
+  .log-card {
+    width: 66%;
+    max-width: 780px;
+  }
+  .filter-row {
+    margin-top: 1vh;
+  }
+  .log-days {
+    margin-top: 0.7vh;
+    max-height: 44vh;
+  }
+  .log-day + .log-day {
+    margin-top: 0.9vh;
+  }
+  .log-day-title {
+    font-size: 0.82vw;
+    padding-bottom: 0.3vh;
+    margin-bottom: 0.2vh;
+  }
+  .log-foot {
+    margin-top: 0.8vh;
+    padding-top: 0.8vh;
+  }
+  .log-foot .log-hint {
+    line-height: 2.6vh;
+  }
   .big-btn {
     margin: 0.4vh 0.35vw;
     padding: 1.3vh 1.2vw;
@@ -1966,6 +2142,37 @@ html.is-night .modal-sub {
 html.is-night .modal-total {
   border-top-color: #2b2b28;
 }
+html.is-night .log-wrap,
+html.is-night .log-foot {
+  border-top-color: #2b2b28;
+}
+html.is-night .log-title,
+html.is-night .log-hint,
+html.is-night .log-day-title,
+html.is-night .log-day-date {
+  color: #6f6d65;
+}
+html.is-night .log-day-title {
+  border-bottom-color: #2b2b28;
+}
+html.is-night .log-row {
+  border-bottom-color: #1d1d1a;
+}
+html.is-night .log-row .ls {
+  color: #7d7a71;
+}
+html.is-night .log-row .ls.is-run {
+  color: #d6d3c6;
+}
+html.is-night .log-row .lsep,
+html.is-night .log-empty {
+  color: #55554c;
+}
+html.is-night .filter-btn.is-on {
+  background: #2c2c27;
+  border-color: #4d4d44;
+  color: #d6d3c6;
+}
 html.is-night .modal-close,
 html.is-night .preset-btn,
 html.is-night .big-btn,
@@ -2009,6 +2216,7 @@ html.is-night .alarm-stop:active {
     <div class="topbar-left"><span class="topbar-dot"></span>Wasaga Beach</div>
     <div class="topbar-right">
       Home Dashboard
+      <button type="button" class="btn" id="logBtn">Log</button>
       <button type="button" class="btn" id="nightBtn" aria-pressed="false">Night</button>
       <button type="button" class="btn" id="refreshBtn">Refresh</button>
     </div>
@@ -2253,6 +2461,35 @@ html.is-night .alarm-stop:active {
       <button type="button" class="big-btn" id="modalPause">Pause</button>
       <button type="button" class="big-btn" id="modalReset">Reset</button>
       <button type="button" class="big-btn" id="modalTest">Test sound</button>
+    </div>
+    <div class="log-wrap">
+      <div class="log-title-row">
+        <span class="log-title">Today&rsquo;s log</span>
+        <span class="log-hint" id="modalLogHint">Kept on this iPad</span>
+      </div>
+      <div class="log-list" id="modalLog"></div>
+    </div>
+  </div>
+</div>
+
+<!-- every run of the last seven days, by day and by child -->
+<div class="sheet" id="logSheet">
+  <div class="modal-card log-card">
+    <div class="modal-head">
+      <span class="modal-title">Timer Log<span class="modal-ko">Last 7 days</span></span>
+      <button type="button" class="modal-close" id="logClose">Close &times;</button>
+    </div>
+    <div class="filter-row" id="logFilter">
+      <button type="button" class="preset-btn filter-btn is-on" data-kid="-1">All</button>
+      <button type="button" class="preset-btn filter-btn" data-kid="0">Justin</button>
+      <button type="button" class="preset-btn filter-btn" data-kid="1">Harry</button>
+      <button type="button" class="preset-btn filter-btn" data-kid="2">Jaden</button>
+      <button type="button" class="preset-btn filter-btn" data-kid="3">Benjamin</button>
+    </div>
+    <div class="log-days" id="logDays"></div>
+    <div class="log-foot">
+      <span class="log-hint" id="logHint">Kept on this iPad &middot; 7 days</span>
+      <button type="button" class="btn btn-memo clear-btn" id="logClear">Clear all</button>
     </div>
   </div>
 </div>
@@ -3028,11 +3265,309 @@ html.is-night .alarm-stop:active {
     return hrs + "h" + (rest ? " " + rest + "m" : "");
   }
 
+  // ---- the timer log: every run that was STARTed, kept seven days ----
+  // One key (wasaga-beach.log) holds a list of runs, newest first:
+  //   { i: id, k: "justin", a: start stamp, e: end stamp (0 while running),
+  //     s: the length that was set, x: 0 running / 1 done / 2 stopped }
+  // A run is written when START is pressed: a time that was only picked is
+  // not a run. Pausing and starting again continues the same row.
+  var LOG_KEY = "wasaga-beach.log";
+  var LOG_DAYS = 7;
+  var LOG_MAX = 240;
+  var LOG_RUNNING = 0;
+  var LOG_DONE = 1;
+  var LOG_STOPPED = 2;
+  var LOG_HINT = "Kept on this iPad &middot; 7 days";
+  var logList = [];
+  var logSeq = 0;
+  var logFilter = -1;
+  var logArmed = false;
+  var logArmTimer = null;
+  var modalLogSig = "";
+  var fullLogSig = "";
+
+  /* HH:MM on the Toronto wall clock, the same clock the big digits show */
+  function logTime(ms) {
+    var d = new Date(ms + (isTorontoDST(ms) ? -4 : -5) * 3600000);
+    return pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes());
+  }
+
+  function logLength(ms) {
+    var secs = Math.round(ms / 1000);
+    if (secs <= 0) return "0m";
+    var mins = Math.floor(secs / 60);
+    var rest = secs % 60;
+    if (!mins) return rest + "s";
+    return mins + "m" + (rest ? " " + rest + "s" : "");
+  }
+
+  function logState(rec) {
+    if (rec.x === LOG_DONE) return rec.e > 0 ? "done " + logTime(rec.e) : "done";
+    if (rec.x === LOG_STOPPED) return rec.e > 0 ? "stopped " + logTime(rec.e) : "stopped";
+    return "running";
+  }
+
+  function logKidName(key) {
+    for (var i = 0; i < TIMER_NAMES.length; i++) {
+      if (TIMER_NAMES[i].toLowerCase() === key) return TIMER_NAMES[i];
+    }
+    return key;
+  }
+
+  function logSort() {
+    logList.sort(function (p, q) {
+      if (q.a !== p.a) return q.a - p.a;
+      return q.i - p.i;
+    });
+  }
+
+  /* seven days of runs, and no more than LOG_MAX rows; the rest falls away */
+  function logTrim(now) {
+    var keep = {};
+    var out = [];
+    var i;
+    for (i = 0; i < LOG_DAYS; i++) keep[torontoDay(now - i * 86400000)] = true;
+    for (i = 0; i < logList.length; i++) {
+      if (!keep[torontoDay(logList[i].a)]) continue;
+      out.push(logList[i]);
+      if (out.length >= LOG_MAX) break;
+    }
+    logList = out;
+  }
+
+  function logSave() {
+    var arr = [];
+    for (var i = 0; i < logList.length; i++) {
+      var r = logList[i];
+      arr.push({ i: r.i, k: r.k, a: r.a, e: r.e, s: r.s, x: r.x });
+    }
+    storageSet(LOG_KEY, JSON.stringify(arr));
+  }
+
+  /* read the stored rows; nothing stored (or storage blocked) keeps what is
+     already in hand, so a wall with storage off still shows this session */
+  function logLoad() {
+    var raw = storageGet(LOG_KEY);
+    if (!raw) return;
+    var arr = null;
+    try {
+      arr = JSON.parse(raw);
+    } catch (e) {
+      arr = null;
+    }
+    if (!arr || !arr.length) return;
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var v = arr[i];
+      if (!v || typeof v.a !== "number" || v.a <= 0 || !v.k) continue;
+      out.push({
+        i: (typeof v.i === "number" && v.i > 0) ? v.i : (v.a * 1000 + i),
+        k: "" + v.k,
+        a: v.a,
+        e: (typeof v.e === "number" && v.e > 0) ? v.e : 0,
+        s: (typeof v.s === "number" && v.s > 0) ? v.s : 0,
+        x: (v.x === LOG_DONE || v.x === LOG_STOPPED) ? v.x : LOG_RUNNING
+      });
+    }
+    if (!out.length) return;
+    logList = out;
+    logSort();
+    logTrim(new Date().getTime());
+  }
+
+  function logFind(id) {
+    if (!id) return null;
+    for (var i = 0; i < logList.length; i++) {
+      if (logList[i].i === id) return logList[i];
+    }
+    return null;
+  }
+
+  function logRunningFor(key) {
+    for (var i = 0; i < logList.length; i++) {
+      if (logList[i].k === key && logList[i].x === LOG_RUNNING) return logList[i];
+    }
+    return null;
+  }
+
+  function logBegin(key, now, setMs) {
+    logSeq = logSeq + 1;
+    var rec = { i: now * 1000 + logSeq, k: key, a: now, e: 0, s: setMs > 0 ? setMs : 0, x: LOG_RUNNING };
+    logList.unshift(rec);
+    logTrim(now);
+    logSave();
+    return rec;
+  }
+
+  function logEnd(id, now, state) {
+    var rec = logFind(id);
+    if (!rec || rec.x !== LOG_RUNNING) return null;
+    rec.x = state;
+    rec.e = now;
+    logSave();
+    return rec;
+  }
+
+  function logRowHtml(rec, showKid) {
+    var sep = " <span class=\"lsep\">&middot;</span> ";
+    var cls = rec.x === LOG_DONE ? "ls is-done" : (rec.x === LOG_STOPPED ? "ls is-stop" : "ls is-run");
+    var html = "<div class=\"log-row\">";
+    html = html + "<span class=\"lt\">" + logTime(rec.a) + "</span>" + sep;
+    if (showKid) html = html + "<span class=\"lk\">" + logKidName(rec.k) + "</span>" + sep;
+    html = html + "<span class=\"lm\">" + logLength(rec.s) + " set</span>" + sep;
+    html = html + "<span class=\"" + cls + "\">" + logState(rec) + "</span>";
+    html = html + "</div>";
+    return html;
+  }
+
+  function logDayTitle(day, today) {
+    var p = day.split("-");
+    var y = parseInt(p[0], 10);
+    var m = parseInt(p[1], 10);
+    var d = parseInt(p[2], 10);
+    var wd = DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    var md = m + "/" + pad2(d);
+    var label = (day === today) ? "Today" : wd;
+    return "<div class=\"log-day-title\">" + label +
+      " <span class=\"log-day-date\">" + md + "</span></div>";
+  }
+
+  /* the open child's runs for today, newest first, under his popup buttons */
+  function renderModalLog() {
+    var box = document.getElementById("modalLog");
+    if (!box || openKid < 0) return;
+    var k = kids[openKid];
+    if (!k) return;
+    var day = torontoDay(new Date().getTime());
+    var html = "";
+    for (var i = 0; i < logList.length; i++) {
+      var rec = logList[i];
+      if (rec.k !== k.kidKey) continue;
+      if (torontoDay(rec.a) !== day) continue;
+      html = html + logRowHtml(rec, false);
+    }
+    if (!html) html = "<div class=\"log-empty\">No runs today</div>";
+    if (html === modalLogSig) return;
+    modalLogSig = html;
+    box.innerHTML = html;
+    box.scrollTop = 0;
+  }
+
+  /* the whole week, by day and by child, with a filter for one child */
+  function renderFullLog() {
+    var box = document.getElementById("logDays");
+    if (!box) return;
+    var today = torontoDay(new Date().getTime());
+    var want = "";
+    if (logFilter >= 0 && logFilter < TIMER_NAMES.length) want = TIMER_NAMES[logFilter].toLowerCase();
+    var html = "";
+    var lastDay = "";
+    var shown = 0;
+    for (var i = 0; i < logList.length; i++) {
+      var rec = logList[i];
+      if (want && rec.k !== want) continue;
+      var day = torontoDay(rec.a);
+      if (day !== lastDay) {
+        if (lastDay) html = html + "</div>";
+        html = html + "<div class=\"log-day\">" + logDayTitle(day, today);
+        lastDay = day;
+      }
+      html = html + logRowHtml(rec, true);
+      shown = shown + 1;
+    }
+    if (lastDay) html = html + "</div>";
+    if (!shown) html = "<div class=\"log-empty\">No runs in the last seven days</div>";
+    if (html === fullLogSig) return;
+    fullLogSig = html;
+    box.innerHTML = html;
+    box.scrollTop = 0;
+  }
+
+  function openLog() {
+    logFilter = -1;
+    setLogFilterClass();
+    disarmLogClear();
+    logLoad();
+    fullLogSig = "";
+    renderFullLog();
+    var sheet = document.getElementById("logSheet");
+    if (sheet) sheet.className = "sheet is-open";
+  }
+
+  function closeLog() {
+    disarmLogClear();
+    var sheet = document.getElementById("logSheet");
+    if (sheet) sheet.className = "sheet";
+  }
+
+  function setLogFilterClass() {
+    var row = document.getElementById("logFilter");
+    if (!row) return;
+    var btns = row.getElementsByTagName("button");
+    for (var i = 0; i < btns.length; i++) {
+      var n = parseInt(btns[i].getAttribute("data-kid"), 10);
+      btns[i].className = "preset-btn filter-btn" + (n === logFilter ? " is-on" : "");
+    }
+  }
+
+  function logPickKid(kid) {
+    logFilter = kid;
+    setLogFilterClass();
+    renderFullLog();
+  }
+
+  function armLogClear() {
+    var btn = document.getElementById("logClear");
+    var hint = document.getElementById("logHint");
+    logArmed = true;
+    if (btn) {
+      btn.className = "btn btn-memo clear-btn btn-armed";
+      btn.innerHTML = "Clear?";
+    }
+    if (hint) hint.innerHTML = "Tap again to erase";
+    if (logArmTimer) clearTimeout(logArmTimer);
+    logArmTimer = setTimeout(function () {
+      disarmLogClear();
+    }, 4000);
+  }
+
+  function disarmLogClear() {
+    var btn = document.getElementById("logClear");
+    var hint = document.getElementById("logHint");
+    logArmed = false;
+    if (logArmTimer) {
+      clearTimeout(logArmTimer);
+      logArmTimer = null;
+    }
+    if (btn) {
+      btn.className = "btn btn-memo clear-btn";
+      btn.innerHTML = "Clear all";
+    }
+    if (hint) hint.innerHTML = LOG_HINT;
+  }
+
+  /* two taps, as the memo pads do: the first asks, the second erases */
+  function logClearTap() {
+    if (!logArmed) {
+      armLogClear();
+      return;
+    }
+    disarmLogClear();
+    logList = [];
+    storageRemove(LOG_KEY);
+    modalLogSig = "";
+    fullLogSig = "";
+    renderFullLog();
+    if (openKid >= 0) renderModalLog();
+  }
+
   function KidTimer(index) {
     this.index = index;
     this.name = TIMER_NAMES[index];
     this.ko = TIMER_KOREAN[index];
     this.key = TIMER_KEY_BASE + this.name.toLowerCase();
+    this.kidKey = this.name.toLowerCase();
+    this.logId = 0;
     this.cellEl = document.getElementById("kid" + this.name);
     this.timeEl = document.getElementById("kidTime" + this.name);
     this.statusEl = document.getElementById("kidStatus" + this.name);
@@ -3067,6 +3602,7 @@ html.is-night .alarm-stop:active {
     this.running = (v.r === true);
     this.paused = (v.p === true) && !this.running;
     this.endAt = (typeof v.e === "number" && v.e > 0) ? v.e : 0;
+    this.logId = (typeof v.l === "number" && v.l > 0) ? v.l : 0;
     /* a new day starts the used-time count at zero */
     this.todayMs = (v.d === this.todayDay && typeof v.t === "number" && v.t > 0) ? v.t : 0;
     if (this.running && this.endAt > 0) {
@@ -3118,7 +3654,8 @@ html.is-night .alarm-stop:active {
       s: this.setMs,
       d: this.todayDay,
       t: Math.round(this.todayMs),
-      a: now
+      a: now,
+      l: this.logId
     };
     this.savedAt = now;
     storageSet(this.key, JSON.stringify(state));
@@ -3149,12 +3686,21 @@ html.is-night .alarm-stop:active {
       this.leftMs = this.setMs > 0 ? this.setMs : TIMER_DEFAULT_MS;
     }
     this.setMs = this.leftMs;
+    /* a paused run is the same run: its row is continued, not written again */
+    var open = (this.paused && this.logId > 0) ? logFind(this.logId) : null;
+    if (!open || open.x !== LOG_RUNNING) {
+      var stale = logRunningFor(this.kidKey);
+      if (stale) stale.x = LOG_STOPPED;
+      if (stale && !stale.e) stale.e = now;
+      this.logId = logBegin(this.kidKey, now, this.setMs).i;
+    }
     this.running = true;
     this.paused = false;
     this.endAt = now + this.leftMs;
     this.lastAt = now;
     this.save(now);
     this.paint(now);
+    if (openKid === this.index) renderModalLog();
   };
 
   KidTimer.prototype.pause = function () {
@@ -3169,10 +3715,15 @@ html.is-night .alarm-stop:active {
     this.paint(now);
   };
 
-  /* a preset sets a fresh length and waits for START */
+  /* a preset sets a fresh length and waits for START; a run already going
+     (or held on pause) ends here, as a run that was stopped */
   KidTimer.prototype.setLength = function (ms) {
     var now = new Date().getTime();
     this.accrue(now);
+    if (this.logId > 0) {
+      logEnd(this.logId, now, LOG_STOPPED);
+      this.logId = 0;
+    }
     this.running = false;
     this.paused = false;
     this.endAt = 0;
@@ -3181,11 +3732,16 @@ html.is-night .alarm-stop:active {
     this.setMs = this.leftMs;
     this.save(now);
     this.paint(now);
+    if (openKid === this.index) renderModalLog();
   };
 
   KidTimer.prototype.reset = function () {
     var now = new Date().getTime();
     this.accrue(now);
+    if (this.logId > 0) {
+      logEnd(this.logId, now, LOG_STOPPED);
+      this.logId = 0;
+    }
     this.running = false;
     this.endAt = 0;
     this.clearAlarm();
@@ -3194,18 +3750,29 @@ html.is-night .alarm-stop:active {
     this.save(now);
     this.paint(now);
     clearManual();
+    if (openKid === this.index) renderModalLog();
   };
 
+  /* 00:00: the run is written into the log as done, and the wall goes back to
+     00:00 / TAP TO SET instead of holding the length it was set to. The alarm
+     and the used-time total are not touched by that. */
   KidTimer.prototype.finish = function (now) {
+    var endAt = (this.endAt > 0 && this.endAt < now) ? this.endAt : now;
     this.accrue(now);
+    if (this.logId > 0) {
+      logEnd(this.logId, endAt, LOG_DONE);
+      this.logId = 0;
+    }
     this.running = false;
     this.endAt = 0;
-    this.leftMs = this.setMs;
+    this.setMs = 0;
+    this.leftMs = 0;
     this.paused = false;
     this.up = true;
     this.save(now);
     this.paint(now);
     clearManual();
+    if (openKid === this.index) renderModalLog();
   };
 
   KidTimer.prototype.paint = function (now) {
@@ -3312,6 +3879,7 @@ html.is-night .alarm-stop:active {
       else subEl.innerHTML = "Tap a preset to set the time";
     }
     if (totalEl) totalEl.innerHTML = "Today&rsquo;s total: " + fmtTotal(k.todayMs);
+    renderModalLog();
     var pauseBtn = document.getElementById("modalPause");
     if (startBtn) {
       startBtn.innerHTML = (!k.running && k.paused) ? "Resume" : "Start";
@@ -3489,6 +4057,37 @@ html.is-night .alarm-stop:active {
     if (stopBtn) stopBtn.onclick = stopAlarm;
   }
 
+  function bindLogButtons() {
+    var logBtn = document.getElementById("logBtn");
+    if (logBtn) logBtn.onclick = openLog;
+    var closeBtn = document.getElementById("logClose");
+    if (closeBtn) closeBtn.onclick = closeLog;
+    var sheet = document.getElementById("logSheet");
+    if (sheet) {
+      sheet.onclick = function (ev) {
+        var e = ev || window.event;
+        var t = e.target || e.srcElement;
+        if (t === sheet) closeLog();
+      };
+    }
+    var row = document.getElementById("logFilter");
+    if (row) {
+      row.onclick = function (ev) {
+        var e = ev || window.event;
+        var t = e.target || e.srcElement;
+        while (t && !t.getAttribute) t = t.parentNode;
+        if (!t) return;
+        var raw = t.getAttribute("data-kid");
+        if (raw === null) return;
+        var n = parseInt(raw, 10);
+        if (isNaN(n)) return;
+        logPickKid(n);
+      };
+    }
+    var clearBtn = document.getElementById("logClear");
+    if (clearBtn) clearBtn.onclick = logClearTap;
+  }
+
   function kidsTick() {
     var now = new Date().getTime();
     var day = torontoDay(now);
@@ -3507,6 +4106,8 @@ html.is-night .alarm-stop:active {
       if (now - k.savedAt > TIMER_SAVE_MS) k.save(now);
     }
     if (openKid >= 0) paintModal();
+    var logSheet = document.getElementById("logSheet");
+    if (logSheet && logSheet.className.indexOf("is-open") >= 0) renderFullLog();
   }
 
   function saveAllTimers() {
@@ -3518,13 +4119,20 @@ html.is-night .alarm-stop:active {
   }
 
   function initTimers() {
+    logLoad();
     for (var i = 0; i < TIMER_NAMES.length; i++) {
       var k = new KidTimer(i);
       k.load();
+      /* a countdown that was left running before this page had a log still
+         gets its row, so it shows up in the week when it ends */
+      if (k.running && !logFind(k.logId)) {
+        k.logId = logBegin(k.kidKey, new Date().getTime(), k.setMs).i;
+      }
       kids.push(k);
       bindKid(k);
     }
     bindTimerButtons();
+    bindLogButtons();
     var now = new Date().getTime();
     for (var j = 0; j < kids.length; j++) kids[j].paint(now);
     kidsTick();
