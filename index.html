@@ -1099,16 +1099,35 @@ html, body {
     white-space: nowrap;
     text-align: center;
   }
+  /* the rule and the Seoul line share the band under the date: the rule sits
+     on the seam and the line is centred in what is left below it, so the gap
+     above and below the Seoul text is the same (a table-cell centres it on the
+     iPad's old Safari without flex) */
   .clock-bottom {
     position: absolute;
     top: 77.4%;
+    bottom: 0;
     left: 1.2vw;
     right: 1.2vw;
   }
   .clock-divider {
-    margin: 0 0 1.2vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+  }
+  .seoul-mid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    display: table;
   }
   .seoul-line {
+    display: table-cell;
+    vertical-align: middle;
     text-align: center;
   }
   .seoul-city {
@@ -1205,14 +1224,14 @@ html, body {
     top: 4.7vh;
     left: 1.2vw;
     right: 1.2vw;
-    height: 10.6vh;
+    height: 11.2vh;
     padding-bottom: 0.6vh;
   }
   /* the next hours sit in the band the precip line leaves free: two lines,
      with a clear gap under the dashed rule so nothing touches it */
   .hour-strip {
     position: absolute;
-    top: 16.5vh;
+    top: 16.7vh;
     left: 1.2vw;
     right: 1.2vw;
     margin: 0;
@@ -1224,27 +1243,27 @@ html, body {
     padding: 0 0.25vw;
   }
   .hr-top {
-    height: 2.7vh;
-    line-height: 2.7vh;
+    height: 3vh;
+    line-height: 3vh;
   }
   .hr-t {
-    font-size: 0.8vw;
+    font-size: 1.36vh;
   }
   .hr-icon {
-    width: 1.6vw;
-    height: 1.6vw;
-    margin-left: 0.35vw;
+    width: 2.83vh;
+    height: 2.83vh;
+    margin-left: 0.55vh;
   }
   .hr-icon svg {
-    width: 1.6vw;
-    height: 1.6vw;
+    width: 2.83vh;
+    height: 2.83vh;
   }
   .hr-deg {
-    font-size: 1.35vw;
+    font-size: 2.32vh;
   }
   .hr-pop {
-    font-size: 0.78vw;
-    margin-left: 0.45vw;
+    font-size: 1.34vh;
+    margin-left: 0.7vh;
   }
   /* the 2-line hour strip frees 3 vh, and the weekly table starts there */
   .forecast-wrap {
@@ -1272,21 +1291,22 @@ html, body {
     font-size: 0.76vw;
   }
   .weather-temp {
-    font-size: 4.6vw;
+    font-size: 7.7vh;
   }
   .weather-cond {
-    font-size: 1.2vw;
-    margin-top: 0.4vh;
+    font-size: 1.95vh;
+    margin-top: 0.25vh;
+    line-height: 1.15;
   }
   .weather-meta {
-    font-size: 0.95vw;
-    line-height: 1.5;
+    font-size: 1.6vh;
+    line-height: 1.45;
   }
   .weather-meta b {
-    font-size: 1.04vw;
+    font-size: 1.75vh;
   }
   .weather-meta .m-label {
-    font-size: 0.76vw;
+    font-size: 1.28vh;
   }
   .weather-precip {
     margin-top: 0.6vh;
@@ -1302,18 +1322,18 @@ html, body {
     height: 100%;
   }
   .forecast-table th {
-    font-size: 0.84vw;
+    font-size: 1.18vw;
     padding: 0.6vh 0.3vw 0.5vh;
   }
   .forecast-table td {
-    font-size: 1.16vw;
+    font-size: 1.9vw;
     padding: 0.5vh 0.3vw;
   }
   .forecast-table td.temps {
-    font-size: 1.22vw;
+    font-size: 1.96vw;
   }
   .forecast-table td.day span {
-    font-size: 0.88vw;
+    font-size: 1.32vw;
   }
 
   /* family memo: a compact row of four pads along the bottom edge */
@@ -2002,11 +2022,13 @@ html.is-night .alarm-stop:active {
         <div class="date-line" id="torontoDate">&nbsp;</div>
         <div class="clock-bottom">
           <div class="clock-divider"></div>
-          <div class="seoul-line" id="seoulLine">
-            <span class="seoul-city" id="seoulCity">Seoul</span>
-            <span class="seoul-dot">&middot;</span>
-            <span class="seoul-ampm" id="seoulAmPm"></span> <span class="seoul-time" id="seoulTime">--:--</span>
-            <span class="seoul-day" id="seoulDay">&nbsp;</span>
+          <div class="seoul-mid" id="seoulMid">
+            <div class="seoul-line" id="seoulLine">
+              <span class="seoul-city" id="seoulCity">Seoul</span>
+              <span class="seoul-dot">&middot;</span>
+              <span class="seoul-ampm" id="seoulAmPm"></span> <span class="seoul-time" id="seoulTime">--:--</span>
+              <span class="seoul-day" id="seoulDay">&nbsp;</span>
+            </div>
           </div>
         </div>
       </div>
