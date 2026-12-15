@@ -44,8 +44,11 @@ Tap a cell and the big timer for that child opens: `JUSTIN'S TIMER 원준`, the 
 - The used-time total is stored with the Toronto date; after midnight it starts again from zero. There is no reset button on the wall — the date does it.
 - At `00:00` the child's cell inverts and blinks, his own melody rings (Web Audio API, no sound files) until stopped, and a full-screen `TIME'S UP!` names him (every child whose time ran out, if more than one). `STOP ALARM` ends it.
   - A run that reaches `00:00` also clears itself: it goes into the log, and the cell (and the popup) rest at `00:00 · TAP TO SET` instead of holding the length it was set to. `RESET` after that, and a reload, leave the same `00:00`.
-  - Justin: high three-note chime (C5-E5-G5) · Harry: two bright bells (G5-C6) · Jaden: low soft four notes (C4-E4-G4-E4) · Benjamin: rising three notes (E5-G5-B5).
-  - The speaker is unlocked on the first tap (a silent sample), which is what old iOS Safari needs.
+  - Justin: high three-note run (C5-E5-G5) · Harry: two bright bells (G5-C6) · Jaden: four slow notes (G4-B4-D5-B4) · Benjamin: rising three notes (E5-G5-B5).
+  - Every note is a hard **square** wave at a peak of **0.72–0.82** of full scale (it was a soft sine/triangle at 0.20–0.32), the same sharp tone as the loud sample the family picked. Same iPad volume, roughly three to four times the reach the old chime had, and the hard wave keeps its bite on a small speaker.
+  - Jaden's tune, the lowest of the four, was lifted a fifth from C4-E4-G4-E4: that speaker cannot push out a 261 Hz fundamental, so the old low notes came out as a rumble. It is still the lowest and slowest of the four tunes, and it shares no note with another child.
+  - A single shared `DynamicsCompressor` sits in front of the speaker as a limiter (threshold −2 dB, ratio 12), with a gentle `WaveShaper` behind it that runs straight through to 0.85 and eases down to 0.96 above that: one tune passes at full level, while two children ringing at once cannot hand the speaker a clipped signal (their sum was measured at 1.09 without it). If the browser has neither node, the notes go straight to the speaker.
+  - The speaker is unlocked on the first tap (a silent sample), which is what old iOS Safari needs. `TEST SOUND` in a child's popup plays his tune through the same path, so it can be checked at any time.
 
 Each pad:
 

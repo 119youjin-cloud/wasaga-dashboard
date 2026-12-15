@@ -198,7 +198,67 @@ need 'initTimers()'
 need 'setInterval(kidsTick'
 need 'saveAllTimers'
 
-echo "== timer popup rows: 10m presets, typed MM:SS with Clear, no step row =="
+echo "== alarm sound: four square tunes at a near-full peak, held under a limiter =="
+python3 - <<'PY' || fail=1
+import io, re
+bad = 0
+text = io.open("index.html", encoding="utf-8").read()
+at = text.find("var KID_MELODIES")
+end = text.find("];", at)
+block = text[at:end] if at >= 0 else ""
+rows = re.findall(r"\{ f: \[([^\]]+)\], step: ([0-9.]+), len: ([0-9.]+), wave: \"([a-z]+)\", peak: ([0-9.]+) \}", block)
+print("  melodies found: %d" % len(rows))
+if len(rows) != 4:
+    print("  BAD: expected four melodies")
+    bad += 1
+firsts = []
+for i, (f, step, ln, wave, peak) in enumerate(rows):
+    freqs = [float(x) for x in f.split(",")]
+    firsts.append(freqs[0])
+    if wave != "square":
+        print("  BAD: melody %d is %s, not square" % (i + 1, wave))
+        bad += 1
+    p = float(peak)
+    if not (0.72 <= p <= 0.82):
+        print("  BAD: melody %d peak %.2f outside 0.72-0.82" % (i + 1, p))
+        bad += 1
+    if min(freqs) < 380:
+        print("  BAD: melody %d reaches %.1f Hz, below what the iPad speaker carries" % (i + 1, min(freqs)))
+        bad += 1
+    print("  melody %d: %d notes %.1f-%.1f Hz, step %s, peak %.2f" % (
+        i + 1, len(freqs), min(freqs), max(freqs), step, p))
+tunes = []
+for f, step, ln, wave, peak in rows:
+    tunes.append(tuple(round(float(x)) for x in f.split(",")))
+if len(set(tunes)) != 4:
+    print("  BAD: two children ring the same tune")
+    bad += 1
+if len(set(round(float(f.split(",")[0])) for f, step, ln, wave, peak in rows)) != 4:
+    print("  BAD: two tunes start on the same note")
+    bad += 1
+for gone in ("wave: \"sine\"", "wave: \"triangle\""):
+    if gone in block:
+        print("  BAD: %s still in KID_MELODIES" % gone)
+        bad += 1
+if "createDynamicsCompressor" not in text:
+    print("  BAD: the limiter is gone")
+    bad += 1
+if "gain.connect(getBus(ctx));" not in text:
+    print("  BAD: notes do not go through the limiter bus")
+    bad += 1
+print("  sound gate: %s" % ("ok" if not bad else "bad"))
+raise SystemExit(1 if bad else 0)
+PY
+
+need 'function getBus'
+need 'comp.ratio.value = 12'
+need 'function makeSoftClip'
+need 'createWaveShaper'
+need 'playKidMelody'
+need 'id="modalTest"'
+need 'Test sound'
+
+
 need 'data-ms="600000">10m'
 need 'data-ms="2400000">40m'
 need 'data-ms="3000000">50m'
