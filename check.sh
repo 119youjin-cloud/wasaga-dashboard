@@ -273,6 +273,34 @@ else
   echo "  step row removed"
 fi
 
+echo "== typed MM / SS boxes: empty at the start, cleared by a tap, used by START ==="
+python3 - <<'PY2' || fail=1
+import io, re
+bad = 0
+text = io.open("index.html", encoding="utf-8").read()
+for want, label in (('id="inMin"', "MM box"), ('id="inSec"', "SS box"),
+                    ('placeholder="MM"', "MM hint"), ('placeholder="SS"', "SS hint")):
+    if want not in text:
+        print("  MISSING: %s (%s)" % (want, label))
+        bad += 1
+for gone in ('value="05"', 'value="00"', "fillManual"):
+    if gone in text:
+        print("  FOUND (bad): %s" % gone)
+        bad += 1
+for line in ('value="" placeholder="MM"', 'value="" placeholder="SS"'):
+    if line not in text:
+        print("  MISSING: %s" % line)
+        bad += 1
+for fn in ("function manualTap", "onfocus = manualTap", "onclick = manualTap",
+           "if (mm === 0 && ss === 0) return;",
+           "if (!k.running && !k.paused) readManual();"):
+    if fn not in text:
+        print("  MISSING: %s" % fn)
+        bad += 1
+print("  typed-box gate: %s" % ("ok" if not bad else "bad"))
+raise SystemExit(1 if bad else 0)
+PY2
+
 echo "== START closes the popup once the run is going =="
 python3 - <<'PY' || fail=1
 import io

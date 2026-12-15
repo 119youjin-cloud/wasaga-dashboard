@@ -913,6 +913,14 @@ html, body {
   text-align: center;
   -webkit-appearance: none;
 }
+.manual-in::-webkit-input-placeholder {
+  color: #b8b5a9;
+  opacity: 1;
+}
+.manual-in::placeholder {
+  color: #b8b5a9;
+  opacity: 1;
+}
 .manual-sep {
   font-family: "Courier New", Courier, monospace;
   font-size: 17px;
@@ -2181,6 +2189,14 @@ html.is-night .manual-in {
   border-color: #34342e;
   color: #b3b0a5;
 }
+html.is-night .manual-in::-webkit-input-placeholder {
+  color: #5d5c55;
+  opacity: 1;
+}
+html.is-night .manual-in::placeholder {
+  color: #5d5c55;
+  opacity: 1;
+}
 html.is-night .modal-close:active,
 html.is-night .preset-btn:active,
 html.is-night .big-btn:active {
@@ -2450,9 +2466,9 @@ html.is-night .alarm-stop:active {
       <button type="button" class="preset-btn" data-ms="3600000">60m</button>
     </div>
     <div class="manual-row">
-      <input type="tel" id="inMin" class="manual-in" maxlength="3" value="05" pattern="[0-9]*" inputmode="numeric" aria-label="Minutes">
+      <input type="tel" id="inMin" class="manual-in" maxlength="3" value="" placeholder="MM" pattern="[0-9]*" inputmode="numeric" autocomplete="off" aria-label="Minutes">
       <span class="manual-sep">:</span>
-      <input type="tel" id="inSec" class="manual-in" maxlength="2" value="00" pattern="[0-9]*" inputmode="numeric" aria-label="Seconds">
+      <input type="tel" id="inSec" class="manual-in" maxlength="2" value="" placeholder="SS" pattern="[0-9]*" inputmode="numeric" autocomplete="off" aria-label="Seconds">
       <button type="button" class="preset-btn manual-set" id="manualSet">Set</button>
       <button type="button" class="preset-btn manual-clear" id="manualClear">Clear</button>
     </div>
@@ -3973,7 +3989,8 @@ html.is-night .alarm-stop:active {
     openKid = index;
     unlockAudio();
     paintModal();
-    fillManual(kids[index]);
+    /* The typed boxes always open empty: nothing to rub out before typing. */
+    clearManual();
     var sheet = document.getElementById("timerSheet");
     if (sheet) sheet.className = "sheet is-open";
   }
@@ -3997,19 +4014,6 @@ html.is-night .alarm-stop:active {
     }
     var sheet = document.getElementById("timerSheet");
     if (sheet) sheet.className = "sheet";
-  }
-
-  // The typed MM : SS boxes are only filled from the timer when the popup opens
-  // or a preset is used; they are emptied on close, reset and time-up.
-  function fillManual(k) {
-    var inMin = document.getElementById("inMin");
-    var inSec = document.getElementById("inSec");
-    if (!k) return;
-    var secs = Math.round(k.remaining(new Date().getTime()) / 1000);
-    var mm = Math.floor(secs / 60);
-    if (mm > 180) mm = 180;
-    if (inMin) inMin.value = pad2(mm);
-    if (inSec) inSec.value = pad2(secs % 60);
   }
 
   function clearManual() {
@@ -4038,10 +4042,24 @@ html.is-night .alarm-stop:active {
     if (isNaN(ss) || ss < 0) ss = 0;
     if (mm > 180) mm = 180;
     if (ss > 59) ss = 59;
+    /* nothing typed (or 0:00) is not a new time: leave the timer as it was */
+    if (mm === 0 && ss === 0) return;
     unlockAudio();
     kids[openKid].setLength((mm * 60 + ss) * 1000);
-    fillManual(kids[openKid]);
     paintModal();
+  }
+
+  /* A tap or keyboard entry into MM or SS clears a leftover "00" (or the old
+     "05") and selects anything else, so the first digit she types replaces it
+     without a single backspace. */
+  function manualTap(ev) {
+    var t = ev && (ev.target || ev.srcElement);
+    if (!t || !t.value) return;
+    if (t.value === "00" || t.value === "0" || t.value === "05") {
+      t.value = "";
+      return;
+    }
+    try { t.select(); } catch (e1) {}
   }
 
   function manualKey(ev) {
@@ -4068,7 +4086,7 @@ html.is-night .alarm-stop:active {
     unlockAudio();
     kids[openKid].setLength(ms);
     paintModal();
-    fillManual(kids[openKid]);
+    clearManual();
   }
 
   function bindKid(k) {
@@ -4089,6 +4107,10 @@ html.is-night .alarm-stop:active {
         if (openKid < 0) return;
         var k = kids[openKid];
         var wasRunning = k.running;
+        /* A time typed into MM / SS is used by START as well as SET, so it can
+           be typed and started in one go; a run that is already going, or one
+           held on pause, is never re-set by this. */
+        if (!k.running && !k.paused) readManual();
         k.start();
         /* A run that has just begun (or resumed) is followed on the wall, so
            the popup steps out of the way by itself. closeTimer() drops only a
@@ -4136,9 +4158,17 @@ html.is-night .alarm-stop:active {
     var clearBtn = document.getElementById("manualClear");
     if (clearBtn) clearBtn.onclick = clearManualTyped;
     var inMin = document.getElementById("inMin");
-    if (inMin) inMin.onkeydown = manualKey;
+    if (inMin) {
+      inMin.onkeydown = manualKey;
+      inMin.onfocus = manualTap;
+      inMin.onclick = manualTap;
+    }
     var inSec = document.getElementById("inSec");
-    if (inSec) inSec.onkeydown = manualKey;
+    if (inSec) {
+      inSec.onkeydown = manualKey;
+      inSec.onfocus = manualTap;
+      inSec.onclick = manualTap;
+    }
     var sheet = document.getElementById("timerSheet");
     if (sheet) {
       sheet.onclick = function (ev) {
