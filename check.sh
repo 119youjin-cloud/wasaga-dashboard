@@ -213,6 +213,22 @@ else
   echo "  step row removed"
 fi
 
+echo "== START closes the popup once the run is going =="
+python3 - <<'PY' || fail=1
+import io
+bad = 0
+text = io.open("index.html", encoding="utf-8").read()
+at = text.find("startBtn.onclick = function")
+body = text[at:at + 1200] if at >= 0 else ""
+for line in ("var wasRunning = k.running;", "k.start();",
+             "if (!wasRunning && k.running) {", "closeTimer();"):
+    if line not in body:
+        print("  MISSING in the START handler: %s" % line)
+        bad += 1
+print("  START leaves the popup and keeps the countdown: %s" % ("ok" if not bad else "bad"))
+raise SystemExit(1 if bad else 0)
+PY
+
 echo "== timer log: today's log in the popup, the whole week behind LOG =="
 need 'id="logBtn"'
 need 'id="logSheet"'

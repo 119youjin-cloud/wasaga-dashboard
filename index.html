@@ -3897,6 +3897,9 @@ html.is-night .alarm-stop:active {
     if (sheet) sheet.className = "sheet is-open";
   }
 
+  /* Closing by CLOSE, by a tap on the dark background, or by START: a run
+     that was started keeps counting, only a time that was picked and left
+     waiting goes back to 00:00. */
   function closeTimer() {
     var index = openKid;
     openKid = -1;
@@ -4003,8 +4006,18 @@ html.is-night .alarm-stop:active {
       startBtn.onclick = function () {
         unlockAudio();
         if (openKid < 0) return;
-        kids[openKid].start();
-        paintModal();
+        var k = kids[openKid];
+        var wasRunning = k.running;
+        k.start();
+        /* A run that has just begun (or resumed) is followed on the wall, so
+           the popup steps out of the way by itself. closeTimer() drops only a
+           time that was picked but still waiting, and this one is already
+           counting, so the close leaves the countdown running. */
+        if (!wasRunning && k.running) {
+          closeTimer();
+        } else {
+          paintModal();
+        }
       };
     }
     var pauseBtn = document.getElementById("modalPause");
